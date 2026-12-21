@@ -1,0 +1,14 @@
+8256 legal schedules
+first unrounded 5/9 7/27 11/27 rounded 2/3 1/3 2/3
+rejected rounding before the mean
+parity laws agree at order 1 and differ at 2
+parity laws agree at order 2 and differ at 3
+parity laws agree at order 3 and differ at 4
+rejected loss of the second coordinate
+rejected missing intervening positions
+rejected missing omission allowance
+boundary profiles passed, first omitted rank 73
+20 exact trials including four full searches
+rejected breaking price ties by probability list
+three more trials tied at price 3, first mass selected
+ballot checks passed

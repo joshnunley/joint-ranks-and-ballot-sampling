@@ -1,0 +1,6 @@
+m J T scale 2 1 4 1 price 7/2 optimized True
+m J T scale 6 2 3 2 price 8 optimized True
+m J T scale 3 3 3 2 price 45/11 optimized False
+135 ordered sample paths and both caps passed
+108 optimized paths compared with the illustrative floating implementation
+Remaining price and welfare comparisons are rational

@@ -1,0 +1,124 @@
+
+checks/adaptive.py
+Adaptive two-row tree, all 9 type pairs, 1239 auxiliary paths
+Thinned list inclusion and probe inequalities, 2688 cases
+Suffix density comparison passed
+
+checks/arrays.py
+9 columns, order 3 subsets 84 dependencies removed by norm 12
+27 columns, order 4 subsets 17550 dependencies removed by norm 150
+
+checks/check_welfare_separation.py
+Passed 16 candidates/voters, order 2 residues 2 padding 0
+Passed 23 candidates/voters, order 2 residues 3 padding 5
+Passed 32 candidates/voters, order 3 residues 2 padding 0
+Passed 35 candidates/voters, order 3 residues 3 padding 8
+
+checks/dilute_rows.py
+Dilution, all compatible sets, adaptive reads and likelihood checked
+17124 augmented paths, (forced, fresh) counts [((0, 0), 13860), ((0, 1), 2400), ((0, 2), 120), ((1, 0), 720), ((2, 0), 24)]
+
+checks/finite_order.py
+All triples uniform in the 32-row binary extension example
+Common electorate: 65536 voters per experiment. Ordered rank-pair cells: 2343
+Marked events: 512 per selected rival. All conditional counts agree.
+
+checks/intersections.py
+Regularized update prefixes: 1350
+Anchor and probe conditional bounds: 159
+Fresh-list likelihood comparisons: 884
+Sample-averaged lottery versus every prefix utility, rival tests: 348
+
+checks/many_draws.py
+180 exact Bernstein evaluations and coefficient identities
+All probe words and all anchor pairs, five pilot sets, exact first and second moments
+423 tapered likelihood checks at (s,h,d) = [(3, 1, 6), (5, 2, 8), (7, 3, 12), (9, 4, 15), (13, 5, 17), (13, 3, 35), (16, 6, 41)]
+
+checks/positive.py
+Double-angle identities and budget comparisons: 6600
+Exact positive product paths: 12196
+Inclusive probe and reciprocal checks: 896
+
+checks/rank_tensors.py
+Polynomial and moment identities for d=1,...,16
+Initial groups and terminal reward for 79 rational parameters
+d=1, 21 projected cells agree. Total variation 4/9. Order 2 differs.
+Cyclic correction verified on full rankings
+d=2, 476 projected cells agree. Total variation 3/32. Order 3 differs.
+d=3, 12540 projected cells agree. Total variation 2/75. Order 4 differs.
+Prescribed sizes: 43 profiles, 4266 full ballots. Exact ranks, comparisons and six column bounds verified.
+
+checks/recovery.py
+Small histograms with repeated ballots 2754
+Disjoint unordered supports 2 2 8
+Disjoint unordered supports 3 2 27
+Disjoint unordered supports 4 3 256
+Disjoint unordered supports 5 2 125
+Polynomial cosets 3 2 4 9
+Polynomial cosets 5 3 6 125
+
+checks/reserve.py
+Reserve payment comparisons 202000
+Exact cap comparisons 1159
+Exact charge, perspective and prefix comparisons 4038
+
+checks/sampled.py
+Exact ordered sampling paths checked: 808
+Common conditional fresh-list support sizes: [5, 20, 210, 20, 1680, 1680]
+All checks passed.
+
+checks/variation.py
+Rank 10 projected residual per active bit 11/200
+Weight derivative per active bit -11/600
+Largest scaled remainder over all four patterns 0.006484351
+
+examples/ballot_sample.py
+10 10 regularized bound 6.23462
+100 10 regularized bound 28.13601
+100 100 regularized bound 15.36877
+100 1000 regularized bound 12.195
+1000 1000 regularized bound 41.96055
+
+examples/limited_reads.py
+Read budget passed 10 1 1 available strategies 1
+Read budget passed 1000000 17 3 available strategies 1
+Read budget passed 1000000000 1000 8 available strategies 1
+Read budget passed 10000000000 1000 30 available strategies 2
+
+examples/population.py
+H_(2,2)(1/4) = 1/2
+H_(2,2)(2/3) = 5/6
+H_(2,2)(7/8) = 15/16
+H_(2,2)(1) = 1
+Grid tail profit at r=2, K=4 equals 1/8
+Grid tail profit at r=3, K=2 equals 1/8
+Plateau certificate: 664886042378525632754840399/792666417354129217800810000 = 0.8387967849046432
+
+examples/rank_tensors.py
+d 1 bound 3.4 lottery [0.21468, 0.19098, 0.2166, 0.18887, 0.18887]
+d 2 bound 3.075 lottery [0.20921, 0.20417, 0.21177, 0.20417, 0.17068]
+d 3 bound 3.075 lottery [0.20921, 0.20417, 0.21177, 0.20417, 0.17068]
+d 4 bound 3.0 lottery [0.20716, 0.20716, 0.20716, 0.20716, 0.17135]
+
+examples/transition.py
+C is bracketed to 57 places in absolute error.
+2 sqrt(C) = 1.092105638043 to displayed precision.
+  c      limiting factor    excess percent
+ 0.25       2.828427         158.9884
+ 0.50       1.414214          29.4942
+ 0.75       1.135924           4.0123
+ 1.00       1.097943           0.5345
+ 1.25       1.092877           0.0707
+ 1.50       1.092209           0.0094
+ 2.00       1.092107           0.0002
+  c      exp(8c) (V-C)     expected limit pi e
+  1        9.5276838           8.5397342
+  2        9.0010801           8.5397342
+  4        8.7655954           8.5397342
+  6        8.6894483           8.5397342
+  8        8.6517229           8.5397342
+ 10        8.6291889           8.5397342
+ 12        8.6142063           8.5397342
+ 14        8.6035233           8.5397342
+
+Passed 18 programs with assertions enabled.
