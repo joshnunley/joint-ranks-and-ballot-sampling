@@ -219,11 +219,762 @@ Checking lean/SampleCompare.lean
 
 Checking lean/TablePrice.lean
 'JointRanks.displayed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Reading.lean
+'JointRanks.Reading.sampled_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.uniform_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.le_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FixedReads.lean
+'JointRanks.Reading.fixed_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.fixed_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/OneRead.lean
+'JointRanks.Reading.single_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.harmonic_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.heavy_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Intersect.lean
+'JointRanks.Reading.intersection_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Blocks.lean
+'JointRanks.Reading.Covered.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.window_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.window_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Decimals.lean
+'JointRanks.constant_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.transition_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/OneBlock.lean
+'JointRanks.Reading.window_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/OnlineRule.lean
+'JointRanks.Reading.draws_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.online_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SwapSets.lean
+'JointRanks.Rare.swap_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.descFactorial_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareCompare.lean
+'JointRanks.Rare.ordinary_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.rare_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/PermCount.lean
+'JointRanks.Rare.count_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.count_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.count_names_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareLaw.lean
+'JointRanks.Rare.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareTotal.lean
+'JointRanks.Rare.rowLaw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.chance_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.chance_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.rowLaw_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.plain_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RationalLaw.lean
+'JointRanks.Reading.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.Realizes.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareElection.lean
+'JointRanks.Rare.worth_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.mean_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.mean_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareGain.lean
+'JointRanks.Rare.rare_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareDraws.lean
+'JointRanks.Rare.draws_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.stale_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.draws_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SampleUpper.lean
+'JointRanks.Reading.harmonic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Stationary.lean
+'JointRanks.Stationary.second_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.gap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.left_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.constant_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareCases.lean
+'JointRanks.Rare.compared_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.compared_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareBound.lean
+'JointRanks.Rare.rare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareLimit.lean
+'JointRanks.Rare.rare_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareSamples.lean
+'JointRanks.Rare.single_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareMany.lean
+'JointRanks.Rare.many_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SampleLimits.lean
+'JointRanks.Reading.power_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.fixed_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.second_ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.one_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.few_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeFold.lean
+'JointRanks.Rare.process' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.fold_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeRef.lean
+'JointRanks.Rare.refWeight_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.falling_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeCompare.lean
+'JointRanks.Rare.tree_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreePattern.lean
+'JointRanks.Rare.pattern_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeStale.lean
+'JointRanks.Rare.spoiled_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.spoiled_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TreeLimit.lean
+'JointRanks.Rare.tree_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/BudgetLower.lean
+'JointRanks.Rare.budget_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ScarceLower.lean
+'JointRanks.Rare.budget_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.draws_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ThinBlocks.lean
+'JointRanks.Reading.thin_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DeepCover.lean
+'JointRanks.Reading.deep_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.doubling_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/BudgetUpper.lean
+'JointRanks.Reading.budget_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/BudgetLimits.lean
+'JointRanks.Reading.budget_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.budget_medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HeadRule.lean
+'JointRanks.Reading.online_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RealLaw.lean
+'JointRanks.Reading.real_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RationalNear.lean
+'JointRanks.Reading.rational_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DataCost.lean
+'JointRanks.Reading.data_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.data_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RankingBound.lean
+'JointRanks.Rankings.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.worth_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RankingLimit.lean
+'JointRanks.Rankings.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.data_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/LargeUpper.lean
+'JointRanks.Reading.large_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/LargeLimits.lean
+'JointRanks.Reading.sample_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.budget_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/MoreDraws.lean
+'JointRanks.Reading.distortion_widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.distortion_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/UniformOrder.lean
+'JointRanks.Reading.sample_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.read_order_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/MatchUpper.lean
+'JointRanks.Reading.match_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/MatchLimits.lean
+'JointRanks.Reading.limited_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/LawBound.lean
+'JointRanks.Rankings.law_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.column_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/CoinMean.lean
+'JointRanks.Rankings.sway_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.coins_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/GapElection.lean
+'JointRanks.Rankings.law_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.law_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.law_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/GapBound.lean
+'JointRanks.Rankings.gap_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/GapLimit.lean
+'JointRanks.Rankings.gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.gap_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ListDecay.lean
+'JointRanks.Stationary.depth_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/GapPlan.lean
+'JointRanks.Rankings.Design.gain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.Design.load_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.Design.own_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.Design.off_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/GapChoice.lean
+'JointRanks.Rankings.Design.Fits.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.Design.forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/GapDesign.lean
+'JointRanks.Rankings.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rankings.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/StrictGap.lean
+'JointRanks.Reading.sample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.sample_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.power_reads_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.power_reads_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FillLaw.lean
+'JointRanks.Rare.fill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.fill_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.fill_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FlatWeight.lean
+'JointRanks.Rare.flat_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.weight_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteLaw.lean
+'JointRanks.Rare.veilLaw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.veil_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.veil_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SwapRoom.lean
+'JointRanks.Rare.swap_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.subset_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteCompare.lean
+'JointRanks.Rare.even_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.veil_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.even_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteGain.lean
+'JointRanks.Rare.veil_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteRatio.lean
+'JointRanks.Rare.veil_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteStale.lean
+'JointRanks.Rare.many_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.matched_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteRepeat.lean
+'JointRanks.Rare.twice_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteTree.lean
+'JointRanks.Rare.veil_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteScale.lean
+'JointRanks.Rare.Sized.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DiluteLower.lean
+'JointRanks.Rare.scale_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DrawOrder.lean
+'JointRanks.Reading.match_order_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.match_lower_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FrontOrder.lean
+'JointRanks.Reading.early_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DegreeCost.lean
+'JointRanks.Degree.circle_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ChebPoly.lean
+'JointRanks.Degree.bern_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.turn_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ChebBound.lean
+'JointRanks.Degree.coeff_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.lifted_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.circle_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ModeChance.lean
+'JointRanks.Degree.mode_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/KernelCoeff.lean
+'JointRanks.Degree.bern_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SeedRule.lean
+'JointRanks.Reading.seeded_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.draws_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.draws_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.draws_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Climb.lean
+'JointRanks.climb_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.climb_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProbeCount.lean
+'JointRanks.Degree.probe_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.reciprocal_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.square_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProbePlan.lean
+'JointRanks.Degree.Plan.step_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.step_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProbeCharge.lean
+'JointRanks.Degree.Plan.guess_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.guess_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.guess_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProbeCost.lean
+'JointRanks.Degree.Plan.mean_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.mean_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProbeFair.lean
+'JointRanks.Degree.Plan.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.estimate_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Pilot.lean
+'JointRanks.Degree.Plan.play_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.missed_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.seen_welfare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/PilotCover.lean
+'JointRanks.Degree.Plan.probe_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/BlockPlan.lean
+'JointRanks.Degree.plan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DegreeRate.lean
+'JointRanks.Degree.rate_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.rate_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.reach_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.reach_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ValueScale.lean
+'JointRanks.value_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.value_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DeepUpper.lean
+'JointRanks.Degree.deep_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/MiddleCover.lean
+'JointRanks.Reading.middle_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizeChoice.lean
+'JointRanks.Degree.probe_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ShortUpper.lean
+'JointRanks.Degree.short_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ShortOrder.lean
+'JointRanks.Degree.short_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.front_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideWeight.lean
+'JointRanks.Rare.flag_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.favor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.alone_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.favor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.favor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideFill.lean
+'JointRanks.Rare.fill_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.alone_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.alone_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideBallot.lean
+'JointRanks.Hide.share_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.blend_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.hit_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ShiftTree.lean
+'JointRanks.Rare.shared_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideMean.lean
+'JointRanks.Hide.hide_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideColumn.lean
+'JointRanks.Hide.alone_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.before_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.share_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideTotal.lean
+'JointRanks.Hide.column_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.lone_filler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.brief_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideWelfare.lean
+'JointRanks.Hide.hide_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.hide_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/CircleSum.lean
+'JointRanks.Circle.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Circle.picked_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideMix.lean
+'JointRanks.Hide.pair_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.favored_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.favored_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/CircleMean.lean
+'JointRanks.Circle.pattern_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/CircleBound.lean
+'JointRanks.Circle.taper_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideRepair.lean
+'JointRanks.Hide.root_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideClose.lean
+'JointRanks.Hide.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/NodeLaw.lean
+'JointRanks.Node.node_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Node.node_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Node.node_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Node.place_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideCount.lean
+'JointRanks.Hide.count_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.worth_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideSize.lean
+'JointRanks.Hide.sizes_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideBeta.lean
+'JointRanks.Hide.solo_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideStep.lean
+'JointRanks.Hide.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideExact.lean
+'JointRanks.Hide.list_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideNear.lean
+'JointRanks.Hide.list_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideLists.lean
+'JointRanks.Hide.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Hide.near_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ShortLower.lean
+'JointRanks.Degree.short_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/LateOrder.lean
+'JointRanks.Degree.front_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FullDraws.lean
+'JointRanks.Degree.draws_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FewReads.lean
+'JointRanks.Reading.few_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideMoment.lean
+'JointRanks.Rare.moment_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Rare.favor_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RareLottery.lean
+'JointRanks.Rare.rare_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/HideRare.lean
+'JointRanks.Hide.hide_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ListRare.lean
+'JointRanks.Hide.list_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SharpLower.lean
+'JointRanks.Degree.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ShortLimits.lean
+'JointRanks.Degree.leading_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.many_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TableCost.lean
+'JointRanks.Reading.seen_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.same_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.table_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TableHard.lean
+'JointRanks.Hide.table_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TableLimit.lean
+'JointRanks.Degree.table_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.table_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.table_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.table_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Exchange.lean
+'JointRanks.Size.exchange_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.exchange_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizedCost.lean
+'JointRanks.Reading.sized_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.sized_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.sized_voters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizeElection.lean
+'JointRanks.Size.even_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.moved_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizeColumn.lean
+'JointRanks.Size.own_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.active_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.filler_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizeBound.lean
+'JointRanks.Size.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizeLimit.lean
+'JointRanks.Size.size_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.size_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SizeTheorem.lean
+'JointRanks.Size.size_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.size_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/PairLimit.lean
+'JointRanks.Reading.tables_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/LimitedReads.lean
+'JointRanks.Degree.enough_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.limited_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.limited_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ValueExact.lean
+'JointRanks.Stationary.casorati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.value_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.excess_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Moments.lean
+'JointRanks.Stationary.list_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Accuracy.lean
+'JointRanks.Stationary.accuracy_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.level_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Stationary.level_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FewVoters.lean
+'JointRanks.Size.few_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.few_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Size.few_voters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SampleAccuracy.lean
+'JointRanks.Degree.table_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.sample_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.sample_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Obstruction.lean
+'JointRanks.Stationary.not_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/RuleDual.lean
+'JointRanks.Reading.rule_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Trades.lean
+'JointRanks.Reading.trade_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.small_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Reading.full_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Templates.lean
+'JointRanks.Templates.share_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.lists_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ListStable.lean
+'JointRanks.Templates.close_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.loss_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ListStrict.lean
+'JointRanks.Templates.share_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.share_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Plateau.lean
+'JointRanks.Templates.share_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.edge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TemplateUpper.lean
+'JointRanks.Templates.sized_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.sized_upper_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TemplateLower.lean
+'JointRanks.Templates.Fits.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/PopulationLimit.lean
+'JointRanks.Templates.population_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.population_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.population_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Overlap.lean
+'JointRanks.Predict.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.guess_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.overlap_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/TopPredict.lean
+'JointRanks.Predict.tables_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.split_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Design.lean
+'JointRanks.Predict.shifted_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.heads_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/CodeSharp.lean
+'JointRanks.Predict.sum_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.field_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Solo.lean
+'JointRanks.Templates.solo_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.solo_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Rigidity.lean
+'JointRanks.Templates.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Labels.lean
+'JointRanks.Predict.labels_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.labels_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Batches.lean
+'JointRanks.Predict.lab_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.lab_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.lab_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Separation.lean
+'JointRanks.Predict.family_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.left_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SeparateSize.lean
+'JointRanks.Predict.family_sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SeparatePredict.lean
+'JointRanks.Predict.extreme_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.overlap_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SeparateLimit.lean
+'JointRanks.Predict.family_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.separation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.separation_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Predict.separation_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SeparateEqual.lean
+'JointRanks.Predict.separation_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/KernelPair.lean
+'JointRanks.Degree.kernel_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.kernel_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DeepProbe.lean
+'JointRanks.Degree.Plan.touch_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.heft_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.touch_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Tally.lean
+'JointRanks.tally_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.draws_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Reserve.lean
+'JointRanks.Field.reserve_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Field.reserve_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/PayCurve.lean
+'JointRanks.Curve.amount_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Curve.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Stake.lean
+'JointRanks.stake_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.stake_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.stake_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ReservePay.lean
+'JointRanks.Field.Rates.pay_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Field.Rates.pay_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ReserveTotal.lean
+'JointRanks.Field.Rates.pay_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Field.Rates.pay_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ReserveSpend.lean
+'JointRanks.Field.Rates.mass_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Field.Rates.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ReserveRule.lean
+'JointRanks.Field.Rates.field_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/DeepField.lean
+'JointRanks.Degree.Plan.law_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.deepField' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ReserveCover.lean
+'JointRanks.Degree.Plan.gain_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.yield_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.Plan.reserve_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ReserveSizes.lean
+'JointRanks.Field.sizes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SharpDeep.lean
+'JointRanks.Degree.Fine.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SharpChoice.lean
+'JointRanks.Degree.even_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Degree.coef_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SharpPlan.lean
+'JointRanks.Degree.fine_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/SharpUpper.lean
+'JointRanks.Degree.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/CoarseLists.lean
+'JointRanks.Templates.coarse_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/EdgeTail.lean
+'JointRanks.Templates.edge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProgramLists.lean
+'JointRanks.Templates.coarse_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/FiniteProgram.lean
+'JointRanks.Templates.coarse_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/ProgramValue.lean
+'JointRanks.Templates.program_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointRanks.Templates.program_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 Combined import passed.
 
-Checked 42 modules and 125 axiom reports.
-42 local modules, 24 distinct direct external imports
-587 local constants before filtering, 12 generated helpers
+Checked 231 modules and 498 axiom reports.
+231 local modules, 87 distinct direct external imports
+6922 local constants before filtering, 26 generated helpers
 filtered JointRanks.backward._unsafe_rec
 filtered JointRanks.score._unsafe_rec
 filtered JointRanks.exactBack._unsafe_rec
@@ -236,6 +987,20 @@ filtered JointRanks.play._unsafe_rec
 filtered JointRanks.sampleValue._unsafe_rec
 filtered JointRanks.accumulated._unsafe_rec
 filtered JointRanks.draws._unsafe_rec
-125 named reports found in the new kernel environment
+filtered JointRanks.Reading.Tree.fixed._unsafe_rec
+filtered JointRanks.Reading.Tree.run._unsafe_rec
+filtered JointRanks.Reading.Tree.legal._unsafe_rec
+filtered JointRanks.Reading.script._unsafe_rec
+filtered JointRanks.Rare.trace._unsafe_rec
+filtered JointRanks.Rare.fold._unsafe_rec
+filtered JointRanks.Reading.Tree.widen._unsafe_rec
+filtered JointRanks.Rankings.climb._unsafe_rec
+filtered JointRanks.Degree.turn._unsafe_rec
+filtered JointRanks.climb._unsafe_rec
+filtered JointRanks.Degree.grow._unsafe_rec
+filtered JointRanks.Rare.leaf._unsafe_rec
+filtered JointRanks.Stationary.denom._unsafe_rec
+filtered JointRanks.tally._unsafe_rec
+498 named reports found in the new kernel environment
 group replay passed
 Agreed on seven exact values and three width decisions. Rejected four corrupted tables.
