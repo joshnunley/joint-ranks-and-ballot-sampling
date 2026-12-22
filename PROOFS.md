@@ -1,6 +1,86 @@
 # Correspondence between the paper and Lean
 
-All declarations below use the namespace `JointRanks`. The [build order](lean/modules.txt) is a full source inventory. The entry points for the two finite guarantees are [displayed_bound](lean/TablePrice.lean) together with [table_guarantee](lean/TableRule.lean), and [finite_sample](lean/SampleRule.lean). The paper numbers in this guide refer to the text dated 21 December 2026.
+All declarations below use the namespace `JointRanks`. The [build order](lean/modules.txt) is a full source inventory. The first section lists every numbered theorem of the paper with its Lean statement. The later sections follow the finite guarantees step by step. Their entry points are [displayed_bound](lean/TablePrice.lean) together with [table_guarantee](lean/TableRule.lean), and [finite_sample](lean/SampleRule.lean). The paper numbers in this guide refer to the text dated 21 December 2026.
+
+## The theorems of the paper
+
+### What is being measured
+
+[Reading](lean/Reading.lean) defines the sampling model. A `Tree` asks for one position of one draw at a time, and each question may depend on all earlier answers. A leaf is a lottery. A `Rule` is a finite random choice of trees. `guarantees` says that on every electorate with n voters and all compatible utilities the best welfare is at most F times the expected welfare. The expectation covers the draws, the random seed and the lottery. `distortion` is the infimum of the factors F that some rule attains for every n, where the rule may depend on n.
+
+| Paper | Lean |
+|---|---|
+| S(m,T,d) | `Reading.drawCost m T d` |
+| S(m,T) | `Reading.sampleCost m T` |
+| U(m,N) | `Reading.readCost m N` |
+| S(m,T,d) for rules that fix all positions before the first answer | `Reading.earlyDraw m T d` |
+| D_{m,d} | `Reading.tableCost m d` in [DataCost](lean/DataCost.lean) |
+| D_{m,d} when all head-to-head totals are supplied too | `Reading.pairCost m d` |
+| D_{m,d}(n) and D(m,n) | `Reading.sizedCost K n` in [SizedCost](lean/SizedCost.lean), where K is the family of totals that the rule sees |
+| the function 𝓗(μ) before Theorem 31 | `Templates.share μ` in [Templates](lean/Templates.lean) |
+| the order u_x of Theorem 6 | `Degree.reach d x` in [DegreeRate](lean/DegreeRate.lean) |
+| A, D(x) | `Degree.excess m T d`, `Degree.leading m d x` in [ShortUpper](lean/ShortUpper.lean) |
+
+Limits are stated along an arbitrary filter, so they cover every sequence and subsequence of parameters. The number C is `V 0`.
+
+### Statement by statement
+
+| Paper | Lean statements |
+|---|---|
+| Section 1, the integral for C, its digits and the table of limits | [constant_integral](lean/Stationary.lean), [constant_digits and transition_table](lean/Decimals.lean) |
+| Theorem 1 | [table_limit](lean/TableLimit.lean), [pair_limit](lean/PairLimit.lean) with head-to-head totals |
+| Corollary 2 | [table_few, table_middle and table_iff](lean/TableLimit.lean) |
+| Theorem 3, order | [sample_order](lean/UniformOrder.lean) |
+| Theorem 3, constants | [one_draw and few_draws](lean/SampleLimits.lean), [sample_large](lean/LargeLimits.lean) |
+| Theorem 3, last equivalence and strict gap | [sample_iff and sample_liminf](lean/StrictGap.lean) |
+| Consequences for m^β draws, a fixed number of draws and the second ballot | [power_draws, fixed_draws and second_ballot](lean/SampleLimits.lean) |
+| Theorem 4, order | [front_order](lean/LateOrder.lean), with the upper bound for positions chosen in advance |
+| Theorem 4, parts (i), (ii), (iii) | [few_reads](lean/FewReads.lean), [limited_draws](lean/MatchLimits.lean), [draws_iff](lean/FullDraws.lean) |
+| Theorem 5 | [read_order_all](lean/UniformOrder.lean), [budget_small and budget_medium](lean/BudgetLimits.lean), [budget_large](lean/LargeLimits.lean), [budget_iff, power_reads_low and power_reads_high](lean/StrictGap.lean) |
+| Theorem 6, two-sided bound | [sharp_lower](lean/SharpLower.lean), [short_upper](lean/ShortOrder.lean), [leading_two](lean/ShortLimits.lean) |
+| Theorem 6, sharp case and Propositions 25 and 26 | [sharp_upper and sharp_limit](lean/SharpUpper.lean) |
+| Theorem 6, many draws, and the threshold log 4 after it | [many_draws and threshold_iff](lean/ShortLimits.lean) |
+| Theorem 7, without the running time | [limited_reads, limited_table and enough_power](lean/LimitedReads.lean) |
+| Proposition 8 | [accuracy_ratio, level_unique and level_limit](lean/Accuracy.lean) |
+| Corollary 9 | [table_precision, sample_precision and sample_middle](lean/SampleAccuracy.lean) |
+| Proposition 12 | [finite_sample](lean/SampleRule.lean) |
+| Propositions 15, 16, 21 and 24 | [match_upper](lean/MatchUpper.lean) with [limited_draws](lean/MatchLimits.lean), [scale_lower](lean/DiluteLower.lean), [sample_liminf](lean/StrictGap.lean), [short_upper](lean/ShortOrder.lean) |
+| Theorem 28 | [size_order and size_limit](lean/SizeTheorem.lean) |
+| Theorem 29, corrected first part | [few_lower, few_strict and few_voters](lean/FewVoters.lean) |
+| Theorem 31, finite bound | [sized_upper and sized_upper_full](lean/TemplateUpper.lean) |
+| Theorem 31, part (i) | [population_limit](lean/PopulationLimit.lean), [share_lt](lean/ListStrict.lean), [share_eq_one and edge_bounds](lean/Plateau.lean) |
+| Theorem 31, part (ii) | [population_middle and population_iff](lean/PopulationLimit.lean) |
+| The finite programs for 𝓗 and their error | [program_value and program_error](lean/ProgramValue.lean), for the program defined in [FiniteProgram](lean/FiniteProgram.lean) |
+| The end of the plateau, μ_* = 1 − P | [edge_eq](lean/EdgeTail.lean) |
+| Proposition 32 | [tables_predict and split_overlap](lean/TopPredict.lean), [sum_sharp and field_sharp](lean/CodeSharp.lean) |
+| Lemma 33 | [rigidity](lean/Rigidity.lean) |
+| Theorem 34 | [separation_iff, separation_sharp and separation_fixed](lean/SeparateLimit.lean), [extreme_predict](lean/SeparatePredict.lean) |
+| The case n = m after Theorem 34 | [separation_equal](lean/SeparateEqual.lean) |
+
+### Theorem 29
+
+The published first part says that D_{m,d}(n) = n when n² ≤ m+1. This is false for every n ≥ 2. The proof takes n different favorites and says that each favorite's column sums to one. The other n−1 voters also give the favorite a share, so the column sums to 1 + (n−1)/(m−n+1). For n ≥ 2 voters and 1 ≤ d ≤ m, `few_strict` constructs a rule with a factor below n. For n(n−1) ≤ m, `few_lower` proves the lower bound n(m−n+1)/m, whatever totals the rule sees. Together they give
+
+$$
+   n\,\frac{m-n+1}{m} \le D_{m,d}(n) < n .
+$$
+
+The leading term n is therefore still correct when n = o(√m).
+
+The second part of Theorem 29 is a lower bound for fixed or growing d at every electorate size n much larger than √m, by way of Lemma 30. It is not formalized. The cases that the other theorems need are covered by `population_middle` and `population_iff`, whose proofs do not use it.
+
+### Where the Lean proof takes another route
+
+* **Theorem 1, lower bound.** The elections that hide a name are laws with real weights, in the files from [HideWeight](lean/HideWeight.lean) to [HideLists](lean/HideLists.lean). [RealLaw](lean/RealLaw.lean) and [RationalNear](lean/RationalNear.lean) pass to finite electorates, and [TableHard](lean/TableHard.lean) to exact tables.
+* **The strict gap in Theorem 3.** [GapElection](lean/GapElection.lean) uses many copies of one design, each with a hidden bit. [GapBound](lean/GapBound.lean) bounds every rule on these elections, and [GapDesign](lean/GapDesign.lean) with [GapChoice](lean/GapChoice.lean) fixes the design and the constants.
+* **Theorem 6, sharp case.** One rule covers both Proposition 25 and Proposition 26. It learns a reserve by the online update from a first group of draws, and pays for the deep ranks separately. See [ReserveRule](lean/ReserveRule.lean), [ReserveCover](lean/ReserveCover.lean), [SharpPlan](lean/SharpPlan.lean) and [SharpUpper](lean/SharpUpper.lean).
+* **Theorem 31, part (ii).** The lower bound repeats one finite collection of lists that is nearly optimal for 𝓗 at a small budget, so it follows from the construction for part (i). It replaces the cycling construction and needs no part of Theorem 29. See `share_curve` and `many_lower` in [PopulationLimit](lean/PopulationLimit.lean).
+* **The finite programs.** A kind of name records how often the name occurs at each rank of each kind of list. This is finer than the pairs of amounts in the paper and gives the same value.
+
+### What is not formalized
+
+* The second part of Theorem 29, with Lemma 30.
+* Every statement on running time, storage or bit complexity: the polynomial-time clauses of Theorems 1 and 7, the explicit table expansion and the floating-point programs.
 
 ## The variational problem in Section 2
 
@@ -14,7 +94,7 @@ All declarations below use the namespace `JointRanks`. The [build order](lean/mo
 
 The Lean evaluator runs that Boolean at n=1200 with w=10⁻⁵⁷. The same predicate rejects n=20 and zero width. This large closed evaluation is external to the kernel proof. Read [interface.py](interface.py) to see the comparison with independent rational iteration and continuants in [transition.py](examples/transition.py). For the seven transition rows c=k/4, L=2/k² and n=floor(k²/4). Lean checks the cutoff and outputs the numerator and denominator. The Python reader checks every exact value, rejects a missing or duplicate row, a changed value and a changed depth, and recomputes both endpoints at each tested depth. The approximate final column has no proof role.
 
-The proof does not identify V(0) with the manuscript's exponential integral. It does not prove the full minimax theorem, its asymptotics, matching elections or sampling tradeoffs. The interval concerns V(0) as defined by the optimization. No numerical example is an assumption in finite_value or zero_bracket.
+The interval concerns V(0) as defined by the optimization. [constant_integral](lean/Stationary.lean) proves that V(0) is half the exponential integral in the paper. The ten digits of C and the table of limits in Section 1 are proved in the kernel in [Decimals](lean/Decimals.lean), at a smaller depth. No numerical example is an assumption in finite_value or zero_bracket.
 
 ## Rank information
 
@@ -33,7 +113,7 @@ The proof does not identify V(0) with the manuscript's exponential integral. It 
 
 ## Reading ballots adaptively
 
-[AdaptiveRead.lean](lean/AdaptiveRead.lean) fixes the random seed of a procedure and represents the requests by a finite decision tree. Each node can query any rank on any draw, including one visited earlier. A leaf returns a real payoff. Each branch may prescribe at most d distinct rank and answer pairs per draw. A repeated identical request adds no new pair. The history of each draw has a product probability because draws are independent. The proof handles incompatible answers by giving them zero mass. The theorem `interleaved` gives equality of expected payoff under two ballot laws with identical tables. Winner indicators recover output probabilities. Randomization can then be averaged in the written argument. The quantitative lower bounds for limited draws have additional likelihood estimates and are outside this theorem.
+[AdaptiveRead.lean](lean/AdaptiveRead.lean) fixes the random seed of a procedure and represents the requests by a finite decision tree. Each node can query any rank on any draw, including one visited earlier. A leaf returns a real payoff. Each branch may prescribe at most d distinct rank and answer pairs per draw. A repeated identical request adds no new pair. The history of each draw has a product probability because draws are independent. The proof handles incompatible answers by giving them zero mass. The theorem `interleaved` gives equality of expected payoff under two ballot laws with identical tables. Winner indicators recover output probabilities. [Reading](lean/Reading.lean) averages over the random seed. The quantitative lower bounds for limited draws need likelihood estimates in addition. They are in the files listed for Theorems 3 to 6 above.
 
 Run `python3 -B examples_check.py` from the repository root for the additional finite tests and examples. These are separate from the proof checks. The continued fraction implementation under examples supplies the independent evaluation in the interface. The script under checks with the same base name as an example has a different role. No example establishes an asymptotic theorem.
 
@@ -72,7 +152,7 @@ Here $m$ is positive. A ballot $B$ is a permutation from positions to candidates
 6. [ChooseTrial](lean/ChooseTrial.lean) uses mass $i+1$ for $0\le i<m$. `least_trial` proves selection of the smallest mass attaining the minimum measured price. This rule needs no analytic value $V$. [TableRule](lean/TableRule.lean) supplies the actual floor, both ceilings, cutoff, degree budget and $T=m^3$. `table_guarantee` proves nonnegativity, mass one, price comparisons for every trial and simultaneous welfare control. [TablePrice](lean/TablePrice.lean) rewrites these comparisons as (12), including the minimum and the three additive errors. In Lean $L$ is `limitCost`, and $J=r+n$.
 7. [Electorates](lean/Electorates.lean) proves `same_rule` for two different voter types, distributions and ballot maps. `commonData` states equality of the rank assignments for every set of exactly $d$ names. Embed the laws on the disjoint union, padding each by zeros. Equal expected charges at fixed weights imply equal gains by induction and therefore identical prices, tie choices and lotteries. No positivity is needed for that equality.
 
-To apply this proof, supply $1\le d\le m$, a nonnegative mass function summing to one, and compatible utilities. Every rival's welfare is bounded by the returned price times the lottery's welfare. Since total welfare across candidates is one, some rival has positive welfare and the lottery has positive welfare too. Passing to the distortion ratio is then elementary. Invariance guarantees a function of the tables. The explicit expansion algorithm, rational bit complexity, lower constructions and asymptotic minimax claim in Theorem 1 have separate written arguments.
+To apply this proof, supply $1\le d\le m$, a nonnegative mass function summing to one, and compatible utilities. Every rival's welfare is bounded by the returned price times the lottery's welfare. Since total welfare across candidates is one, some rival has positive welfare and the lottery has positive welfare too. Passing to the distortion ratio is then elementary. Invariance guarantees a function of the tables. The asymptotic claim in Theorem 1 is `table_limit`. The explicit expansion algorithm and its bit complexity have written arguments only.
 
 ### One round, Section 3.4
 
@@ -84,11 +164,11 @@ The observations for Proposition 12 are the first $J$ names on each fresh draw. 
 
 * [SampleChoice](lean/SampleChoice.lean) proves existence of a threshold $\theta$ for the scaled cumulative scores $q$. Initially solve $\sum_i(q_i-\theta)_+=\lambda$, then increase the threshold if necessary to keep $q_i-\theta\le K$. Put any excess mass on a maximum score. `predict` selects a balanced pair as a function of the scores, including on ties.
 * [SampleStep](lean/SampleStep.lean) proves that this choice maximizes the stated regularized score. Its value is $\lambda\theta+\tfrac12\sum_i(q_i-\theta)_+^2$. Any threshold satisfying the cap gives an upper bound. The old threshold stays feasible after any nonzero increment that begins below the cap and stays within it. Substituting that threshold and expanding the positive part gives `capital_step`. This is a direct proof of the update estimate.
-* [SignedUpdate](lean/SignedUpdate.lean) takes $K=2$. `online_regret` is (13), with zero increments when $y_i\ge1$ and the weaker one-sided size condition $\eta Z_i\le1$. It applies conditionally to the signed estimator in Section 4.2. The construction, expectation and range of that estimator remain written.
+* [SignedUpdate](lean/SignedUpdate.lean) takes $K=2$. `online_regret` is (13), with zero increments when $y_i\ge1$ and the weaker one-sided size condition $\eta Z_i\le1$. It applies conditionally to the signed estimator in Section 4.2. The estimator of Section 4.2 itself is not formalized. The Lean proof of Theorem 7 uses the rule in [LimitedReads](lean/LimitedReads.lean) instead.
 * For $K=1$ the actual prefix charge is `bill 1 J 0`. [SampleCost](lean/SampleCost.lean) proves the recursion with the extra $\eta/(2j^2)$ and telescopes residual squares to bound the linear return plus the quadratic error. [SampleDraw](lean/SampleDraw.lean) proves the cap condition for $0<\eta\le1$, the shortfall inequality with the tighter $1/(J+1)$ when $J<m$, and the per-draw upper bound on the increase of the maximized score.
 * [SampleRun](lean/SampleRun.lean) represents independent sampling by iterating finite expectation, with the current prediction made before each draw. The first $T$ draws determine the output, so the continuation in the zero-draw case is immaterial. `accumulated_mass` gives $T\lambda$ on every sample. `reads_prefix` checks that changing any suffix, or any later draw, cannot affect the total prediction.
 * [SampleExpected](lean/SampleExpected.lean) averages the single-ballot welfare inequality at the current scores. Inducting from an arbitrary initial score state yields `forecast_bound`. [SampleRule](lean/SampleRule.lean) normalizes the realized mean prediction plus the fixed padding and takes expectation over draws. `finite_sample` substitutes $\lambda=\sqrt{mV_{J,\eta}}$ and gives (14), normalized probabilities on every sample and the read guarantee. Welfare is averaged before forming the ratio.
 * [SampleCompare](lean/SampleCompare.lean) proves $V_{J,\eta}\le V(0)+\eta$ by bounding the remaining error at rank $j$ by $\eta/j$. The same file proves that $V$ is 1-Lipschitz, including at zero.
 
-The exact real optimization in Lean chooses a maximizing vector. No bit complexity for that choice, equality with a particular floating-point tie resolution, adaptive lower bound beyond identical-table invariance, or convergence rate from a finite numerical test is asserted.
+The exact real optimization in Lean chooses a maximizing vector. No bit complexity for that choice, equality with a particular floating-point tie resolution or convergence rate from a finite numerical test is asserted.
 

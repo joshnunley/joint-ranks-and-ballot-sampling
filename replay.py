@@ -70,7 +70,20 @@ def sources(root):
             raise ValueError("missing or repeated reports in "+f)
         results.extend(reports)
     for item in ["certified","interleaved","same_rule","table_guarantee","displayed_bound",
-                 "online_regret","finite_sample","sampling_limit_bound"]:
+                 "online_regret","finite_sample","sampling_limit_bound","Degree.table_limit",
+                 "Reading.pair_limit","Degree.table_iff","Reading.sample_order",
+                 "Degree.front_order","Reading.few_reads","Reading.limited_draws",
+                 "Degree.draws_iff","Reading.read_order_all","Degree.sharp_lower",
+                 "Degree.short_upper","Degree.sharp_limit","Degree.many_draws",
+                 "Degree.threshold_iff","Degree.limited_reads","Stationary.accuracy_ratio",
+                 "Stationary.level_limit","Degree.sample_precision","Size.size_order",
+                 "Size.size_limit","Size.few_voters","Templates.sized_upper",
+                 "Templates.population_limit","Templates.population_middle",
+                 "Templates.population_iff","Templates.program_value","Templates.edge_eq",
+                 "Predict.tables_predict","Predict.field_sharp","Templates.rigidity",
+                 "Predict.separation_iff","Predict.separation_sharp",
+                 "Stationary.constant_integral","Reading.sample_iff","Reading.budget_iff",
+                 "Reading.sample_liminf"]:
         if results.count(item)!=1:
             raise ValueError("missing entry point "+item)
     print(f"Verified source inventory and order, {len(names)} Lean modules, {len(results)} named reports")

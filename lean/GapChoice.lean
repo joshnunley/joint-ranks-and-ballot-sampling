@@ -147,7 +147,7 @@ theorem Fits.bound (h : δ.Fits κ μ τ K) : ∃ B, 2*√(V 0) < B ∧
         mix (fun b => ∑ i, δ.Xr r κ μ τ b i)/(κ*u) := by unfold mix; ring
     have a2 : ∑ i : Fin r, δ.ν κ i.val/κ * (δ.Yr r κ μ τ i/(κ*u)) =
         (∑ i : Fin r, δ.ν κ i.val * δ.Yr r κ μ τ i)/(κ*(κ*u)) := by
-      rw [sum_div]; exact sum_congr rfl fun i _ => by ring
+      rw [sum_div]; exact sum_congr rfl fun i _ => by ring_nf
     rw [a1,a2]
     field_simp
   have hmixP : mix (mass (δ.p κ)) = 1+κ^2/2 := by
