@@ -12,6 +12,7 @@ variable {Ω : Type} [Fintype Ω] [Nonempty Ω]
 
 def stream (x : Fin T → Ω) (i : ℕ) : Ω := if h : i < T then x ⟨i,h⟩ else Classical.arbitrary Ω
 
+omit [Fintype Ω] in
 theorem stream_cons {t : ℕ} (ω : Ω) (x : Fin t → Ω) :
     stream (T:=t+1) (Fin.cons ω x) = fun i => Nat.casesOn i ω (stream x) := by
   funext i
@@ -51,11 +52,11 @@ end stream
 theorem online_upper (hm : 0 < m) {J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η ≤ 1) (hj : 0 < J)
     (hJ : J ≤ m) (ht : 0 < T) (hl : limit fun _ => univ.filter fun r => r.val < J) :
     distortion T m limit ≤ 2*√((m:ℝ)*(V 0 + η)) + m/((T:ℝ)*η) + m * missed m J := by
-  haveI : NeZero m := ⟨hm.ne'⟩
+  have : NeZero m := ⟨hm.ne'⟩
   have hx : 0 ≤ missed m J := by unfold missed; split <;> positivity
   refine distortion_le (by positivity) fun n hn => ?_
-  haveI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
-  haveI : Nonempty (Ballot m) := ⟨1⟩
+  have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  have : Nonempty (Ballot m) := ⟨1⟩
   let l := sampleScale m J η
   obtain ⟨t,hleg,hrun⟩ := fixed_tree (T:=T) (m:=m) (limit:=limit)
     (fun _ => univ.filter fun r => r.val < J) hl

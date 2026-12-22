@@ -25,7 +25,7 @@ theorem mix_mul (a : ℝ) (φ : Bool → ℝ) : mix (fun b => φ b * a) = mix φ
 
 theorem gap_limit (hp : ∀ b ω, 0 ≤ p b ω) (hm : ∀ ω, p false ω ≤ p true ω)
     (h1 : 1 ≤ mass p false) (hq : ∀ b ω, ∃ q : ℚ, (q:ℝ) = p b ω) (hX : ∀ b i, 0 ≤ X b i)
-    (hY : ∀ i, 0 ≤ Y i) (hν : ∀ i, 0 < ν i) {J : Fin r} {μ θ t B : ℝ} (hμ : 0 ≤ μ) (ht0 : 0 ≤ t)
+    (hY : ∀ i, 0 ≤ Y i) (hν : ∀ i, 0 < ν i) {J : Fin r} {μ θ t B : ℝ} (hμ : 0 ≤ μ) (_ht0 : 0 ≤ t)
     (hd : ∀ b i, (∑ ω, if own i ω then p b ω * path X Y own b i ω else 0) ≤
       1 + if i = J then tilt μ θ b else 0)
     (hl : ∀ i, mix (fun b => ∑ ω, if own i ω then 0 else p b ω * path X Y own b i ω) ≤ ν i)

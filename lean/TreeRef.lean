@@ -168,7 +168,7 @@ theorem refWeight_step (hp : 0 ≤ p) (hp1 : p ≤ 1) {A : Finset (Fin L)} (hA :
   exact mul_le_mul_of_nonneg_right (refRow_step hp hp1 hA _ _)
     (prod_nonneg fun _ _ => refRow_nonneg hp hp1 _ _)
 
-theorem refWeight_empty (hp : p ≤ 1) (hp0 : 0 ≤ p) (A : Finset (Fin L)) :
+theorem refWeight_empty (_hp : p ≤ 1) (_hp0 : 0 ≤ p) (A : Finset (Fin L)) :
     refWeight p K h A (fun _ => ∅ : History T L) = 1 := by
   have h1 : refRow p K h A (∅ : Entries (Fin L)) = 1 := by
     have h2 : Consistent (∅ : Entries (Fin L)) := ⟨by simp,by simp⟩

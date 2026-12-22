@@ -74,7 +74,7 @@ theorem distortion_widen (hm : 0 < m) (h : T ≤ T') {limit : Asked T m → Prop
     fun s => (r.tree s).widen h,fun s => by
       rw [← he]; exact (r.tree s).widen_legal h hl _ (r.legal s)⟩
   refine ⟨r',fun P u hu a => (hr P u hu a).trans_eq ?_⟩
-  haveI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   congr 1
   unfold earned
   rw [← sampled_widen (uniform_total hn) h]

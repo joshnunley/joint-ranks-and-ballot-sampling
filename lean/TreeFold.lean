@@ -140,7 +140,7 @@ theorem fold_nonneg {Φ : History T L → (Fin (L+o) → ℝ) → ℝ}
   rwa [fold_mul,zero_mul] at h1
 
 /-- A bound that cannot increase along a read bounds the total over all leaves. -/
-theorem fold_super (hL : 0 < L) (hc : Closed limit) {Φ : History T L → (Fin (L+o) → ℝ) → ℝ}
+theorem fold_super (_hL : 0 < L) (hc : Closed limit) {Φ : History T L → (Fin (L+o) → ℝ) → ℝ}
     {U : History T L → ℝ}
     (hstop : ∀ R S q, Within hh S R → limit R → Reading.lottery q → Φ S q ≤ U S)
     (hstep : ∀ R S j i, Within hh S R →

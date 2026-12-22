@@ -27,15 +27,19 @@ def places (S : Entries X) : Finset X := S.image Prod.fst
 def Consistent (S : Entries X) : Prop :=
   Set.InjOn Prod.fst (S : Set (X × X)) ∧ Set.InjOn Prod.snd (S : Set (X × X))
 
+omit [Fintype X] [DecidableEq X] in
 theorem Consistent.subset {S S' : Entries X} (h : Consistent S) (hs : S' ⊆ S) : Consistent S' :=
   ⟨h.1.mono (coe_subset.mpr hs),h.2.mono (coe_subset.mpr hs)⟩
 
+omit [Fintype X] in
 theorem Consistent.names_card {S : Entries X} (h : Consistent S) : (names S).card = S.card :=
   card_image_of_injOn h.2
 
+omit [Fintype X] in
 theorem Consistent.places_card {S : Entries X} (h : Consistent S) : (places S).card = S.card :=
   card_image_of_injOn h.1
 
+omit [Fintype X] [DecidableEq X] in
 theorem matches_consistent {S : Entries X} {G : Perm X} (h : matches_ S G) : Consistent S := by
   constructor
   · intro e he f hf hef
@@ -47,11 +51,14 @@ theorem count_inconsistent (F : Finset (Perm X)) {S : Entries X} (h : ¬ Consist
     count F S = 0 :=
   card_eq_zero.mpr (filter_eq_empty_iff.mpr fun _ _ hG => h (matches_consistent hG))
 
+omit [Fintype X] in
 theorem matches_insert {S : Entries X} {G : Perm X} {i c : X} :
     matches_ (insert (i,c) S) G ↔ G i = c ∧ matches_ S G := by
-  simp [matches_,forall_mem_insert]
+  simp [matches_]
 
+omit [Fintype X] in
 theorem mem_names {S : Entries X} {c : X} : c ∈ names S ↔ ∃ i, (i,c) ∈ S := by simp [names]
+omit [Fintype X] in
 theorem mem_places {S : Entries X} {i : X} : i ∈ places S ↔ ∃ c, (i,c) ∈ S := by simp [places]
 
 /-- Exchanging names in Y keeps orders in the family. -/
@@ -151,7 +158,9 @@ theorem step_name_eq (hF : NameFree F Y) (hc : c ∈ Y) (hc' : c ∉ names S)
       have : j = i := G.injective (h2 _ hj)
       exact hi (mem_places.mpr ⟨_,this ▸ hj⟩)
 
+omit [Fintype X] in
 theorem names_union (S S' : Entries X) : names (S ∪ S') = names S ∪ names S' := image_union _ _
+omit [Fintype X] in
 theorem places_union (S S' : Entries X) : places (S ∪ S') = places S ∪ places S' := image_union _ _
 
 /-- Prescribing a list of names from Y. -/

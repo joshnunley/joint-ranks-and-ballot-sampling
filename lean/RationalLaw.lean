@@ -8,6 +8,7 @@ namespace JointRanks.Reading
 open Finset
 variable {T : ℕ} {Ω Θ : Type} [Fintype Ω] [Fintype Θ] [DecidableEq Ω]
 
+omit [DecidableEq Ω] in
 theorem common_multiple {r : Θ → Ω → ℚ} (h0 : ∀ θ ω, 0 ≤ r θ ω) :
     ∃ D : ℕ, 0 < D ∧ ∀ θ ω, ∃ k : ℕ, (k:ℚ) = r θ ω * D := by
   refine ⟨∏ θ, ∏ ω, (r θ ω).den,prod_pos fun θ _ => prod_pos fun ω _ => (r θ ω).den_pos,

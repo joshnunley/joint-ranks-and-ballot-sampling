@@ -61,7 +61,7 @@ theorem falling_shift {s : ℕ} (hs : s < K) :
   exact_mod_cast this
 
 /-- A row without a changes only by the factor K/(K-s). -/
-theorem ordinary_row (hp : 0 ≤ p) (hp1 : p ≤ 1) {A N : Finset X} {a : X} (ha : a ∉ N)
+theorem ordinary_row (hp : 0 ≤ p) (_hp1 : p ≤ 1) {A N : Finset X} {a : X} (ha : a ∉ N)
     (hN : N.card < K) :
     seenRow p h K A a N ≤ (1 - (N.card:ℝ)/K)⁻¹ * plainRow p K A N := by
   have hK : (0:ℝ) < K := by exact_mod_cast (by omega : 0 < K)

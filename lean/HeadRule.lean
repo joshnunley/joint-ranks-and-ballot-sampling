@@ -173,8 +173,8 @@ theorem online_head (hm : 0 < m) {S J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η 
     (hJ : J ≤ m) (hS : 0 < S) (hST : S ≤ T)
     (hl : limit fun j => if j.val < S then univ.filter fun r => r.val < J else ∅) :
     Covered T m limit (2*√((m:ℝ)*(V 0 + η)) + m/((S:ℝ)*η)) (ranksIn m 0 J) := by
-  haveI : NeZero m := ⟨hm.ne'⟩
-  haveI : Nonempty (Ballot m) := ⟨1⟩
+  have : NeZero m := ⟨hm.ne'⟩
+  have : Nonempty (Ballot m) := ⟨1⟩
   have hT : 0 < T := hS.trans_le hST
   have hv : 0 < sampleValue η 1 J := by
     cases J with
@@ -204,7 +204,7 @@ theorem online_head (hm : 0 < m) {S J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η 
       sqrt_le_sqrt (mul_le_mul_of_nonneg_left (sampling_limit_bound hη.le hj) hm'.le)
     simp only [Fintype.sum_unique,hP]
     linarith
-  haveI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   have hpart : part P u (ranksIn m 0 J) a = headMean J P (fun _ : Fin n => (1:ℝ)/n) u a := by
     unfold part headMean
     rw [sum_div]

@@ -114,7 +114,7 @@ theorem coins_flip (g : Fin G) (F : (Fin G → Bool) → ℝ) :
   refine sum_congr rfl fun ξ _ => ?_
   congr 1
   simp only [Function.Involutive.coe_toPerm,Function.update_self,Function.update_idem]
-  cases h : ξ g <;> simp [h]
+  cases h : ξ g <;> simp
   rw [← h,Function.update_eq_self]
 
 #print axioms sway_mean

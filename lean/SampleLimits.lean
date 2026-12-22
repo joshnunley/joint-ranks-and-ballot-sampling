@@ -22,7 +22,7 @@ theorem ratio_one {D s : ι → ℝ} (hs : ∀ᶠ i in l, 0 < s i)
     filter_upwards [hs,h2 c h3] with i hs h
     exact ((div_le_iff₀ hs).mpr h).trans_lt h4
 
-theorem upper_limit {D g : ι → ℝ} (hg : Tendsto g l atTop) {B : ℝ} (hB : 0 ≤ B)
+theorem upper_limit {D g : ι → ℝ} (hg : Tendsto g l atTop) {B : ℝ} (_hB : 0 ≤ B)
     (h : ∀ᶠ i in l, D i ≤ √((m i:ℝ)*(g i+2)) + B*√(m i)) {c : ℝ} (hc : 1 < c) :
     ∀ᶠ i in l, D i ≤ c*√((m i:ℝ)*g i) := by
   have hz : Tendsto (fun i => (√2+B)/√(g i)) l (𝓝 0) :=

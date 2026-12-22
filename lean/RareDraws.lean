@@ -36,7 +36,7 @@ theorem seen_le (G : Perm (Fin L)) (c : Fin L) :
 
 variable (hs : Sizes L K h p) {A : Finset (Fin L)} (hA : A.card = K) {a : Fin L} (ha : a ∈ A)
 
-include hs hA ha in
+include hs in
 theorem chance_seen {c : Fin L} {e : ℝ}
     (hc : ∀ i : Fin L, i.val < h → (∑ G, rowLaw p h A a G * if G i = c then 1 else 0) ≤ e) :
     (∑ G, rowLaw p h A a G * if c ∈ lead h G then 1 else 0) ≤ h*e := by
@@ -108,7 +108,7 @@ theorem stale_chance :
       rw [sampled_two_draws ht (mem_offDiag.mp hij).2.2 (fun G => s a G * s c G) (s c)]
       refine mul_le_mul_of_nonneg_left ?_ (sum_nonneg fun G _ =>
         mul_nonneg (hln G) (mul_nonneg (hs0 _ _) (hs0 _ _)))
-      refine chance_seen hs hA ha fun i hi => ?_
+      refine chance_seen hs fun i hi => ?_
       have := chance_other hs hA ha hi hca
       rwa [if_neg hcA] at this
     refine (sum_le_sum e1).trans ?_
@@ -122,7 +122,7 @@ theorem stale_chance :
         _ = (lead h G).card := by simp [s]
         _ = h := by rw [lead_card hs.le]
     have e3 : ∑ G, rowLaw p h A a G * s a G ≤ h*(p/h) :=
-      chance_seen hs hA ha fun i hi => (chance_a hs hA ha hi).le
+      chance_seen hs fun i hi => (chance_a hs hA ha hi).le
     have e4 : ∑ G, ∑ c ∈ univ \ A, rowLaw p h A a G * (s a G * s c G) ≤ h*p := by
       refine (sum_le_sum fun G _ => e2 G).trans ?_
       rw [← mul_sum]

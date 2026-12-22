@@ -40,7 +40,7 @@ theorem level_mono (f m : Prop) {r s e₁ e₂ : ℝ} (hr : 0 ≤ r) (hrs : r �
   split <;> split <;> first | exact le_rfl | gcongr
 
 open Classical in
-theorem level_step (f m : Prop) {r e₁ e₂ : ℝ} (hr : 1 ≤ r) (h1 : 0 ≤ e₁) (h2 : 0 ≤ e₂) :
+theorem level_step (f m : Prop) {r e₁ e₂ : ℝ} (_hr : 1 ≤ r) (h1 : 0 ≤ e₁) (h2 : 0 ≤ e₂) :
     level f m (r-1) e₁ e₂ + (if f then 0 else e₁*level True m (r-1) e₁ e₂) +
       (if m then 0 else e₂*level f True (r-1) e₁ e₂) ≤ level f m r e₁ e₂ := by
   have h3 : 0 ≤ e₁*e₂ := mul_nonneg h1 h2

@@ -31,7 +31,7 @@ theorem budget_small (hm : Tendsto m l atTop) (hN1 : ∀ᶠ i in l, 1 ≤ N i)
       calc (m i:ℝ) = √(m i:ℝ)*√(m i:ℝ) := (mul_self_sqrt h0.le).symm
         _ ≤ _ := mul_le_mul_of_nonneg_left (Nat.le_ceil _) hs.le
 
-theorem four_pow_ge {G : ℝ} (hG : 0 ≤ G) : 8*rexp G ≤ 2^(⌈2*G⌉₊+3) := by
+theorem four_pow_ge {G : ℝ} (_hG : 0 ≤ G) : 8*rexp G ≤ 2^(⌈2*G⌉₊+3) := by
   have h1 : rexp G ≤ 2^⌈2*G⌉₊ := by
     have h2 : (1:ℝ)/2 ≤ log 2 := by
       have := one_sub_inv_le_log_of_pos (show (0:ℝ) < 2 by norm_num)
@@ -71,7 +71,7 @@ theorem head_bound {M G h B ε : ℝ} (hM : 0 ≤ M) (hG : 0 < G) (hh : h ≤ G+
     _ ≤ √M*(√G+ε*√G) := mul_le_mul_of_nonneg_left h3 (sqrt_nonneg _)
     _ = _ := by ring
 
-theorem deep_bound {M G a n δ S Q ε : ℝ} (hn : 0 < n) (hδ : 0 < δ) (hS : 0 < S) (hG : 0 ≤ G)
+theorem deep_bound {M G a n δ S Q ε : ℝ} (hn : 0 < n) (hδ : 0 < δ) (hS : 0 < S) (_hG : 0 ≤ G)
     (ha0 : 0 ≤ a) (ha : a ≤ 3*G) (hSS : S^2 = M*G) (hSQ : S ≤ Q) (hε : 576/δ^2*(Q/n^2) ≤ ε) :
     64*a^2*M^2/(n^2*(δ*S)^2) ≤ ε*S := by
   have h1 : a^2*M^2 ≤ 9*(S^2)^2 := by

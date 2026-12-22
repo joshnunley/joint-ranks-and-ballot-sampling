@@ -105,13 +105,12 @@ theorem level_step {i : ℕ} (h2 : 2 ≤ i) (hi : i ≤ L) :
 
 variable (hL : 2 ≤ L) (hJ : L < J)
 
-include hL hJ in
+include hJ in
 theorem answer_mid {j : ℕ} (h2 : 2 ≤ j) (hj : j ≤ L) :
     answer L J j = level L J j - level L J (j+1) := by
   unfold answer
   rw [if_neg (by omega),if_neg (by omega),if_neg (by omega)]
 
-include hJ in
 theorem answer_top (h0 : 2 ≤ J) : answer L J J = gap J := by
   unfold answer
   rw [if_neg (by omega),if_neg (by omega),if_pos rfl]
@@ -132,7 +131,7 @@ theorem pass_first {i : ℕ} (hi : i ≤ 1) :
       simp [holds,this]
   · intro h; simp at h; omega
 
-include hL hJ in
+include hJ in
 theorem pass_pair {i : ℕ} (h2 : 2 ≤ i) (hi : i ≤ L) :
     pass (L:=L) i (.inl 1 : Zone J) = level L J i := by
   have h : level L J i = level L J i - level L J (J+1) := by rw [level_top (i:=J+1) (by omega)]; ring
@@ -142,7 +141,7 @@ theorem pass_pair {i : ℕ} (h2 : 2 ≤ i) (hi : i ≤ L) :
   by_cases hij : i ≤ j
   · rw [if_pos hij,if_pos hij]
     by_cases hj : j ≤ L
-    · rw [if_pos (by simp [holds]; omega),answer_mid hL hJ (by omega) hj]
+    · rw [if_pos (by simp [holds]; omega),answer_mid hJ (by omega) hj]
     · rw [if_neg (by simp [holds]; omega),level_top (i:=j) (by omega),level_top (i:=j+1) (by omega)]
       ring
   · rw [if_neg hij,if_neg hij]
@@ -150,7 +149,7 @@ theorem pass_pair {i : ℕ} (h2 : 2 ≤ i) (hi : i ≤ L) :
 include hL hJ in
 theorem pass_pair_one :
     pass (L:=L) 1 (.inl 1 : Zone J) = answer L J 1 + level L J 2 := by
-  rw [← pass_pair hL hJ le_rfl hL]
+  rw [← pass_pair hJ le_rfl hL]
   unfold pass
   have h : ∑ j ∈ range (J+1), (if j = 1 then answer L J 1 else 0) = answer L J 1 := by
     rw [sum_ite_eq' (range (J+1)) 1,if_pos (mem_range.mpr (by omega))]
@@ -176,7 +175,7 @@ theorem pass_side {i : ℕ} {k : Fin (J+1)} (h2 : 2 ≤ k.val) (hk : k.val ≤ L
       if_pos (mem_range.mpr k.isLt),if_pos (mem_range.mpr (by omega))]
   rw [← h]
   refine sum_congr rfl fun j _ => ?_
-  have ht := answer_top hJ (by omega)
+  have ht := answer_top (L:=L) (J:=J) (by omega)
   by_cases h1 : j = k.val
   · have h3 : k.val ≠ J := by omega
     rw [h1]
@@ -191,7 +190,7 @@ include hL hJ in
 theorem pass_rest : pass (L:=L) J (.inl 2 : Zone J) = gap J := by
   unfold pass
   rw [sum_eq_single J]
-  · simp [holds,answer_top hJ (by omega)]
+  · simpa [holds] using answer_top (L:=L) (J:=J) (by omega)
   · intro j _ hj; simp [holds,hj]
   · intro h; simp at h
 
@@ -345,7 +344,7 @@ def ladder (hroom : ∑ i ∈ Icc 2 L, 1/gap i ≤ 1/gap J) : Design J where
                 have : k.val ≠ i := fun e => hk (Fin.ext e)
                 simp [holds]; omega
               · simp
-            rw [h3,pass_pair hL hJ (by omega) hi,answer_mid hL hJ (by omega) hi]
+            rw [h3,pass_pair hJ (by omega) hi,answer_mid hJ (by omega) hi]
             have a1 : ¬ i ≤ 1 := by omega
             have a2 : 1 ≤ i := by omega
             have g := gap_pos i

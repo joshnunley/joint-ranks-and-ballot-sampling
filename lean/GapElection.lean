@@ -33,6 +33,7 @@ def law (ξ : Fin G → Bool) (v : Atom Ω G ℓ) : ℝ :=
 
 variable {p X Y}
 
+omit [Fintype Ω] in
 theorem along_member (ξ : Fin G → Bool) (i : ℕ) (v : Atom Ω G ℓ) :
     along (rivals X Y ξ) i (member own v) = path X Y own (ξ v.2.1) i v.1 := by
   unfold along path rivals member
@@ -50,6 +51,7 @@ theorem rivals_nonneg (hX : ∀ b i, 0 ≤ X b i) (hY : ∀ i, 0 ≤ Y i) (ξ : 
   · simpa [rivals] using hX _ _
   · simpa [rivals] using hY _
 
+omit [Fintype Ω] in
 theorem path_nonneg (hX : ∀ b i, 0 ≤ X b i) (hY : ∀ i, 0 ≤ Y i) (b : Bool) (i : ℕ) (ω : Ω) :
     0 ≤ path X Y own b i ω := by
   refine sum_nonneg fun j _ => ?_
@@ -96,7 +98,7 @@ theorem law_sum (ξ : Fin G → Bool) (F : Ω → Fin G → ℝ) (K : (∀ i, Fi
 
 include hℓ in
 theorem card_pos' : (0:ℝ) < Fintype.card (∀ i, Fin (ℓ i)) := by
-  haveI : ∀ i, Nonempty (Fin (ℓ i)) := fun i => ⟨⟨0,hℓ i⟩⟩
+  have : ∀ i, Nonempty (Fin (ℓ i)) := fun i => ⟨⟨0,hℓ i⟩⟩
   exact Nat.cast_pos.mpr Fintype.card_pos
 
 include hℓ in
@@ -159,7 +161,6 @@ theorem scale_ge (hm : ∀ ω, p false ω ≤ p true ω) (h1 : 1 ≤ mass p fals
   calc (G:ℝ) = ∑ _g : Fin G, (1:ℝ) := by simp
     _ ≤ _ := sum_le_sum fun g _ => by cases ξ g <;> linarith
 
-include hG in
 theorem scale_flip {ξ : Fin G → Bool} {g : Fin G} (hg : ξ g = false) :
     scale p (Function.update ξ g true) = scale p ξ + (mass p true - mass p false)/G := by
   unfold scale mean
@@ -178,7 +179,7 @@ theorem law_flip (hp : ∀ b ω, 0 ≤ p b ω) (hm : ∀ ω, p false ω ≤ p tr
   have hZ := scale_ge hG hm h1 ξ
   have h2 : mass p false ≤ mass p true := sum_le_sum fun ω _ => hm ω
   have hc : 0 ≤ (mass p true - mass p false)/G := div_nonneg (by linarith) hG'.le
-  have hf := scale_flip (p:=p) hG hg
+  have hf := scale_flip (p:=p) hg
   set c := (mass p true - mass p false)/G
   set z := scale p ξ
   have h3 : p (ξ v.2.1) v.1 ≤ p (Function.update ξ g true v.2.1) v.1 := by

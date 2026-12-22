@@ -99,7 +99,7 @@ theorem path_line {i : ℕ} (hi : i < r) (b : Bool) (ω : δ.Full) :
       by_cases ho : δ.owns j.val ω = true
       · simp only [ho,if_true,Xr,X,δ.owns_used _ _ ho,Y]
         field_simp
-      · simp only [ho,if_false,Yr,Y]
+      · simp only [ho,Yr,Y]
         field_simp; simp
     · simp [hij]
   rw [h1,sum_add_distrib,telescope _ hi.le]
@@ -370,7 +370,7 @@ theorem load_eq (hκ : 0 ≤ κ) (hr : J < r) :
     · have hz : t j.val = 0 := by
         have hj : j.val ≠ 0 := fun h => hu (by rw [h]; exact δ.used_zero)
         simp [t,turn,hj,δ.ψ_used _ (by simpa using hu)]
-      simp only [hu,if_false,hz,Y]; simp; ring
+      simp only [hu,hz,Y]; simp; ring
   have h2 : ∑ j ∈ range r, κ * (((j:ℝ)+1) * t j) = -(κ^2*(μ*τ/2)) *
       ∑ j ∈ range r, ((j:ℝ)+1) * gap j * (δ.flow j - δ.flow (j+1)) +
         κ * ((δ.first κ μ τ false + δ.first κ μ τ true)/2) := by

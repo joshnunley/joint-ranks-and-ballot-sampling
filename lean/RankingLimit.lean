@@ -17,7 +17,7 @@ theorem list_score (xs : List ℝ) (j : ℕ) (z : ℝ) :
     rw [Fin.sum_univ_succ]
     congr 1
     · rw [Fin.sum_univ_succ]
-      simp [Fin.le_def]
+      simp
     · refine sum_congr rfl fun i _ => ?_
       rw [Fin.sum_univ_succ]
       simp only [List.get_eq_getElem,Fin.val_succ,List.getElem_cons_succ,Fin.succ_le_succ_iff,

@@ -130,7 +130,7 @@ theorem row_mark_le (hs : Sizes L K h p) (A : Finset (Fin L)) (a : Fin L) (E : E
   linarith
 
 /-- What a spoiled history contains. -/
-theorem spoiled_pattern (hs : Sizes L K h p) {A : Finset (Fin L)} {a : Fin L} {S : History T L}
+theorem spoiled_pattern (_hs : Sizes L K h p) {A : Finset (Fin L)} {a : Fin L} {S : History T L}
     (h0 : trueWeight p h A a S ≠ 0) (hf : ¬ Fresh (seen h S) a) :
     ∃ j k, j ≠ k ∧ a ∈ seen h S j ∧ ∃ c, c ∉ A ∧ c ∈ seen h S j ∧ c ∈ seen h S k := by
   unfold Fresh at hf

@@ -102,7 +102,7 @@ theorem full_bound (hf : 0 < f) (hk : ∀ i, 0 < k i) (e : Name k f ≃ Fin m) {
       W * Fintype.card (Voter k)) :
     ∑ i, x i/((i.val:ℝ)+1) ≤ distortion T m limit * W := by
   classical
-  haveI : ∀ i, Nonempty (Fin (k i)) := fun i => ⟨⟨0,hk i⟩⟩
+  have : ∀ i, Nonempty (Fin (k i)) := fun i => ⟨⟨0,hk i⟩⟩
   have hm : 0 < m := by
     have : 0 < Fintype.card (Name k f) := Fintype.card_pos_iff.mpr ⟨.inr ⟨0,hf⟩⟩
     rwa [Fintype.card_congr e,Fintype.card_fin] at this
