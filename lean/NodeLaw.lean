@@ -111,9 +111,17 @@ theorem oddMass_total (hs : 0 < s) (hh : 0 < h) : ∑ t : Fin (2*s), oddMass s h
     _ ≤ (s:ℝ)^2/(s:ℝ)^2 := by rw [← sum_div]; exact div_le_div_of_nonneg_right h1 hs'.le
     _ = 1 := div_self hs'.ne'
 
-theorem node_pair (hs : 2 ≤ s) (hh : 0 < h) : Pair (at' s) (oddLaw s h) (evenLaw s h) := by
-  have hs0 : 0 < s := by omega
-  have hs' : (2:ℝ) ≤ s := by exact_mod_cast hs
+theorem even_count (s : ℕ) (q : ℝ) : ∑ t ∈ range (2*s), (if Even t then q else 0) = s*q := by
+  induction s with
+  | zero => simp
+  | succ s ih =>
+    rw [show 2*(s+1) = 2*s+1+1 by ring,sum_range_succ,sum_range_succ,ih,if_pos (even_two_mul s),
+      if_neg (by simp)]
+    push_cast; ring
+
+theorem node_pair (hs : 0 < s) (hh : 0 < h) : Pair (at' s) (oddLaw s h) (evenLaw s h) := by
+  have hs0 : 0 < s := hs
+  have hs' : (1:ℝ) ≤ s := by exact_mod_cast hs
   have hc (i) : 0 ≤ evenLaw s h i := by
     rcases i with _ | t
     · exact le_rfl
@@ -136,15 +144,16 @@ theorem node_pair (hs : 2 ≤ s) (hh : 0 < h) : Pair (at' s) (oddLaw s h) (evenL
   · rw [Fintype.sum_option]
     change 0+_ ≤ (1:ℝ)
     rw [zero_add]
-    calc ∑ t : Fin (2*s), evenLaw s h (some t) ≤ ∑ _t : Fin (2*s), 1/(s:ℝ)^2 := by
+    calc ∑ t : Fin (2*s), evenLaw s h (some t) ≤
+        ∑ t : Fin (2*s), (if Even t.val then 1/(s:ℝ)^2 else 0) := by
           refine sum_le_sum fun t _ => ?_
           change (if Even t.val then _ else _) ≤ _
           split
           · exact div_le_div_of_nonneg_right (taper_high hs0 hh _) (by positivity)
-          · positivity
-      _ = 2/(s:ℝ) := by
-          rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
-          push_cast; field_simp
+          · exact le_rfl
+      _ = 1/(s:ℝ) := by
+          rw [← Finset.sum_range (fun t => if Even t then 1/(s:ℝ)^2 else 0),even_count]
+          field_simp
       _ ≤ 1 := by rw [div_le_one (by linarith)]; exact hs'
 
 /-- The disagreement is an alternating sum. -/
