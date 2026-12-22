@@ -73,8 +73,7 @@ theorem cost_pos (hx : ∀ i, 0 ≤ x i) (h : 0 < gain x) : 0 < cost x := by
 /-- One finite list gives a bound for every rule and every large m. -/
 theorem list_bound (hx : ∀ i, 0 ≤ x i) (hs : ∑ i, x i ≤ 1) (hg : 0 < gain x) {B : ℝ}
     (hB : √(cost x) < B) :
-    ∀ᶠ m : ℕ in atTop, ∀ T (limit : Asked T m → Prop), limit (fun _ => ∅) →
-      gain x/B*√m ≤ distortion T m limit := by
+    ∀ᶠ m : ℕ in atTop, ∀ G ∈ fullFactors m, gain x/B*√m ≤ G := by
   have hQ := cost_pos hx hg
   set q := √(cost x) with hq
   have hq0 : 0 < q := sqrt_pos.mpr hQ
@@ -102,7 +101,7 @@ theorem list_bound (hx : ∀ i, 0 ≤ x i) (hs : ∑ i, x i ≤ 1) (hg : 0 < gai
     have h1 : ContinuousAt (fun t : ℝ => c*t + r*t^2) 0 := by fun_prop
     exact h1.eventually_lt_const (by simp)
   filter_upwards [ht.eventually E1,ht.eventually E2,ht.eventually E3,eventually_gt_atTop 0]
-    with m e1 e2 e3 hm T limit h0
+    with m e1 e2 e3 hm G hG
   set s := √(m:ℝ) with hs'
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm
   have hs0 : 0 < s := sqrt_pos.mpr hm'
@@ -183,7 +182,7 @@ theorem list_bound (hx : ∀ i, 0 ≤ x i) (hs : ∑ i, x i ≤ 1) (hg : 0 < gai
               div_le_div₀ (add_nonneg h.le (hA0.trans hA1)) (by linarith) h1 (hk1 i)
           _ = (q + a (1/s)*(1/s)*q/later x i)/s := by field_simp
           _ ≤ _ := div_le_div_of_nonneg_right (e2 i h).le hs0.le
-  have h := full_bound (T:=T) (limit:=limit) hf hk e h0 hx (div_pos hB0 hs0) hW
+  have h := full_bound hf hk e hG hx hW
   change gain x ≤ _ at h
   calc gain x/B*s = gain x/(B/s) := by field_simp
     _ ≤ _ := (div_le_iff₀ (div_pos hB0 hs0)).mpr h
@@ -192,10 +191,9 @@ theorem value_pos : 0 < V 0 := by
   refine lt_of_lt_of_le ?_ (zero_bracket 1 one_pos).1
   norm_num [backward,step]
 
-/-- No rule beats 2√(V(0)m), even with complete rankings and any number of draws. -/
-theorem full_lower {C : ℝ} (hC0 : 0 < C) (hC : C < V 0) :
-    ∀ᶠ m : ℕ in atTop, ∀ T (limit : Asked T m → Prop), limit (fun _ => ∅) →
-      2*√(C*m) ≤ distortion T m limit := by
+/-- No rule beats 2√(V(0)m), even when it knows every ranking. -/
+theorem known_lower {C : ℝ} (hC0 : 0 < C) (hC : C < V 0) :
+    ∀ᶠ m : ℕ in atTop, ∀ G ∈ fullFactors m, 2*√(C*m) ≤ G := by
   obtain ⟨_,⟨xs,hf,rfl⟩,hw⟩ := exists_lt_of_lt_csSup (s:=attainable 0) ⟨_,contains 0 1⟩ hC
   rw [list_score] at hw
   set x : Fin xs.length → ℝ := xs.get
@@ -220,11 +218,25 @@ theorem full_lower {C : ℝ} (hC0 : 0 < C) (hC : C < V 0) :
         _ = _ := by rw [hq,hr]
     rw [h1]
     nlinarith [sq_nonneg (gain x-2*cost x),mul_lt_mul_of_pos_left hw hQ]
-  filter_upwards [list_bound hx hs hg hB] with m h T limit h0
-  refine le_trans (le_of_eq ?_) (h T limit h0)
+  filter_upwards [list_bound hx hs hg hB] with m h G hG
+  refine le_trans (le_of_eq ?_) (h G hG)
   rw [sqrt_mul hC0.le]
   field_simp
 
+/-- The bound holds with complete rankings and any number of draws. -/
+theorem full_lower {C : ℝ} (hC0 : 0 < C) (hC : C < V 0) :
+    ∀ᶠ m : ℕ in atTop, ∀ T (limit : Asked T m → Prop), limit (fun _ => ∅) →
+      2*√(C*m) ≤ distortion T m limit := by
+  filter_upwards [known_lower hC0 hC,eventually_gt_atTop 0] with m h hm T limit h0
+  exact le_csInf ⟨_,uniform_factor hm h0⟩ fun G hG => h G (draws_full hG)
+
+/-- The bound holds for every kind of exact counts. -/
+theorem data_lower {C : ℝ} (hC0 : 0 < C) (hC : C < V 0) :
+    ∀ᶠ m : ℕ in atTop, ∀ K : Set (Ballot m → ℤ), 2*√(C*m) ≤ dataCost K := by
+  filter_upwards [known_lower hC0 hC,eventually_gt_atTop 0] with m h hm K
+  exact le_csInf ⟨_,data_nonempty hm K⟩ fun G hG => h G (data_full K hG)
+
 #print axioms list_bound
 #print axioms full_lower
+#print axioms data_lower
 end JointRanks.Rankings

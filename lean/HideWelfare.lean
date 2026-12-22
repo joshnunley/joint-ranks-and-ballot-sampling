@@ -209,6 +209,24 @@ theorem hide_exact (e : Cand k L o ≃ Fin m) (hd : d < A.card) (hd1 : 1 ≤ d)
   · rw [heq θ _ (by rw [card_singleton]; exact hd1)]
     exact single_flag R R.block hc
 
+omit R in
+/-- A cost that obeys the lower bounds from complete rankings and from hidden names. Limited
+draws and exact tables are two examples. -/
+structure Hard (S : ℕ → ℕ → ℕ → ℝ) : Prop where
+  full : ∀ C : ℝ, 0 < C → C < V 0 → ∀ᶠ m : ℕ in Filter.atTop, ∀ T d : ℕ, 2*√(C*m) ≤ S m T d
+  hide : ∀ {r L o b m d : ℕ} {k : Fin r → ℕ} {P α : ℕ → ℕ → ℝ} {A : Finset (Fin L)}
+    {x : Fin r → ℝ} {y W : ℝ} (_ : Room r L o b k P α A) (_ : Cand k L o ≃ Fin m), d < A.card →
+    1 ≤ d → (∀ j k, j+k+1 ≤ d → A.card*α j k = P (j+1) k) → (∀ i, 0 ≤ x i) → 0 ≤ y → 0 < W →
+    Cap r L o b k A x y (α 0 (b-1)) (1/A.card) W → ∀ T : ℕ,
+      (gain x + y*A.card*solo r b (α 0 (b-1)))/W ≤ S m T d
+
+omit R in
+theorem draws_hard : Hard drawCost where
+  full C h0 h1 := by
+    filter_upwards [JointRanks.Rankings.full_lower h0 h1] with m h T d
+    exact h T (perDraw d) fun _ => by simp
+  hide R e hd hd1 h1 hx hy hW0 hW T := hide_exact R e hd hd1 h1 hx hy hW0 hW T
+
 /-- Elections in which every reading of d positions has a small excess. -/
 theorem hide_near (e : Cand k L o ≃ Fin m) (hd : d < A.card) (hd1 : 1 ≤ d) (hdb : d ≤ b)
     (hη : 0 ≤ η) (h1 : ∀ j k, j+k+1 ≤ d → A.card*α j k ≤ P (j+1) k)

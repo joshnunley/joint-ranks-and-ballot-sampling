@@ -70,10 +70,10 @@ theorem order_small {h₀ l : ℝ} {s : ℕ} (h0 : 0 < h₀) (hs : 0 < s) (hl : 
   have := le_of_mul_le_mul_left this h0
   linarith
 
-theorem list_exact (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1) {h₀ δ : ℝ} (h0 : 0 < h₀)
+theorem list_exact {S : ℕ → ℕ → ℕ → ℝ} (hS : Hard S) (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1) {h₀ δ : ℝ} (h0 : 0 < h₀)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1/10) : ∀ᶠ m : ℕ in atTop, ∀ T d : ℕ, 0 < d →
       h₀ ≤ log m/(2*(d:ℝ)^2) →
-      (1-δ)/(1+5*δ)*(2*√(m*max 0 (worthOf x y (log m/(2*(d:ℝ)^2))))) ≤ drawCost m T d := by
+      (1-δ)/(1+5*δ)*(2*√(m*max 0 (worthOf x y (log m/(2*(d:ℝ)^2))))) ≤ S m T d := by
   obtain ⟨c,hc,hC⟩ := pair_step hx hy hs h0 hδ hδ1
   filter_upwards [hC,master_pow 1 2,master_pow (1/(2*h₀)) 1,exp_big (2*exp r) 2
     (show 0 < δ/8 by positivity),master_pow (2*(16/δ+1)) 6,eventually_gt_atTop 0]
@@ -136,7 +136,7 @@ theorem list_exact (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1
       alone := f1
       only := f2
       mass := f3 }
-  refine hfin.trans (hide_exact hR' e (by rw [hA]; exact g2) hd (fun j k hj => ?_) hx hy.le hW ?_ T)
+  refine hfin.trans (hS.hide hR' e (by rw [hA]; exact g2) hd (fun j k hj => ?_) hx hy.le hW ?_ T)
   · rw [hA]
     refine favored_same (d:=d) (lt_of_le_of_lt (Nat.cast_nonneg _) g4) (fun j k hj => ?_) hj
     have := node_same (n:=d-1) (s:=d) (by omega) (j:=j) (by omega)

@@ -1,4 +1,4 @@
-import Reading
+import DataCost
 import Value
 import Mathlib.Data.Fin.Tuple.Sort
 
@@ -95,12 +95,11 @@ def rivalWorth (a : Σ i, Fin (k i)) (g : Voter k) : Name k f → ℝ :=
   worth (if g a.1 = a.2 then a.1.val else r) g
 
 /-- Every rule faces the same electorate, so its lottery is the same. -/
-theorem full_bound (hf : 0 < f) (hk : ∀ i, 0 < k i) (e : Name k f ≃ Fin m) {T : ℕ}
-    {limit : Asked T m → Prop} (h0 : limit fun _ => ∅) {x : Fin r → ℝ} (hx : ∀ i, 0 ≤ x i) {W : ℝ}
-    (hW0 : 0 < W)
+theorem full_bound (hf : 0 < f) (hk : ∀ i, 0 < k i) (e : Name k f ≃ Fin m) {G : ℝ}
+    (hG : G ∈ fullFactors m) {x : Fin r → ℝ} (hx : ∀ i, 0 ≤ x i) {W : ℝ}
     (hW : ∀ c : Name k f, (∑ g : Voter k, ∑ a : Σ i, Fin (k i), x a.1 * rivalWorth a g c) ≤
       W * Fintype.card (Voter k)) :
-    ∑ i, x i/((i.val:ℝ)+1) ≤ distortion T m limit * W := by
+    ∑ i, x i/((i.val:ℝ)+1) ≤ G * W := by
   classical
   have : ∀ i, Nonempty (Fin (k i)) := fun i => ⟨⟨0,hk i⟩⟩
   have hm : 0 < m := by
@@ -141,42 +140,24 @@ theorem full_bound (hf : 0 < f) (hk : ∀ i, 0 < k i) (e : Name k f ≃ Fin m) {
           simp [div_eq_mul_inv]
       _ = _ := by
           rw [sum_const,card_univ,nsmul_eq_mul,mul_div_cancel_left₀ _ hn'.ne']
-  have hD : (∑ i, x i/((i.val:ℝ)+1))/W ≤ distortion T m limit := by
-    refine le_distortion hm h0 hn fun ρ G hG hρ => ?_
-    rw [div_le_iff₀ hW0]
-    let Q (c : Fin m) : ℝ := sampled (T:=T) (fun _ : Fin n => (1:ℝ)/n) fun y => ρ.output (P ∘ y) c
-    have hQ0 (c) : 0 ≤ Q c := sampled_nonneg (fun _ => by positivity) fun y =>
-      (ρ.output_lottery _).1 c
-    have hQ1 : ∑ c, Q c = 1 := by
-      unfold Q
-      rw [← sampled_sum]
-      simp only [(ρ.output_lottery _).2]
-      exact sampled_const (uniform_total hn) 1
-    have hearn (a) : Reading.earned ρ P (u a) = ∑ c, Q c * welfare (u a) c := by
-      unfold Reading.earned Q
-      rw [sampled_sum]
-      refine sum_congr rfl fun c _ => ?_
-      rw [mul_comm,← sampled_mul]
-      exact congrArg _ (funext fun y => mul_comm _ _)
-    calc _ = ∑ a : Σ i, Fin (k i), x a.1 * welfare (u a) (e (.inl a)) := hown.symm
-      _ ≤ ∑ a : Σ i, Fin (k i), x a.1 * (G * ∑ c, Q c * welfare (u a) c) :=
-          sum_le_sum fun a _ => mul_le_mul_of_nonneg_left
-            ((hρ P (u a) (hu a) _).trans_eq (by rw [hearn])) (hx a.1)
-      _ = G * ∑ c, Q c * ∑ a : Σ i, Fin (k i), x a.1 * welfare (u a) c := by
-          simp only [mul_sum]
-          rw [sum_comm]
-          exact sum_congr rfl fun c _ => sum_congr rfl fun a _ => by ring
-      _ ≤ G * ∑ c, Q c * W := by
-          refine mul_le_mul_of_nonneg_left (sum_le_sum fun c _ =>
-            mul_le_mul_of_nonneg_left ?_ (hQ0 c)) hG
-          have h := hW (e.symm c)
-          rw [sum_comm] at h
-          calc _ = (∑ a : Σ i, Fin (k i), ∑ g, x a.1 * rivalWorth a g (e.symm c))/n := by
-                rw [sum_div]
-                exact sum_congr rfl fun a _ => by rw [hwel,mul_div_assoc',mul_sum]
-            _ ≤ W := (div_le_iff₀ hn').mpr h
-      _ = _ := by rw [← sum_mul,hQ1,one_mul]
-  exact (div_le_iff₀ hW0).mp hD
+  obtain ⟨Q,⟨hQ0,hQ1⟩,hρ⟩ := hG.2 n hn P
+  calc _ = ∑ a : Σ i, Fin (k i), x a.1 * welfare (u a) (e (.inl a)) := hown.symm
+    _ ≤ ∑ a : Σ i, Fin (k i), x a.1 * (G * ∑ c, Q c * welfare (u a) c) :=
+        sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (hρ (u a) (hu a) _) (hx a.1)
+    _ = G * ∑ c, Q c * ∑ a : Σ i, Fin (k i), x a.1 * welfare (u a) c := by
+        simp only [mul_sum]
+        rw [sum_comm]
+        exact sum_congr rfl fun c _ => sum_congr rfl fun a _ => by ring
+    _ ≤ G * ∑ c, Q c * W := by
+        refine mul_le_mul_of_nonneg_left (sum_le_sum fun c _ =>
+          mul_le_mul_of_nonneg_left ?_ (hQ0 c)) hG.1
+        have h := hW (e.symm c)
+        rw [sum_comm] at h
+        calc _ = (∑ a : Σ i, Fin (k i), ∑ g, x a.1 * rivalWorth a g (e.symm c))/n := by
+              rw [sum_div]
+              exact sum_congr rfl fun a _ => by rw [hwel,mul_div_assoc',mul_sum]
+          _ ≤ W := (div_le_iff₀ hn').mpr h
+    _ = _ := by rw [← sum_mul,hQ1,one_mul]
 
 /-- Column totals of the election. -/
 theorem column_bound (hf : 0 < f) (hk : ∀ i, 0 < k i) {x : Fin r → ℝ} (hx : ∀ i, 0 ≤ x i) {W : ℝ}
