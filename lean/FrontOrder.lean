@@ -154,5 +154,5 @@ theorem early_order : ∃ c C : ℝ, 0 < c ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ 
   · exact (le_max_left _ _).trans (le_max_right _ _)
   all_goals exact (le_max_right _ _).trans (le_max_right _ _)
 
-#print axioms early_order
+#print axioms JointRanks.Reading.early_order
 end JointRanks.Reading

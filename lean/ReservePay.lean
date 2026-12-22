@@ -501,8 +501,8 @@ theorem pay_min (hx : ∀ i, 0 ≤ x i) (c : A) : min 1 (x c) ≤ draws F.p Q.N 
       div_nonneg (mul_nonneg Q.hχ.le (F.g_nonneg c)) (by linarith [Q.hβ])
     exact (min_le_right _ _).trans (by linarith)
 
-#print axioms pay_large
-#print axioms pay_min
+#print axioms JointRanks.Field.Rates.pay_large
+#print axioms JointRanks.Field.Rates.pay_min
 end Rates
 end Field
 end JointRanks

@@ -274,9 +274,9 @@ theorem plain_total (hp : 0 ≤ p) (hp1 : p ≤ 1) (hh : h ≤ L) (hA : A.card =
   simp only [lead_card hh,Fintype.card_fin,add_div,sum_add_distrib]
   linarith
 
-#print axioms rowLaw_total
-#print axioms chance_a
-#print axioms chance_other
-#print axioms rowLaw_le
-#print axioms plain_total
+#print axioms JointRanks.Rare.rowLaw_total
+#print axioms JointRanks.Rare.chance_a
+#print axioms JointRanks.Rare.chance_other
+#print axioms JointRanks.Rare.rowLaw_le
+#print axioms JointRanks.Rare.plain_total
 end JointRanks.Rare

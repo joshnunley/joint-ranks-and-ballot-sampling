@@ -231,5 +231,5 @@ theorem taper_sum {n v h s : ℕ} (hh : 0 < h) (hs : s = v+(2*h+2)) (hv : v < n)
   have e3 : ρ^(2*h+2)*ρ⁻¹^(2*h+2) = 1 := by rw [← mul_pow,mul_inv_cancel₀ hρ.ne',one_pow]
   linear_combination (8*s*(h*(h^2+2*n))*(4^n*((ρ+ρ⁻¹)/2)^n)*ρ⁻¹^v)*e3
 
-#print axioms taper_sum
+#print axioms JointRanks.Circle.taper_sum
 end JointRanks.Circle

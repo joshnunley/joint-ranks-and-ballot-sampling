@@ -261,5 +261,5 @@ theorem veil_tree (ht : Thin L K h T d x p ρ) (hclosed : Closed limit)
         sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (key _ (r.legal s)) (r.nonneg s)
     _ = _ := by rw [← sum_mul,r.total,one_mul]
 
-#print axioms veil_tree
+#print axioms JointRanks.Rare.veil_tree
 end JointRanks.Rare

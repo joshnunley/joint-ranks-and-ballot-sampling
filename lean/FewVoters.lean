@@ -335,7 +335,7 @@ theorem few_voters (hn : 2 ≤ n) (h : n*(n-1) ≤ m) {d : ℕ} (hd : 1 ≤ d) (
     (n:ℝ)*(m-n+1)/m ≤ sizedCost K n ∧ sizedCost K n < n :=
   ⟨few_lower (by omega) (le_trans (Nat.le_mul_of_pos_right n (by omega)) h) h K,few_strict hn hd hdm hK⟩
 
-#print axioms few_lower
-#print axioms few_strict
-#print axioms few_voters
+#print axioms JointRanks.Size.few_lower
+#print axioms JointRanks.Size.few_strict
+#print axioms JointRanks.Size.few_voters
 end JointRanks.Size

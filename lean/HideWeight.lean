@@ -413,9 +413,9 @@ theorem favor_eq (ha : a ∈ A) (hA : d < A.card) (h1 : ∀ j k, j+k+1 ≤ d →
       refine mul_left_cancel₀ hK0' ?_
       linear_combination (falling A.card j*falling Aᶜ.card k)*h5 - (P j k*falling Aᶜ.card k)*e1
 
-#print axioms flag_step
-#print axioms favor_step
-#print axioms alone_step
-#print axioms favor_le
-#print axioms favor_eq
+#print axioms JointRanks.Rare.flag_step
+#print axioms JointRanks.Rare.favor_step
+#print axioms JointRanks.Rare.alone_step
+#print axioms JointRanks.Rare.favor_le
+#print axioms JointRanks.Rare.favor_eq
 end JointRanks.Rare

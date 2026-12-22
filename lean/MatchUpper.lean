@@ -215,5 +215,5 @@ theorem match_upper (hm : 4 ≤ m) (hT : 2 ≤ T) {h u s a t : ℕ} (hh : 0 < h)
     exact mul_le_mul_of_nonneg_left hq3 hs.le
   linarith
 
-#print axioms match_upper
+#print axioms JointRanks.Reading.match_upper
 end JointRanks.Reading

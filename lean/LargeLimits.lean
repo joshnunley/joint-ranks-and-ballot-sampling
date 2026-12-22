@@ -150,6 +150,6 @@ theorem budget_large (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/
     Tendsto (fun i => readCost (m i) (N i)/(2*√(V 0*m i))) l (𝓝 1) :=
   budget_large_any hm hN ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,read_early h⟩)
 
-#print axioms sample_large
-#print axioms budget_large
+#print axioms JointRanks.Reading.sample_large
+#print axioms JointRanks.Reading.budget_large
 end JointRanks.Reading

@@ -185,6 +185,6 @@ theorem sized_upper_full (hn : 0 < n) (hm : 0 < m) :
     sizedCost (tableStats m m) n ≤ n*share (m/(n:ℝ)^2) :=
   csInf_le (sized_below _ _) (full_member hn hm le_rfl)
 
-#print axioms sized_upper
-#print axioms sized_upper_full
+#print axioms JointRanks.Templates.sized_upper
+#print axioms JointRanks.Templates.sized_upper_full
 end JointRanks.Templates

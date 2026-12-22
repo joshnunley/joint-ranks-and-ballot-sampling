@@ -632,6 +632,6 @@ theorem share_lt {μ : ℝ} (hμ : 0 < μ) : share μ < 2*√(V 0*μ) := by
   rw [← ht1] at hhigh
   linarith [hlow2.trans (hlow.trans hdef)]
 
-#print axioms share_upper
-#print axioms share_lt
+#print axioms JointRanks.Templates.share_upper
+#print axioms JointRanks.Templates.share_lt
 end JointRanks.Templates

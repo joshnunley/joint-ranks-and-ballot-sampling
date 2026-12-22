@@ -212,6 +212,6 @@ theorem estimate_reads {B B' : Ballot m} {ω : D.Step} (h : ∀ r ∈ D.asked ω
   · unfold guess
     rw [if_neg hr,if_neg hr,ite_self,ite_self]
 
-#print axioms fair
-#print axioms estimate_reads
+#print axioms JointRanks.Degree.Plan.fair
+#print axioms JointRanks.Degree.Plan.estimate_reads
 end JointRanks.Degree.Plan

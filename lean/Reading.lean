@@ -310,7 +310,7 @@ theorem distortion_mono {limit' : Asked T m → Prop} (hm : 0 < m) (h0 : limit f
     (hl : ∀ S, limit S → limit' S) : distortion T m limit' ≤ distortion T m limit :=
   csInf_le_csInf (factors_below T m limit') ⟨_,uniform_factor hm h0⟩ (factors_mono hl)
 
-#print axioms sampled_prod
-#print axioms uniform_factor
-#print axioms le_distortion
+#print axioms JointRanks.Reading.sampled_prod
+#print axioms JointRanks.Reading.uniform_factor
+#print axioms JointRanks.Reading.le_distortion
 end JointRanks.Reading

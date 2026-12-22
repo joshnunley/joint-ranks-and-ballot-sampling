@@ -200,6 +200,6 @@ theorem front_order : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ m T d : ℕ, 0 < m 
   · exact (mul_le_mul_of_nonneg_right (min_le_left _ _) hs).trans (hE m T d hm hT hd he).1
   · exact (mul_le_mul_of_nonneg_right (min_le_right _ _) hs).trans (hL m T d hm hd he)
 
-#print axioms front_order
+#print axioms JointRanks.Degree.front_order
 
 end JointRanks.Degree

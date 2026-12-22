@@ -210,5 +210,5 @@ theorem coarse_error (hμ : 0 < μ) (r : ℕ) {K : ℕ} (hK : 0 < K) :
         gcongr; exact h.after_mean hμ r
     _ = _ := by ring
 
-#print axioms coarse_error
+#print axioms JointRanks.Templates.coarse_error
 end JointRanks.Templates

@@ -258,5 +258,5 @@ theorem twice_shared (hs : Dilute L K h p ρ) (hclosed : Closed limit)
     rw [flatWeight_empty,prod_congr rfl fun i _ => e2 i]
     simp [shareΨ,matched,seen,cut,names]
 
-#print axioms twice_shared
+#print axioms JointRanks.Rare.twice_shared
 end JointRanks.Rare

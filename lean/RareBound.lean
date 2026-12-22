@@ -145,6 +145,6 @@ theorem ratio_lower {ι : Type} {l : Filter ι} {m H' K' h' L' θ E D : ι → �
   have h7 : c*s*(s*(K' i/s*(1+h' i/K' i)*E i)) ≤ D i*(s*(K' i/s*(1+h' i/K' i)*E i)) := by linarith
   exact le_of_mul_le_mul_right h7 (mul_pos hs hd)
 
-#print axioms rare_bound
-#print axioms ratio_lower
+#print axioms JointRanks.Rare.rare_bound
+#print axioms JointRanks.Rare.ratio_lower
 end JointRanks.Rare

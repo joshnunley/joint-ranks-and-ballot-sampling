@@ -124,7 +124,7 @@ theorem sized_voters (hm : 0 < m) (hn : 0 < n) {d : ℕ} (hd : d = 1) (h : table
     have h2 := (hu i).2.2 o ((P i).symm a) (Nat.zero_le _)
     simpa using h2
 
-#print axioms sized_columns
-#print axioms sized_one
-#print axioms sized_voters
+#print axioms JointRanks.Reading.sized_columns
+#print axioms JointRanks.Reading.sized_one
+#print axioms JointRanks.Reading.sized_voters
 end JointRanks.Reading

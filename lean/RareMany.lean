@@ -173,5 +173,5 @@ theorem many_lower (hR : Tendsto (fun i => scarcity (m i) (T i)) l atTop) {c : â
   exact draws_hyp (inv_nonneg.mpr (by linarith)) hs
     (compared_many hs.p0 hs.p1 hh hz.2.2.2 (marking_balance hh hz.1 (hÎ¸0 i) h1)) r
 
-#print axioms many_lower
+#print axioms JointRanks.Rare.many_lower
 end JointRanks.Rare

@@ -498,7 +498,7 @@ theorem sample_middle (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i)
       _ = K*c₁*(log (m i:ℝ)/d i) := by ring
       _ ≤ _ := h3
 
-#print axioms table_precision
-#print axioms sample_precision
-#print axioms sample_middle
+#print axioms JointRanks.Degree.table_precision
+#print axioms JointRanks.Degree.sample_precision
+#print axioms JointRanks.Degree.sample_middle
 end JointRanks.Degree

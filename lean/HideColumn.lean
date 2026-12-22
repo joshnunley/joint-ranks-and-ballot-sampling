@@ -169,7 +169,7 @@ theorem share_hidden (_hb : b ≤ L) (a : {a // a ∈ A}) (v : Voter k × Perm (
     unfold share size long
     rw [if_neg (lt_irrefl _)]
 
-#print axioms alone_mean
-#print axioms before_mean
-#print axioms share_hidden
+#print axioms JointRanks.Hide.alone_mean
+#print axioms JointRanks.Hide.before_mean
+#print axioms JointRanks.Hide.share_hidden
 end JointRanks.Hide

@@ -272,6 +272,6 @@ theorem size_sharp {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ C : ℝ, ∀�
   have h12 : ((1-ε)*scale m)*(1+4*δ) ≤ F*(1+4*δ) := by linarith
   exact le_of_mul_le_mul_right h12 (by positivity)
 
-#print axioms size_finite
-#print axioms size_sharp
+#print axioms JointRanks.Size.size_finite
+#print axioms JointRanks.Size.size_sharp
 end JointRanks.Size

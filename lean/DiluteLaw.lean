@@ -460,7 +460,7 @@ theorem veil_rational {p ρ : ℚ} (h : ℕ) (A : Finset (Fin L)) (a : Fin L) (G
       (mul_mem (hq p) (hm _))) (div_mem (natCast_mem F _) (hf _ _))
   exact this
 
-#print axioms veilLaw_total
-#print axioms veil_both
-#print axioms veil_rational
+#print axioms JointRanks.Rare.veilLaw_total
+#print axioms JointRanks.Rare.veil_both
+#print axioms JointRanks.Rare.veil_rational
 end JointRanks.Rare

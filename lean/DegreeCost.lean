@@ -82,5 +82,5 @@ theorem circle_decay {N n v : ℕ} (hv : v ≤ n) (hn : n ≤ N) {s : ℝ} (hs :
         rw [show N-v = (n-v)+(N-n) by omega,pow_add]; ring
     _ ≤ _ := mul_le_mul (circle_weight hv hs hs1) h3 (by positivity) (exp_pos _).le
 
-#print axioms circle_decay
+#print axioms JointRanks.Degree.circle_decay
 end JointRanks.Degree

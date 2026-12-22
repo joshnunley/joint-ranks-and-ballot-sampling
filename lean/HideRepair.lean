@@ -115,5 +115,5 @@ theorem root_mean (n : ℕ) (i : Fin (n+1)) :
   rw [div_le_iff₀ (by norm_num),div_add' _ _ _ hq.ne',div_le_iff₀ hq]
   nlinarith
 
-#print axioms root_mean
+#print axioms JointRanks.Hide.root_mean
 end JointRanks.Hide

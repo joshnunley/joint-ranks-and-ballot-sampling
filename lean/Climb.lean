@@ -121,6 +121,6 @@ theorem climb_bound (hl : 0 < l) (hη : 0 < η) (hp : ∀ ω, 0 ≤ p ω) (hs : 
   simp only [mul_zero,zero_add] at h1
   linarith only [h1,h0]
 
-#print axioms climb_bound
-#print axioms climb_mass
+#print axioms JointRanks.climb_bound
+#print axioms JointRanks.climb_mass
 end JointRanks

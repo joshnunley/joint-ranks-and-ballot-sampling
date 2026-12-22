@@ -222,7 +222,7 @@ theorem filler_column {C : ℕ → ℝ} (hC : ∀ (f : Fin u) (o : Bool) (j : Fi
   rw [sum_add_distrib]
   exact add_le_add h2 h1
 
-#print axioms own_pay
-#print axioms active_column
-#print axioms filler_column
+#print axioms JointRanks.Size.own_pay
+#print axioms JointRanks.Size.active_column
+#print axioms JointRanks.Size.filler_column
 end JointRanks.Size

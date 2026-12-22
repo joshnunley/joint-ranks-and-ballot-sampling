@@ -200,7 +200,7 @@ theorem law_flip (hp : ∀ b ω, 0 ≤ p b ω) (hm : ∀ ω, p false ω ≤ p tr
 
 end law
 
-#print axioms law_sum
-#print axioms law_left
-#print axioms law_flip
+#print axioms JointRanks.Rankings.law_sum
+#print axioms JointRanks.Rankings.law_left
+#print axioms JointRanks.Rankings.law_flip
 end JointRanks.Rankings

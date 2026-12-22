@@ -185,5 +185,5 @@ theorem fine_plan {m T d p q n₀ : ℕ} [NeZero m] (D : Plan m) {ξ κ A B a : 
       _ = √(m:ℝ)*(exp A*log m) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hA1 (sqrt_nonneg _)
 
-#print axioms fine_plan
+#print axioms JointRanks.Degree.fine_plan
 end JointRanks.Degree

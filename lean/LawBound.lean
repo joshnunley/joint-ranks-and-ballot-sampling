@@ -135,6 +135,6 @@ theorem law_bound [DecidableEq A] (hf : 0 < f) {n : ℕ} {φ : Fin n → A} (hφ
         exact sum_congr rfl fun a _ => sum_congr rfl fun v _ => by ring
 
 end
-#print axioms law_bound
-#print axioms column_group
+#print axioms JointRanks.Rankings.law_bound
+#print axioms JointRanks.Rankings.column_group
 end JointRanks.Rankings

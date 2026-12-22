@@ -99,6 +99,6 @@ theorem Realizes.sampled {n : ℕ} {f : Fin n → Ω} {w : Ω → ℝ} (h : Real
   rw [h.mean fun ω => if ω = y j then 1 else 0]
   simp
 
-#print axioms realize
-#print axioms Realizes.sampled
+#print axioms JointRanks.Reading.realize
+#print axioms JointRanks.Reading.Realizes.sampled
 end JointRanks.Reading

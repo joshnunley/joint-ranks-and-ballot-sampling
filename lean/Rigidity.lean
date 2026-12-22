@@ -331,5 +331,5 @@ theorem rigidity {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (r : ℕ) : ∃ δ > 
   have h2 := mul_le_mul_of_nonneg_right he2 hn'.le
   linarith [show e*(1+r*K)*n = e*n+r*(K*(e*n)) by ring]
 
-#print axioms rigidity
+#print axioms JointRanks.Templates.rigidity
 end JointRanks.Templates

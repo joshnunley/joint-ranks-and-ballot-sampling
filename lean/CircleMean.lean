@@ -190,5 +190,5 @@ theorem pattern_coeff {h n : ℕ} (hh : 0 < h) {ρ g : ℝ} (hρ : 0 < ρ) (hg :
   refine le_of_mul_le_mul_left ((h2.trans h3).trans_eq ?_) hM1
   ring
 
-#print axioms pattern_coeff
+#print axioms JointRanks.Circle.pattern_coeff
 end JointRanks.Circle

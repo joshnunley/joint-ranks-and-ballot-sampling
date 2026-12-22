@@ -94,5 +94,5 @@ theorem plan_exists {m h u n k J : ℕ} {ξ : ℝ} (hξ : 0 < ξ) (hξ1 : ξ ≤
     rw [← sub_le_iff_le_add',le_div_iff₀ hξ]
     linarith
 
-#print axioms plan_exists
+#print axioms JointRanks.Degree.plan_exists
 end JointRanks.Degree

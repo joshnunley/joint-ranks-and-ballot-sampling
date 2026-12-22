@@ -238,7 +238,7 @@ theorem guess_square (_hK : 0 ≤ K) (h : ∀ i ≤ D.n, |bern D.n v i| ≤ K/((
   rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
   field_simp
 
-#print axioms guess_mean
-#print axioms guess_size
-#print axioms guess_square
+#print axioms JointRanks.Degree.Plan.guess_mean
+#print axioms JointRanks.Degree.Plan.guess_size
+#print axioms JointRanks.Degree.Plan.guess_square
 end JointRanks.Degree.Plan

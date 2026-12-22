@@ -184,6 +184,6 @@ theorem picked_empty {D : ℕ} (h : D < s) : picked s D = ∅ := by
   have h3 : 2*s*(D+1) = 2*s*D+2*s := by ring
   omega
 
-#print axioms alternate
-#print axioms picked_empty
+#print axioms JointRanks.Circle.alternate
+#print axioms JointRanks.Circle.picked_empty
 end JointRanks.Circle

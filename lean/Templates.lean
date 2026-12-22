@@ -220,6 +220,6 @@ theorem lists_share {A : Type} [Fintype A] [DecidableEq A] {r : ℕ} (hN : 0 < N
     · rw [Equiv.sum_comp e.symm c]; exact h5
   simpa only [hgain] using hfit.le_share hN
 
-#print axioms share_continuous
-#print axioms lists_share
+#print axioms JointRanks.Templates.share_continuous
+#print axioms JointRanks.Templates.lists_share
 end JointRanks.Templates

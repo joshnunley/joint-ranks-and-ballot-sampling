@@ -230,7 +230,7 @@ theorem touch_reads {B' : Ballot m} {ω : D.Step} (h : ∀ r ∈ D.asked ω, B r
   · have h7 : B'.symm c ∉ ω.2.1.1 := fun h7 => h6 (by rw [h5 h7]; exact h7)
     rw [if_neg h6,if_neg h7]
 
-#print axioms touch_point
-#print axioms heft_sum
-#print axioms touch_reads
+#print axioms JointRanks.Degree.Plan.touch_point
+#print axioms JointRanks.Degree.Plan.heft_sum
+#print axioms JointRanks.Degree.Plan.touch_reads
 end JointRanks.Degree.Plan

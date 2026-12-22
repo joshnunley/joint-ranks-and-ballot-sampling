@@ -132,5 +132,5 @@ theorem pair_step (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
       _ = (1-δ)*(gain x+y*h) := by field_simp
       _ ≤ _ := h7
 
-#print axioms pair_step
+#print axioms JointRanks.Hide.pair_step
 end JointRanks.Hide

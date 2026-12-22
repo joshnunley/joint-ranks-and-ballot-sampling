@@ -192,5 +192,5 @@ theorem rare_lower (hs : Sizes L K h p) (hr : ∃ q : ℚ, (q:ℝ) = p) {κ ε :
   · rw [← div_le_iff₀ hS]
     exact le_distortion (by omega) h0 hn fun r G hG hr => (div_le_iff₀ hS).mpr (key r G hG hr)
 
-#print axioms rare_lower
+#print axioms JointRanks.Rare.rare_lower
 end JointRanks.Rare

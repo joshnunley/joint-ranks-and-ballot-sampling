@@ -181,5 +181,5 @@ theorem field_rule {l b y e : ℝ} {w : A → ℝ} {a : A} (hb : 0 < b) (hl0 : 0
     exact mul_le_mul_of_nonneg_left (by rw [div_le_iff₀ hl0]; exact hspill) hy0
   linarith
 
-#print axioms field_rule
+#print axioms JointRanks.Field.Rates.field_rule
 end JointRanks.Field.Rates

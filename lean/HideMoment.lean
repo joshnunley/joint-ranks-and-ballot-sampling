@@ -346,6 +346,6 @@ theorem favor_power (h : Flags b P α) (ha : a ∈ A) (hd : d ≤ b) (hd0 : 0 < 
               (P j k*((A.card:ℝ)-j)) := le_add_of_nonneg_right h9
         _ = _ := by ring
 
-#print axioms moment_flags
-#print axioms favor_power
+#print axioms JointRanks.Rare.moment_flags
+#print axioms JointRanks.Rare.favor_power
 end JointRanks.Rare

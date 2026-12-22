@@ -185,7 +185,7 @@ theorem favored_alone (hb : 0 < b) (_hK : 0 < K) :
   unfold favored
   rw [h1]; ring
 
-#print axioms pair_flags
-#print axioms favored_near
-#print axioms favored_same
+#print axioms JointRanks.Hide.pair_flags
+#print axioms JointRanks.Hide.favored_near
+#print axioms JointRanks.Hide.favored_same
 end JointRanks.Hide

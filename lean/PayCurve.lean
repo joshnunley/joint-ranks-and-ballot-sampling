@@ -393,6 +393,6 @@ theorem payment {a P β : ℝ} (ha : 0 ≤ a) (hP : 0 < P) (hB : 0 ≤ B) (hBM :
   rw [hax]
   linarith
 
-#print axioms amount_upper
-#print axioms payment
+#print axioms JointRanks.Curve.amount_upper
+#print axioms JointRanks.Curve.payment
 end JointRanks.Curve

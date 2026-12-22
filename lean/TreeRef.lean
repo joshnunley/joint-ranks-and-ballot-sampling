@@ -236,6 +236,6 @@ theorem falling_rows {N : ℕ} (hL : h+N < L) (hb : (N:ℝ)*(h/((L:ℝ)-N)) < 1)
     _ = (1-x)^N := by ring
     _ ≤ _ := pow_le_pow_of_le_one hy.le (by linarith) hs
 
-#print axioms refWeight_step
-#print axioms falling_rows
+#print axioms JointRanks.Rare.refWeight_step
+#print axioms JointRanks.Rare.falling_rows
 end JointRanks.Rare

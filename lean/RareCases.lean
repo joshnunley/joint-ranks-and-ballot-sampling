@@ -96,6 +96,6 @@ theorem compared_one (hp : 0 ≤ p) (hp1 : p ≤ 1) (h0 : 0 < h) (hhK : h < K)
     have := ordinary_row (K:=K) (h:=h) (A:=A) hp hp1 ha (by omega)
     rwa [hM] at this
 
-#print axioms compared_many
-#print axioms compared_one
+#print axioms JointRanks.Rare.compared_many
+#print axioms JointRanks.Rare.compared_one
 end JointRanks.Rare

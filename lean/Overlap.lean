@@ -255,7 +255,7 @@ theorem overlap_map {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq Y] (g : X 
   exact sum_le_sum fun y _ => le_min (sum_le_sum fun x _ => min_le_left _ _)
     (sum_le_sum fun x _ => min_le_right _ _)
 
-#print axioms cover_bound
-#print axioms guess_overlap
-#print axioms overlap_map
+#print axioms JointRanks.Predict.cover_bound
+#print axioms JointRanks.Predict.guess_overlap
+#print axioms JointRanks.Predict.overlap_map
 end JointRanks.Predict

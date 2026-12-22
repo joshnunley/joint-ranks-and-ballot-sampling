@@ -382,5 +382,5 @@ theorem scale_lower (hs : Scale m T d s ℓ β) : s*β ≤ 100000*drawCost m T d
   rw [← ho] at this
   exact this
 
-#print axioms scale_lower
+#print axioms JointRanks.Rare.scale_lower
 end JointRanks.Rare

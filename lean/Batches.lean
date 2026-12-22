@@ -218,7 +218,7 @@ theorem lab_hidden {pos : Names (Batch A g) f ≃ Fin m} (hpos : ∀ i, (pos (.i
       rw [sum_const,card_univ,nsmul_eq_mul,mul_one_div_cancel hS.ne']; exact htotal)
   exact ⟨s,(hover s).trans (add_le_add_left hs _)⟩
 
-#print axioms lab_count
-#print axioms lab_match
-#print axioms lab_hidden
+#print axioms JointRanks.Predict.lab_count
+#print axioms JointRanks.Predict.lab_match
+#print axioms JointRanks.Predict.lab_hidden
 end JointRanks.Predict

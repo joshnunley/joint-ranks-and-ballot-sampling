@@ -402,5 +402,5 @@ theorem deep_upper {ξ ε : ℝ} (hξ : 0 < ξ) (hξ1 : ξ ≤ 1/2) (hε : 0 < �
   rw [hc0]
   exact ⟨hr.1,hr.2.trans_le hbJ⟩
 
-#print axioms deep_upper
+#print axioms JointRanks.Degree.deep_upper
 end JointRanks.Degree

@@ -219,6 +219,6 @@ theorem data_guarantee {Ω Θ : Type} [Fintype Ω] [Fintype Θ] [DecidableEq Ω]
   rw [add_zero] at hR
   exact le_of_tendsto_of_tendsto hl hR hstep
 
-#print axioms data_guarantee
-#print axioms data_mono
+#print axioms JointRanks.Reading.data_guarantee
+#print axioms JointRanks.Reading.data_mono
 end JointRanks.Reading

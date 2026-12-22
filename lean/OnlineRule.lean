@@ -95,6 +95,6 @@ theorem online_upper (hm : 0 < m) {J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η �
   simp only [he] at h
   exact h.trans (mul_le_mul_of_nonneg_right (by linarith) hE)
 
-#print axioms draws_sampled
-#print axioms online_upper
+#print axioms JointRanks.Reading.draws_sampled
+#print axioms JointRanks.Reading.online_upper
 end JointRanks.Reading

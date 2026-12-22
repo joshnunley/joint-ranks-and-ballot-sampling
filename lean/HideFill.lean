@@ -184,7 +184,7 @@ theorem alone_pair (hb : b ≤ L) (hB : b ≤ Aᶜ.card) (ha : a ∈ A) (hc : c 
   unfold chance
   exact sum_congr rfl fun G _ => by simp [matches_]
 
-#print axioms fill_same
-#print axioms alone_law
-#print axioms alone_pair
+#print axioms JointRanks.Rare.fill_same
+#print axioms JointRanks.Rare.alone_law
+#print axioms JointRanks.Rare.alone_pair
 end JointRanks.Rare

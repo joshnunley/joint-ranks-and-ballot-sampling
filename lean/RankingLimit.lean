@@ -236,7 +236,7 @@ theorem data_lower {C : ℝ} (hC0 : 0 < C) (hC : C < V 0) :
   filter_upwards [known_lower hC0 hC,eventually_gt_atTop 0] with m h hm K
   exact le_csInf ⟨_,data_nonempty hm K⟩ fun G hG => h G (data_full K hG)
 
-#print axioms list_bound
-#print axioms full_lower
-#print axioms data_lower
+#print axioms JointRanks.Rankings.list_bound
+#print axioms JointRanks.Rankings.full_lower
+#print axioms JointRanks.Rankings.data_lower
 end JointRanks.Rankings

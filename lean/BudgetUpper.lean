@@ -206,5 +206,5 @@ theorem budget_upper (hm : 4 ≤ m) (hN8 : 8 ≤ N) (hN : (N:ℝ) ≤ √m) {h :
       _ = _ := by field_simp; ring
   linarith
 
-#print axioms budget_upper
+#print axioms JointRanks.Reading.budget_upper
 end JointRanks.Reading

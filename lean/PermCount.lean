@@ -275,7 +275,7 @@ theorem count_names_eq (hF : NameFree F Y) : ∀ E : Entries X,
       _ = Y.card.descFactorial E.card * count F E := by rw [h1]
       _ = _ := ih (hc.subset hsub) hY' fun i hi => hG i (image_subset_image hsub hi)
 
-#print axioms count_names
-#print axioms count_places
-#print axioms count_names_eq
+#print axioms JointRanks.Rare.count_names
+#print axioms JointRanks.Rare.count_places
+#print axioms JointRanks.Rare.count_names_eq
 end JointRanks.Rare

@@ -126,5 +126,5 @@ theorem solo_bounds (h : Pair z a w) {r b K s : ℕ} {l δ : ℝ} (hb : 0 < b) (
           refine mul_le_mul_of_nonneg_right ?_ (by positivity)
           nlinarith [pow_pos hδ 2,pow_pos hδ 3]
 
-#print axioms solo_bounds
+#print axioms JointRanks.Hide.solo_bounds
 end JointRanks.Hide

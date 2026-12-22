@@ -159,6 +159,6 @@ theorem overlap_mix {X Ξ : Type} [Fintype X] [Fintype Ξ] {κ : Ξ → ℝ} (h�
   · calc _ ≤ ∑ ξ, κ ξ*r x := sum_le_sum fun ξ _ => mul_le_mul_of_nonneg_left (min_le_right _ _) (hκ ξ)
       _ = r x := by rw [← sum_mul,hs,one_mul]
 
-#print axioms extreme_predict
-#print axioms overlap_mix
+#print axioms JointRanks.Predict.extreme_predict
+#print axioms JointRanks.Predict.overlap_mix
 end JointRanks.Predict

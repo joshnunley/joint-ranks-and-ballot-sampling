@@ -354,5 +354,5 @@ theorem sharp_limit (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT :
         _ ≤ (1+7*ε)*(1+ε)*leading (m i) (d i) B := by gcongr; linarith
         _ ≤ _ := mul_le_mul_of_nonneg_right hεc h0
 
-#print axioms sharp_limit
+#print axioms JointRanks.Degree.sharp_limit
 end JointRanks.Degree

@@ -36,5 +36,5 @@ theorem few_reads (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 1 ≤ T i) (hd :
     Tendsto (fun i => drawCost (m i) (T i) (d i)/√((m i:ℝ)*(log (m i)/2))) l (𝓝 1) :=
   few_reads_any hm hT hd hN ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
 
-#print axioms few_reads
+#print axioms JointRanks.Reading.few_reads
 end JointRanks.Reading

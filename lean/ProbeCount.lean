@@ -187,8 +187,8 @@ theorem square_tail {β : ℝ} (hβ : 0 < β) {g : ℕ → ℝ} (h0 : ∀ c, g c
       nlinarith [sq_nonneg β]
     linarith [h0 0]
 
-#print axioms probe_mean
-#print axioms reciprocal_square
-#print axioms count_sum
-#print axioms square_tail
+#print axioms JointRanks.Degree.probe_mean
+#print axioms JointRanks.Degree.reciprocal_square
+#print axioms JointRanks.Degree.count_sum
+#print axioms JointRanks.Degree.square_tail
 end JointRanks.Degree

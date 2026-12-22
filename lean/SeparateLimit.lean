@@ -359,8 +359,8 @@ theorem separation_fixed (hd : Tendsto d l atTop) (hdm : ∀ᶠ i in l, d i < m 
 
 end
 
-#print axioms family_large
-#print axioms separation_iff
-#print axioms separation_sharp
-#print axioms separation_fixed
+#print axioms JointRanks.Predict.family_large
+#print axioms JointRanks.Predict.separation_iff
+#print axioms JointRanks.Predict.separation_sharp
+#print axioms JointRanks.Predict.separation_fixed
 end JointRanks.Predict

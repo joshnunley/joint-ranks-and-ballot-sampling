@@ -69,5 +69,5 @@ theorem rational_near (x : I → ℝ) (hx : ∀ i, 0 ≤ x i) : ∃ y : ℕ → 
   simp only [← mul_assoc]
   rw [← sum_mul,h2,zero_mul]
 
-#print axioms rational_near
+#print axioms JointRanks.Reading.rational_near
 end JointRanks.Reading

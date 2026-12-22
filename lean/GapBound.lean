@@ -301,5 +301,5 @@ theorem gap_finite (hG : 0 < G) (hℓ : ∀ i, 0 < ℓ i) (hp : ∀ b ω, 0 ≤ 
     _ = _ := by ring
 
 end
-#print axioms gap_finite
+#print axioms JointRanks.Rankings.gap_finite
 end JointRanks.Rankings

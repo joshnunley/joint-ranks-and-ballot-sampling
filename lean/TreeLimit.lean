@@ -118,5 +118,5 @@ theorem tree_asymptotic (lim : ∀ i, ∀ m, Asked (T i) m → Prop)
       · rw [e]; exact seen_card hz.le hcon j
       · exact (seen_read hS hcon j).trans (e _ R hR j)) hb0 (hsp o hz) r
 
-#print axioms tree_asymptotic
+#print axioms JointRanks.Rare.tree_asymptotic
 end JointRanks.Rare

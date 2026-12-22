@@ -202,7 +202,7 @@ theorem tail_part (hn : 0 < n) {P : Fin n → Ballot m} {u : Fin n → Fin m →
     linarith
   · positivity
 
-#print axioms single_rule
-#print axioms harmonic_cover
-#print axioms heavy_cover
+#print axioms JointRanks.Reading.single_rule
+#print axioms JointRanks.Reading.harmonic_cover
+#print axioms JointRanks.Reading.heavy_cover
 end JointRanks.Reading

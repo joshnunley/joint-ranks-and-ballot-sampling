@@ -18,7 +18,21 @@ def excluded : List Name := [
   `JointRanks.play._unsafe_rec,
   `JointRanks.sampleValue._unsafe_rec,
   `JointRanks.accumulated._unsafe_rec,
-  `JointRanks.draws._unsafe_rec]
+  `JointRanks.draws._unsafe_rec,
+  `JointRanks.Reading.Tree.fixed._unsafe_rec,
+  `JointRanks.Reading.Tree.run._unsafe_rec,
+  `JointRanks.Reading.Tree.legal._unsafe_rec,
+  `JointRanks.Reading.script._unsafe_rec,
+  `JointRanks.Rare.trace._unsafe_rec,
+  `JointRanks.Rare.fold._unsafe_rec,
+  `JointRanks.Reading.Tree.widen._unsafe_rec,
+  `JointRanks.Rankings.climb._unsafe_rec,
+  `JointRanks.Degree.turn._unsafe_rec,
+  `JointRanks.climb._unsafe_rec,
+  `JointRanks.Degree.grow._unsafe_rec,
+  `JointRanks.Rare.leaf._unsafe_rec,
+  `JointRanks.Stationary.denom._unsafe_rec,
+  `JointRanks.tally._unsafe_rec]
 
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)

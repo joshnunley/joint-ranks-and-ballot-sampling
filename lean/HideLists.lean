@@ -205,6 +205,6 @@ theorem near_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ κ : ℝ, 0 <
     rw [argument_four,list_worth] at h1
     exact list_step (δ:=ε/20) (by positivity) (by linarith) hε1 hΛ le_rfl hv' h1
 
-#print axioms exact_lower
-#print axioms near_lower
+#print axioms JointRanks.Hide.exact_lower
+#print axioms JointRanks.Hide.near_lower
 end JointRanks.Hide

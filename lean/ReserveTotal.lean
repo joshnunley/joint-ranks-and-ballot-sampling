@@ -417,6 +417,6 @@ theorem pay_short (hx : ∀ i, 0 ≤ x i) {c : A} {y u : ℝ} (hς : F.ς*(1+Q.c
     have := h2 h6
     linarith
 
-#print axioms pay_total
-#print axioms pay_short
+#print axioms JointRanks.Field.Rates.pay_total
+#print axioms JointRanks.Field.Rates.pay_short
 end JointRanks.Field.Rates

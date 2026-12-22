@@ -138,5 +138,5 @@ theorem shared_lottery {F : Entries (Fin m) → ℝ} (hF : Falls d F) (B : Ω �
           mul_le_mul_of_nonneg_left h1 (ρ.nonneg s)
       _ = _ := by ring
 
-#print axioms shared_lottery
+#print axioms JointRanks.Rare.shared_lottery
 end JointRanks.Rare

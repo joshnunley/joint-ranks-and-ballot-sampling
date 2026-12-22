@@ -144,5 +144,5 @@ theorem list_exact {S : ℕ → ℕ → ℕ → ℝ} (hS : Hard S) (hx : ∀ i, 
   · have := hcap 0 le_rfl zero_le_one
     rwa [add_zero] at this
 
-#print axioms list_exact
+#print axioms JointRanks.Hide.list_exact
 end JointRanks.Hide

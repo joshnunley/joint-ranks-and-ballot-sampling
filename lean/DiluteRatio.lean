@@ -495,5 +495,5 @@ theorem veil_compare {d x : ℕ} (ht : Thin L K h T d x p ρ) (M : Fin T → Fin
         gcongr
     _ = _ := by ring
 
-#print axioms veil_compare
+#print axioms JointRanks.Rare.veil_compare
 end JointRanks.Rare

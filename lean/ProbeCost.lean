@@ -244,6 +244,6 @@ theorem mean_gain (hv : 0 < v) {τ : ℝ} (hτ : 0 ≤ τ) (hvτ : (v:ℝ)^2 ≤
     rw [← hr,if_neg h1,if_neg h2]
     linarith
 
-#print axioms mean_cost
-#print axioms mean_gain
+#print axioms JointRanks.Degree.Plan.mean_cost
+#print axioms JointRanks.Degree.Plan.mean_gain
 end JointRanks.Degree.Plan

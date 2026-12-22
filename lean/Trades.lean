@@ -231,7 +231,7 @@ theorem full_align {P Q : Fin n → Ballot m} (h : Agree (tableStats m m) P Q) :
     exact ⟨fun h => Equiv.ext h,fun h i => by rw [h]⟩
   simpa only [h3] using h2
 
-#print axioms trade_mass
-#print axioms small_align
-#print axioms full_align
+#print axioms JointRanks.Reading.trade_mass
+#print axioms JointRanks.Reading.small_align
+#print axioms JointRanks.Reading.full_align
 end JointRanks.Reading

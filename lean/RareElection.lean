@@ -295,7 +295,7 @@ theorem law_rational {q : ℚ} (h : ℕ) (A : Finset (Fin L)) (a : Fin L) (G : P
   push_cast
   congr 1 <;> split <;> simp
 
-#print axioms worth_agrees
-#print axioms mean_a
-#print axioms mean_pool
+#print axioms JointRanks.Rare.worth_agrees
+#print axioms JointRanks.Rare.mean_a
+#print axioms JointRanks.Rare.mean_pool
 end JointRanks.Rare

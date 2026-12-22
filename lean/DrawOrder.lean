@@ -252,6 +252,6 @@ theorem match_lower_large (hT : 0 < T) (hd : 0 < d) (hL : 1000 ≤ log (m:ℝ))
     calc (T:ℝ)*(d:ℝ)^2*√(matchCost m T d)^3 ≤ T*(d:ℝ)^2*y := by gcongr
       _ = _ := by rw [hy]; field_simp
 
-#print axioms match_order_large
-#print axioms match_lower_large
+#print axioms JointRanks.Reading.match_order_large
+#print axioms JointRanks.Reading.match_lower_large
 end JointRanks.Reading

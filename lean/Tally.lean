@@ -263,6 +263,6 @@ theorem draws_tail (hp : ∀ ω, 0 ≤ p ω) (hs : ∑ ω, p ω = 1) {J x : ℝ}
   rw [← exp_add]; congr 1
   rw [hκ]; field_simp; ring
 
-#print axioms tally_square
-#print axioms draws_tail
+#print axioms JointRanks.tally_square
+#print axioms JointRanks.draws_tail
 end JointRanks

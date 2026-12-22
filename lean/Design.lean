@@ -126,6 +126,6 @@ theorem heads_injective {pos : Names H f ≃ Fin m} (hpos : ∀ i, (pos (.inl �
   obtain ⟨rfl,h3⟩ := Sigma.mk.inj_iff.mp h2
   exact (eq_of_heq h3).symm
 
-#print axioms shifted_tables
-#print axioms heads_injective
+#print axioms JointRanks.Predict.shifted_tables
+#print axioms JointRanks.Predict.heads_injective
 end JointRanks.Predict

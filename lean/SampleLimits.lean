@@ -272,9 +272,9 @@ theorem second_ballot :
   · field_simp
     linear_combination -(sampleCost m 2) * h6
 
-#print axioms power_draws
-#print axioms fixed_draws
-#print axioms second_ballot
-#print axioms one_draw
-#print axioms few_draws
+#print axioms JointRanks.Reading.power_draws
+#print axioms JointRanks.Reading.fixed_draws
+#print axioms JointRanks.Reading.second_ballot
+#print axioms JointRanks.Reading.one_draw
+#print axioms JointRanks.Reading.few_draws
 end JointRanks.Reading

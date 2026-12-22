@@ -327,5 +327,5 @@ theorem tree_hyp (hs : Sizes L K h p) {N u : ℕ} (hNK : N < K) (hNL : h+N < L)
     refine h1.trans ?_
     linarith
 
-#print axioms tree_hyp
+#print axioms JointRanks.Rare.tree_hyp
 end JointRanks.Rare

@@ -359,6 +359,6 @@ theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N
   exact ⟨c,C,hc,fun m N hm hN => ⟨(h m N hm hN).1.trans (sample_read hm),
     (read_early hm).trans (hC m N hm hN)⟩⟩
 
-#print axioms sample_order
-#print axioms read_order_all
+#print axioms JointRanks.Reading.sample_order
+#print axioms JointRanks.Reading.read_order_all
 end JointRanks.Reading

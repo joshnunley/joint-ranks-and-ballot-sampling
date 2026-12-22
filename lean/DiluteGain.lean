@@ -202,5 +202,5 @@ theorem veil_lower (hs : Dilute L K h p ρ) (hp : ∃ q : ℚ, (q:ℝ) = p) (hr 
   rw [← div_le_iff₀ hS]
   exact le_distortion (by omega) h0 hn fun r G hG hr => (div_le_iff₀ hS).mpr (key r G hG hr)
 
-#print axioms veil_lower
+#print axioms JointRanks.Rare.veil_lower
 end JointRanks.Rare

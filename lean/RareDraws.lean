@@ -305,7 +305,7 @@ theorem draws_hyp {κ : ℝ} (hκ : 0 ≤ κ) (hs : Sizes L K h p) (hc : Compare
     refine h1.trans ?_
     linarith
 
-#print axioms draws_hyp
-#print axioms stale_chance
-#print axioms draws_bound
+#print axioms JointRanks.Rare.draws_hyp
+#print axioms JointRanks.Rare.stale_chance
+#print axioms JointRanks.Rare.draws_bound
 end JointRanks.Rare

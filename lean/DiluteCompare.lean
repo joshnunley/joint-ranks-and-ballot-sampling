@@ -168,7 +168,7 @@ theorem even_low (hs : Dilute L K h p ρ) (hA : A.card = K) {d e : ℕ} (hd : d 
         exact mul_le_mul f2 f1 (by positivity) (by positivity)
     _ = _ := by ring
 
-#print axioms even_blind
-#print axioms veil_row
-#print axioms even_low
+#print axioms JointRanks.Rare.even_blind
+#print axioms JointRanks.Rare.veil_row
+#print axioms JointRanks.Rare.even_low
 end JointRanks.Rare

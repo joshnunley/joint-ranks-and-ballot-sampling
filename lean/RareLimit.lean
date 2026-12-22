@@ -128,5 +128,5 @@ theorem rare_asymptotic (lim : ∀ i, ∀ m, Asked (T i) m → Prop)
   rw [ho] at hl hsq ⊢
   exact rare_bound hl hh hhK hhL hsq hr h0 h1 hκ.le he0 hy
 
-#print axioms rare_asymptotic
+#print axioms JointRanks.Rare.rare_asymptotic
 end JointRanks.Rare

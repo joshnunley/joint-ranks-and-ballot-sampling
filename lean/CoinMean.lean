@@ -117,6 +117,6 @@ theorem coins_flip (g : Fin G) (F : (Fin G → Bool) → ℝ) :
   cases h : ξ g <;> simp
   rw [← h,Function.update_eq_self]
 
-#print axioms sway_mean
-#print axioms coins_flip
+#print axioms JointRanks.Rankings.sway_mean
+#print axioms JointRanks.Rankings.coins_flip
 end JointRanks.Rankings

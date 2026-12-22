@@ -123,6 +123,6 @@ theorem harmonic_doublings {a : ℕ} (ha : 0 < a) (s : ℕ) :
       rw [Nat.card_Ico,nsmul_eq_mul,e3,Nat.add_sub_cancel]
       exact le_of_eq (mul_one_div_cancel h0.ne')
 
-#print axioms deep_cover
-#print axioms doubling_cover
+#print axioms JointRanks.Reading.deep_cover
+#print axioms JointRanks.Reading.doubling_cover
 end JointRanks.Reading

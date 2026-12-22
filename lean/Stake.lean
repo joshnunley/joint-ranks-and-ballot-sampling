@@ -222,7 +222,7 @@ theorem stake_cut {t : ℝ} (ht : 0 < t) (hr : 0 < r) (hp : ∀ ω, 0 ≤ p ω) 
   rw [h6]
   linarith
 
-#print axioms stake_upper
-#print axioms stake_lower
-#print axioms stake_cut
+#print axioms JointRanks.stake_upper
+#print axioms JointRanks.stake_lower
+#print axioms JointRanks.stake_cut
 end JointRanks

@@ -386,6 +386,6 @@ theorem strict_gap {τ : ℝ} (hτ : 0 < τ) : ∃ B, 2*√(V 0) < B ∧
         refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left h3 (by positivity)) gJ.le) g0.le
 
-#print axioms ladder
-#print axioms strict_gap
+#print axioms JointRanks.Rankings.ladder
+#print axioms JointRanks.Rankings.strict_gap
 end JointRanks.Rankings

@@ -233,5 +233,5 @@ theorem probe_choice {ξ : ℝ} (hξ : 0 < ξ) (hξ1 : ξ ≤ 1/8) (H₀ : ℕ) 
     · have : (H₀:ℝ) ≤ w := by linarith
       exact_mod_cast this
 
-#print axioms probe_choice
+#print axioms JointRanks.Degree.probe_choice
 end JointRanks.Degree

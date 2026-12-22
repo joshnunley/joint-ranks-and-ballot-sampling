@@ -218,6 +218,6 @@ theorem subset_half (C : Finset X) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) {y
   have h4 := le_of_mul_le_mul_left h3 hy0
   linarith
 
-#print axioms swap_part
-#print axioms subset_half
+#print axioms JointRanks.Rare.swap_part
+#print axioms JointRanks.Rare.subset_half
 end JointRanks.Rare

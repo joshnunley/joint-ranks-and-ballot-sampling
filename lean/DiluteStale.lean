@@ -261,6 +261,6 @@ theorem matched_other (A : Finset (Fin L)) {j i : Fin T} (hij : i ≠ j)
     · exact absurd (e ▸ hx1) hc
     · exact mem_inter.mpr ⟨hx1,e⟩
 
-#print axioms many_hidden
-#print axioms matched_other
+#print axioms JointRanks.Rare.many_hidden
+#print axioms JointRanks.Rare.matched_other
 end JointRanks.Rare

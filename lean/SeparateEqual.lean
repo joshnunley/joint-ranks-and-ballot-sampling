@@ -117,5 +117,5 @@ theorem separation_equal (hd : Tendsto d l atTop)
   rw [← mul_one_div,h6,← mul_assoc]
   exact mul_le_mul_of_nonneg_right h3 (by positivity)
 
-#print axioms separation_equal
+#print axioms JointRanks.Predict.separation_equal
 end JointRanks.Predict

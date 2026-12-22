@@ -158,6 +158,6 @@ theorem distortion_one (hm : 0 < m) {limit : Asked T m → Prop} (h0 : limit fun
 theorem distortion_field (hm : 0 < m) {limit : Asked T m → Prop} (h0 : limit fun _ => ∅) :
     distortion T m limit ≤ m := csInf_le (factors_below T m limit) (uniform_factor hm h0)
 
-#print axioms distortion_widen
-#print axioms distortion_one
+#print axioms JointRanks.Reading.distortion_widen
+#print axioms JointRanks.Reading.distortion_one
 end JointRanks.Reading

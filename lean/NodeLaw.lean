@@ -262,8 +262,8 @@ theorem place_far (hs : 0 < s) {t : ℕ} (h0 : 0 < t) (ht : t < 2*s) : 1/(4*(s:�
   rw [div_le_div_iff₀ (by positivity) (by norm_num)]
   nlinarith [pow_le_pow_left₀ zero_le_one h11 2]
 
-#print axioms node_pair
-#print axioms node_same
-#print axioms node_near
-#print axioms place_far
+#print axioms JointRanks.Node.node_pair
+#print axioms JointRanks.Node.node_same
+#print axioms JointRanks.Node.node_near
+#print axioms JointRanks.Node.place_far
 end JointRanks.Node

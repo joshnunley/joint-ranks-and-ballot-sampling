@@ -200,6 +200,6 @@ theorem front_upper : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T 
       _ = C₂*(2+|A₀|)*√((m:ℝ)*front m T d) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) hs
 
-#print axioms short_upper
-#print axioms front_upper
+#print axioms JointRanks.Degree.short_upper
+#print axioms JointRanks.Degree.front_upper
 end JointRanks.Degree

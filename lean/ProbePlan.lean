@@ -191,7 +191,7 @@ theorem step_mean (S : Finset (Fin m)) (B : Ballot m) (r : Fin m) (g : Fin D.b â
     have h3 (U : Windows (D.block i) D.u) : r âˆ‰ U.1 := fun h => hr ((mem_powersetCard.mp U.2).1 h)
     simp [h3]
 
-#print axioms step_total
-#print axioms step_mean
+#print axioms JointRanks.Degree.Plan.step_total
+#print axioms JointRanks.Degree.Plan.step_mean
 end Plan
 end JointRanks.Degree

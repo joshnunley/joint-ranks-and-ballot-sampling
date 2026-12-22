@@ -54,6 +54,6 @@ theorem value_upper {L : ℝ} : V L ≤ max 1 L := by
   exact h1.trans ((value_scale (le_max_left _ _)).trans
     (mul_le_of_le_one_right (by positivity) value_one))
 
-#print axioms value_scale
-#print axioms value_upper
+#print axioms JointRanks.value_scale
+#print axioms JointRanks.value_upper
 end JointRanks

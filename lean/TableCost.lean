@@ -120,7 +120,7 @@ theorem table_draws (hm : 0 < m) (hd : d ≤ m) (T : ℕ) : tableCost m d ≤ dr
     exact (sum_eq_sum_iff_of_le fun c _ => h c).mp h4 c (mem_univ c)
   exact (h3 (hq P) g1).trans (h3 (hq Q) g2).symm
 
-#print axioms seen_same
-#print axioms same_tables
-#print axioms table_draws
+#print axioms JointRanks.Reading.seen_same
+#print axioms JointRanks.Reading.same_tables
+#print axioms JointRanks.Reading.table_draws
 end JointRanks.Reading

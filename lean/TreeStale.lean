@@ -285,6 +285,6 @@ theorem spoiled_pair (hs : Sizes L K h p) {A : Finset (Fin L)} (hA : A.card = K)
         calc (P.card:ℝ) ≤ ((T*T:ℕ):ℝ) := by exact_mod_cast h1
           _ = _ := by push_cast; ring
 
-#print axioms spoiled_total
-#print axioms spoiled_pair
+#print axioms JointRanks.Rare.spoiled_total
+#print axioms JointRanks.Rare.spoiled_pair
 end JointRanks.Rare

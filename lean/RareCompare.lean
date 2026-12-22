@@ -367,6 +367,6 @@ theorem rare_compare {R u : ℕ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (hh : 0 < h)
               have : (R:ℝ)/K < 1 := (div_lt_one hK).mpr hRK'
               linarith))
 
-#print axioms ordinary_row
-#print axioms rare_compare
+#print axioms JointRanks.Rare.ordinary_row
+#print axioms JointRanks.Rare.rare_compare
 end JointRanks.Rare

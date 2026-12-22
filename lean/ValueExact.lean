@@ -199,7 +199,7 @@ theorem excess_exact (n : ℕ) :
   rw [value_exact,add_sub_cancel_left,h]
   field_simp
 
-#print axioms casorati
-#print axioms value_exact
-#print axioms excess_exact
+#print axioms JointRanks.Stationary.casorati
+#print axioms JointRanks.Stationary.value_exact
+#print axioms JointRanks.Stationary.excess_exact
 end JointRanks.Stationary

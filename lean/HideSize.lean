@@ -226,5 +226,5 @@ theorem sizes_large (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 
     (big (by positivity) b8)
   exact ⟨⟨t1,t2,t3,t5,t6,t7,t8,t9⟩,s1,s2,s4.trans (Nat.le_ceil _)⟩
 
-#print axioms sizes_large
+#print axioms JointRanks.Hide.sizes_large
 end JointRanks.Hide

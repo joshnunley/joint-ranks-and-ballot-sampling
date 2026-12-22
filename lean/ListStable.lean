@@ -200,6 +200,6 @@ theorem close_lists (ht : 0 < t) (r : ℕ) {η : ℝ} (hη : 0 < η) : ∃ κ > 
   obtain ⟨b1,b2⟩ := hn (i n) (mem_range.mpr (hi n))
   exact absurd b2 (not_lt.mpr (h4 n b1))
 
-#print axioms close_lists
-#print axioms loss_total
+#print axioms JointRanks.Templates.close_lists
+#print axioms JointRanks.Templates.loss_total
 end JointRanks.Templates

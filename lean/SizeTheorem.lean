@@ -156,6 +156,6 @@ theorem size_limit (hm : Tendsto m l atTop) (hn : Tendsto (fun i => (n i:ℝ)/sc
   ⟨size_between hm hn (fun _ _ _ => le_rfl) fun _ => both_le,
     size_between hm hn (fun _ => both_le) fun _ _ _ => le_rfl⟩
 
-#print axioms size_order
-#print axioms size_limit
+#print axioms JointRanks.Size.size_order
+#print axioms JointRanks.Size.size_limit
 end JointRanks.Size

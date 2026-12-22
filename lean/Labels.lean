@@ -347,6 +347,6 @@ theorem labels_rule (hpos : ∀ i, (pos (.inl ⟨i,0⟩)).val = i.val) (hkm : k 
 
 end
 
-#print axioms labels_hard
-#print axioms labels_rule
+#print axioms JointRanks.Predict.labels_hard
+#print axioms JointRanks.Predict.labels_rule
 end JointRanks.Predict

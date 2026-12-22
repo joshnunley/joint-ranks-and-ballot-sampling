@@ -64,6 +64,6 @@ theorem transition_table :
    table_row 6 9 _ (by norm_num) (by norm_num) (by decide +kernel) (by decide +kernel),
    table_row 8 16 _ (by norm_num) (by norm_num) (by decide +kernel) (by decide +kernel)⟩
 
-#print axioms constant_digits
-#print axioms transition_table
+#print axioms JointRanks.constant_digits
+#print axioms JointRanks.transition_table
 end JointRanks

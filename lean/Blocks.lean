@@ -236,7 +236,7 @@ theorem window_pairing (h0 : 0 < u) (hu : u â‰¤ I.card) {r s : Fin m} (hrs : r â
 
 end subsets
 
-#print axioms Covered.factor
-#print axioms window_inclusion
-#print axioms window_pairing
+#print axioms JointRanks.Reading.Covered.factor
+#print axioms JointRanks.Reading.window_inclusion
+#print axioms JointRanks.Reading.window_pairing
 end JointRanks.Reading

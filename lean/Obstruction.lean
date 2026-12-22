@@ -248,5 +248,5 @@ theorem not_integral {t : ℝ} (ht : 0 < t) (hrec : ∀ n : ℕ,
   push_cast at h1 h2 h3 h6 h7 ⊢
   linarith
 
-#print axioms not_integral
+#print axioms JointRanks.Stationary.not_integral
 end JointRanks.Stationary

@@ -327,7 +327,7 @@ theorem blend_le {Φ Ψ : Entries (Fin L) → ℝ} {d : ℕ} {lam : ℝ}
     linarith
   · simp
 
-#print axioms share_agrees
-#print axioms blend_step
-#print axioms hit_blend
+#print axioms JointRanks.Hide.share_agrees
+#print axioms JointRanks.Hide.blend_step
+#print axioms JointRanks.Hide.hit_blend
 end JointRanks.Hide

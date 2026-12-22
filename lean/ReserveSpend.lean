@@ -324,6 +324,6 @@ theorem spend {l b y r : ℝ} {w : A → ℝ} (hl : 0 < l) (hb : 0 < b) (hx : F.
     _ ≤ (l*D+Q.most*q)+r := add_le_add h5 (mul_le_of_le_one_right hr h7)
     _ = _ := by ring
 
-#print axioms mass_change
-#print axioms spend
+#print axioms JointRanks.Field.Rates.mass_change
+#print axioms JointRanks.Field.Rates.spend
 end JointRanks.Field.Rates

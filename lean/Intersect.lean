@@ -368,5 +368,5 @@ theorem intersection_rule (hm : 0 < m) (hμ : ∀ z, 0 ≤ μ z) (hs : ∑ z, μ
 
 end estimate
 
-#print axioms intersection_rule
+#print axioms JointRanks.Reading.intersection_rule
 end JointRanks.Reading

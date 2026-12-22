@@ -256,6 +256,6 @@ theorem one_block (hm : 0 < m) (h00 : limit fun _ => ∅) {I : Finset (Fin m)} {
   have : 0 ≤ δ*√m*(1/m) := by positivity
   linarith
 
-#print axioms window_select
-#print axioms one_block
+#print axioms JointRanks.Reading.window_select
+#print axioms JointRanks.Reading.one_block
 end JointRanks.Reading

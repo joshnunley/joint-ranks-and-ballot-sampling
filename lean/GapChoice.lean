@@ -441,7 +441,7 @@ theorem forces (hτ : 0 < τ) (hP : τ * x (J+1) < gap 0 * δ.pull) : ∃ B, 2*�
   obtain ⟨κ,μ,K,h⟩ := fits_exists hτ hP
   exact h.bound
 
-#print axioms Fits.bound
-#print axioms forces
+#print axioms JointRanks.Rankings.Design.Fits.bound
+#print axioms JointRanks.Rankings.Design.forces
 end Design
 end JointRanks.Rankings

@@ -486,7 +486,7 @@ def deepField (hN : 0 < N) : Field D.Record (Fin m) where
     rw [sum_div,← sum_sub_distrib]
     exact sum_congr rfl fun i _ => by ring
 
-#print axioms law_draws
-#print axioms deepField
+#print axioms JointRanks.Degree.Plan.law_draws
+#print axioms JointRanks.Degree.Plan.deepField
 end Degree.Plan
 end JointRanks

@@ -199,7 +199,7 @@ theorem fill_one (hh : h ≤ L) {w : Finset (Fin L) → ℝ}
   unfold chance
   exact sum_congr rfl fun G _ => by simp [matches_]
 
-#print axioms fill_bound
-#print axioms fill_total
-#print axioms fill_one
+#print axioms JointRanks.Rare.fill_bound
+#print axioms JointRanks.Rare.fill_total
+#print axioms JointRanks.Rare.fill_one
 end JointRanks.Rare

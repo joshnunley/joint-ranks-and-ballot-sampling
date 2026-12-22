@@ -387,5 +387,5 @@ theorem pattern_bound (hL : 0 < L) {hh : h ≤ L} (ha : a ∈ A) {ρ : Fin T →
     have : matches_ ∅ G := fun e he => absurd he (notMem_empty e)
     rw [if_pos this,mul_one]
 
-#print axioms pattern_bound
+#print axioms JointRanks.Rare.pattern_bound
 end JointRanks.Rare

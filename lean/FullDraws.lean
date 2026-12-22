@@ -309,5 +309,5 @@ theorem draws_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : �
       Tendsto (fun i => d i*turns (m i) (T i) (d i)/log (m i)) l atTop :=
   draws_iff_any hm hT hd ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
 
-#print axioms draws_iff
+#print axioms JointRanks.Degree.draws_iff
 end JointRanks.Degree

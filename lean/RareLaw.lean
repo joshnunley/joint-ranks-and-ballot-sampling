@@ -338,5 +338,5 @@ theorem row_bound (hp : 0 ≤ p) (hp1 : p ≤ 1) (hh : 0 < h) (hhL : h ≤ L)
     simp only [Nat.cast_zero,mul_zero,add_zero]
     exact div_nonneg (seenRow_nonneg hp hp1 (Nat.cast_nonneg h) _ _ _) (falling_nonneg _ _)
 
-#print axioms row_bound
+#print axioms JointRanks.Rare.row_bound
 end JointRanks.Rare

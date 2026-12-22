@@ -92,5 +92,5 @@ theorem rare_lottery {F : Entries (Fin m) → ℝ} (hF : Falls d F) (B : Ω → 
           (ρ.nonneg s)
     _ = _ := by ring
 
-#print axioms rare_lottery
+#print axioms JointRanks.Rare.rare_lottery
 end JointRanks.Rare

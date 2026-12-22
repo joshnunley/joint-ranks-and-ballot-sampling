@@ -202,6 +202,6 @@ theorem edge_bounds : 1/(4*V 0) < edge ∧ edge < 0.8388 := by
   refine ⟨ones_above edge_pos edge_attains,(csInf_le edge_below edge_mem).trans_lt ?_⟩
   linarith [bill_sizes.2]
 
-#print axioms share_eq_one
-#print axioms edge_bounds
+#print axioms JointRanks.Templates.share_eq_one
+#print axioms JointRanks.Templates.edge_bounds
 end JointRanks.Templates

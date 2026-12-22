@@ -239,6 +239,6 @@ theorem scale_pos (hm : Tendsto m l atTop) : ∀ᶠ i in l, 0 < √((m i:ℝ)*lo
   filter_upwards [(real_top hm).eventually (eventually_gt_atTop 1)] with i h
   exact sqrt_pos.mpr (mul_pos (by linarith) (log_pos h))
 
-#print axioms budget_small
-#print axioms budget_medium
+#print axioms JointRanks.Reading.budget_small
+#print axioms JointRanks.Reading.budget_medium
 end JointRanks.Reading

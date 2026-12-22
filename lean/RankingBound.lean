@@ -252,7 +252,7 @@ theorem column_bound (hf : 0 < f) (hk : ∀ i, 0 < k i) {x : Fin r → ℝ} (hx 
     refine (sum_le_sum fun g _ => hv g).trans_eq ?_
     rw [sum_const,card_univ,nsmul_eq_mul]; ring
 
-#print axioms full_bound
-#print axioms column_bound
-#print axioms worth_agrees
+#print axioms JointRanks.Rankings.full_bound
+#print axioms JointRanks.Rankings.column_bound
+#print axioms JointRanks.Rankings.worth_agrees
 end JointRanks.Rankings

@@ -184,5 +184,5 @@ theorem hide_bound (e : Cand k L o ≃ Fin m) (hk : ∀ i, 0 < k i) (hbL : b ≤
               (sum_nonneg fun v _ => mul_nonneg (hs θ v) (share_nonneg _ _ _))
           exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_left hW0 hq1) hlT
 
-#print axioms hide_bound
+#print axioms JointRanks.Hide.hide_bound
 end JointRanks.Hide

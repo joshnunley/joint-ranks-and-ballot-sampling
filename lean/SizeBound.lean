@@ -168,5 +168,5 @@ theorem size_bound (hg : 0 < g) (h0 : 0 < b) (hb : b ≤ u) (hPu : P ≤ u) (hbP
     _ ≤ _ := sum_le_sum fun a _ => le_add_of_le_of_nonneg
         (mul_le_mul_of_nonneg_left (own_pay hb φ a) (Nat.cast_nonneg _)) (by positivity)
 
-#print axioms size_bound
+#print axioms JointRanks.Size.size_bound
 end JointRanks.Size

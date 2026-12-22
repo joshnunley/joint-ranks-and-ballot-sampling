@@ -324,5 +324,5 @@ theorem list_near (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
   have hlam : 0 < ((1+δ/T)*(1-(d:ℝ)*(b/((L:ℝ)-d)))⁻¹)^T := pow_pos r1 T
   refine lift_cost hδ0 hlam r2 hW (le_trans (by positivity) hfin) hfin
 
-#print axioms list_near
+#print axioms JointRanks.Hide.list_near
 end JointRanks.Hide

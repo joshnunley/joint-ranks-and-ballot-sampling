@@ -65,7 +65,7 @@ def sources(root):
             if not dep.startswith("Mathlib.") and dep not in seen:
                 raise ValueError(f+" missing prior dependency "+dep)
         seen.add(Path(f).stem)
-        reports = re.findall(r"^#print axioms (\S+)$",src,re.M)
+        reports = [n.removeprefix("JointRanks.") for n in re.findall(r"^#print axioms (\S+)$",src,re.M)]
         if not reports or set(reports).intersection(results):
             raise ValueError("missing or repeated reports in "+f)
         results.extend(reports)

@@ -199,5 +199,5 @@ theorem sharp_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, 
   · rw [min_eq_right h]
     exact h2 T d hd hT ((le_max_right _ _).trans hA) h
 
-#print axioms sharp_lower
+#print axioms JointRanks.Degree.sharp_lower
 end JointRanks.Degree

@@ -111,9 +111,9 @@ theorem seeded_rule {Ξ : Type} [Fintype Ξ] (κ : Ξ → ℝ) (hκ : ∀ ξ, 0 
   simp only [Function.comp_def]
   ring
 
-#print axioms seeded_rule
+#print axioms JointRanks.Reading.seeded_rule
 end Reading
-#print axioms draws_split
-#print axioms draws_prod
-#print axioms draws_total
+#print axioms JointRanks.draws_split
+#print axioms JointRanks.draws_prod
+#print axioms JointRanks.draws_total
 end JointRanks

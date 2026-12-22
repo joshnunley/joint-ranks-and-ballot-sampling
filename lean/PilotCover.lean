@@ -183,5 +183,5 @@ theorem probe_cover {T : ℕ} {limit : Asked T m → Prop} {K U : ℕ} {η l τ 
   change l*draws (D.drawW N) K E + pad + _ ≤ l*draws (D.drawW N) K E + _ + _
   linarith
 
-#print axioms probe_cover
+#print axioms JointRanks.Degree.Plan.probe_cover
 end JointRanks.Degree.Plan

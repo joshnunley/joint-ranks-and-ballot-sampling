@@ -179,5 +179,5 @@ theorem middle_small {ε : ℝ} (hε : 0 < ε) : ∃ H₀ : ℕ, 0 < H₀ ∧ �
       _ = _ := by ring
   linarith
 
-#print axioms middle_small
+#print axioms JointRanks.Reading.middle_small
 end JointRanks.Reading

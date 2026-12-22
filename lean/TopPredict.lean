@@ -261,6 +261,6 @@ theorem split_overlap (hk : k+1 ≤ m) (h2 : 2 ≤ d) (hdk : d ≤ k+1) (P : Fin
 
 end
 
-#print axioms tables_predict
-#print axioms split_overlap
+#print axioms JointRanks.Predict.tables_predict
+#print axioms JointRanks.Predict.split_overlap
 end JointRanks.Predict

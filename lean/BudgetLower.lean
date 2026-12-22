@@ -236,5 +236,5 @@ theorem budget_middle (hR : Tendsto (fun i => scarcity (m i) (N i)) l atTop)
       _ ≤ log ((h i:ℝ)+1) := log_le_log (by linarith) (Nat.lt_floor_add_one _).le
       _ ≤ _ := log_le_H _
 
-#print axioms budget_middle
+#print axioms JointRanks.Rare.budget_middle
 end JointRanks.Rare

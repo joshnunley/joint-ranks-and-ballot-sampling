@@ -447,7 +447,7 @@ theorem threshold_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c�
   threshold_iff_any hm hT hc1 hc2 hd1 hd2 ((hm.eventually_gt_atTop 0).mono fun _ h =>
     ⟨le_rfl,draw_early h⟩)
 
-#print axioms leading_two
-#print axioms many_draws
-#print axioms threshold_iff
+#print axioms JointRanks.Degree.leading_two
+#print axioms JointRanks.Degree.many_draws
+#print axioms JointRanks.Degree.threshold_iff
 end JointRanks.Degree

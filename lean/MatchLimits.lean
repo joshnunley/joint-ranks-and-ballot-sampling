@@ -382,5 +382,5 @@ theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤
   limited_draws_any hT hd hR hB (((scarcity_field hR).eventually_gt_atTop 0).mono fun _ h =>
     ⟨le_rfl,draw_early h⟩)
 
-#print axioms limited_draws
+#print axioms JointRanks.Reading.limited_draws
 end JointRanks.Reading

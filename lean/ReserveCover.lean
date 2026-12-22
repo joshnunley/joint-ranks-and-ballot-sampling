@@ -549,7 +549,7 @@ theorem reserve_cover {T : ℕ} {limit : Asked T m → Prop} {y τ : ℝ} (h : F
     draws (D.drawW N) K fun s => if a ∈ S s then 0 else D.deepPart P u a) at h3
   linarith
 
-#print axioms gain_mean
-#print axioms yield_mean
-#print axioms reserve_cover
+#print axioms JointRanks.Degree.Plan.gain_mean
+#print axioms JointRanks.Degree.Plan.yield_mean
+#print axioms JointRanks.Degree.Plan.reserve_cover
 end JointRanks.Degree.Plan

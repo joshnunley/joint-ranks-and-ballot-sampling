@@ -157,7 +157,7 @@ theorem earned_nonneg {n : ℕ} (r : Rule T m limit) {P : Fin n → Ballot m}
   sampled_nonneg (fun _ => by positivity) fun x => sum_nonneg fun c _ =>
     mul_nonneg ((r.output_lottery _).1 c) (welfare_nonneg hu c)
 
-#print axioms fixed_tree
-#print axioms fixed_rule
-#print axioms cover
+#print axioms JointRanks.Reading.fixed_tree
+#print axioms JointRanks.Reading.fixed_rule
+#print axioms JointRanks.Reading.cover
 end JointRanks.Reading

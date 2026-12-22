@@ -201,6 +201,6 @@ theorem descFactorial_sum_le {I : Type} (s : Finset I) (n : ℕ) (f : I → ℕ)
     rw [sum_insert hi,prod_insert hi]
     exact (descFactorial_add_le _ _ _).trans (Nat.mul_le_mul_left _ ih)
 
-#print axioms swap_sets
-#print axioms descFactorial_sum_le
+#print axioms JointRanks.Rare.swap_sets
+#print axioms JointRanks.Rare.descFactorial_sum_le
 end JointRanks.Rare

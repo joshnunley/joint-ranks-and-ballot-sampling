@@ -201,6 +201,6 @@ theorem exchange_two (a : Fin g × Fin b) (y z : Slot g b u) :
     rw [link_own,c1,c2,y3,y4]; linarith
   · rw [y3,y4,z3,z4]
 
-#print axioms exchange_one
-#print axioms exchange_two
+#print axioms JointRanks.Size.exchange_one
+#print axioms JointRanks.Size.exchange_two
 end JointRanks.Size

@@ -209,6 +209,6 @@ theorem weight_flat (hh : h ≤ L) {N : ℕ} (hNL : h+N < L) (hb : (N:ℝ)*(h/((
       mul_le_mul_of_nonneg_left h3 (prod_nonneg fun j _ => (hw j).nonneg _)
     _ = _ := by ring
 
-#print axioms flat_step
-#print axioms weight_flat
+#print axioms JointRanks.Rare.flat_step
+#print axioms JointRanks.Rare.weight_flat
 end JointRanks.Rare

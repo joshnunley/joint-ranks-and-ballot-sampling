@@ -232,6 +232,6 @@ theorem online_head (hm : 0 < m) {S J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η 
   refine headLottery_reads _ _ _ _ fun k hk i _ => ?_
   simp [stream,hk.trans_le hST]
 
-#print axioms online_head
+#print axioms JointRanks.Reading.online_head
 end Reading
 end JointRanks

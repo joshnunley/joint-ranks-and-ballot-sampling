@@ -197,5 +197,5 @@ theorem bern_bound {n n₀ v i : ℕ} (hv0 : 0 < v) (hv : v ≤ n₀) (hn : n₀
     _ ≤ (K+1)*exp (cost n₀ v)*(n+1).choose (i+1) := by nlinarith
     _ = _ := by rw [hC]; field_simp
 
-#print axioms bern_bound
+#print axioms JointRanks.Degree.bern_bound
 end JointRanks.Degree

@@ -287,6 +287,6 @@ theorem field_sharp {q : ℕ} (hq : IsPrimePow q) (hd : 0 < d) (hdk : d < k) (hk
     rw [hker,← pow_add,Nat.add_sub_cancel' hdk.le]
   rw [h2,power_form hq0 hd hdk.le]
 
-#print axioms sum_sharp
-#print axioms field_sharp
+#print axioms JointRanks.Predict.sum_sharp
+#print axioms JointRanks.Predict.field_sharp
 end JointRanks.Predict

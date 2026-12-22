@@ -102,6 +102,6 @@ theorem solo_scale (hn : 0 < n) (hm : 0 < m) : 0 < n*√(V 0/m) ∧
   · generalize √(V 0/m) = w at h1 h4 ⊢
     rw [h4]; field_simp
 
-#print axioms solo_fits
-#print axioms solo_scale
+#print axioms JointRanks.Templates.solo_fits
+#print axioms JointRanks.Templates.solo_scale
 end JointRanks.Templates

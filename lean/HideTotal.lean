@@ -308,7 +308,7 @@ theorem lone_filler (a : {a // a ∈ A}) {c : Fin L} (hc : c ∈ Aᶜ) :
     calc _ ≤ α 0 (b-1)/Aᶜ.card * b := mul_le_mul_of_nonneg_left h2 (div_nonneg hq (Nat.cast_nonneg _))
       _ = _ := by ring
 
-#print axioms column_parts
-#print axioms lone_filler
-#print axioms brief_group
+#print axioms JointRanks.Hide.column_parts
+#print axioms JointRanks.Hide.lone_filler
+#print axioms JointRanks.Hide.brief_group
 end JointRanks.Hide

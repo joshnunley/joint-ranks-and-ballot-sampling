@@ -112,5 +112,5 @@ theorem table_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∀ᶠ m : ℕ i
   filter_upwards [hard_lower tables_hard hε hε1] with m h d hd
   exact h 0 d hd
 
-#print axioms table_lower
+#print axioms JointRanks.Hide.table_lower
 end JointRanks.Hide

@@ -288,6 +288,6 @@ theorem hide_near (e : Cand k L o ≃ Fin m) (hd : d < A.card) (hd1 : 1 ≤ d) (
           mul_le_mul_of_nonneg_left (single_flag R R.block hc) (by linarith)
       _ = _ := by ring
 
-#print axioms hide_exact
-#print axioms hide_near
+#print axioms JointRanks.Hide.hide_exact
+#print axioms JointRanks.Hide.hide_near
 end JointRanks.Hide

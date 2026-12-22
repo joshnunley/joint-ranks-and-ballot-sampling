@@ -162,7 +162,7 @@ theorem limited_table (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i)
   filter_upwards [hm.eventually_gt_atTop 0] with i h
   exact div_div_div_cancel_right₀ (tableLead_pos h).ne' _ _
 
-#print axioms enough_power
-#print axioms limited_reads
-#print axioms limited_table
+#print axioms JointRanks.Degree.enough_power
+#print axioms JointRanks.Degree.limited_reads
+#print axioms JointRanks.Degree.limited_table
 end JointRanks.Degree

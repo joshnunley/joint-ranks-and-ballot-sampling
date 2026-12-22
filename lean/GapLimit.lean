@@ -367,6 +367,6 @@ theorem gap_real (hp : ∀ b ω, 0 ≤ p b ω) (hm : ∀ ω, p false ω = p true
     refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left hSS hB0) (lt_of_lt_of_le ?_ h7)
     rwa [lt_div_iff₀ hD]
 
-#print axioms gap_limit
-#print axioms gap_real
+#print axioms JointRanks.Rankings.gap_limit
+#print axioms JointRanks.Rankings.gap_real
 end JointRanks.Rankings

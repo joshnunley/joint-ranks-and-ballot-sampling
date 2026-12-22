@@ -246,6 +246,6 @@ theorem gap_limit : Tendsto (fun n : ℕ => exp (2*√(n:ℝ)-1)*√√(n:ℝ)*g
   rw [scaled_change,h,pow_one]
   linear_combination (exp (2*√(n:ℝ)-1)*∫ y in Ioi (0:ℝ), moment 1 n y)*h2
 
-#print axioms list_limit
-#print axioms gap_limit
+#print axioms JointRanks.Stationary.list_limit
+#print axioms JointRanks.Stationary.gap_limit
 end JointRanks.Stationary

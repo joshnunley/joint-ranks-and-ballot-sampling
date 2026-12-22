@@ -281,5 +281,5 @@ theorem repair (h : Pair x a c) (n : ℕ) (hε : 0 < ε) (hε1 : ε ≤ 1)
     rw [mom_sum,mom_sum,e1,← sub_div,div_le_iff₀ hZ]
     nlinarith
 
-#print axioms repair
+#print axioms JointRanks.Hide.repair
 end JointRanks.Hide

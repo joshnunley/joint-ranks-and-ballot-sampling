@@ -202,6 +202,6 @@ theorem worth_square (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hh : 0 < h) (hσ : 0 
   calc _ = σ^2*(4*(load x y h*v)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h2 (by positivity)
 
-#print axioms count_step
-#print axioms worth_square
+#print axioms JointRanks.Hide.count_step
+#print axioms JointRanks.Hide.worth_square
 end JointRanks.Hide

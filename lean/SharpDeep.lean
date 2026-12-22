@@ -258,5 +258,5 @@ theorem cover : Covered T m (perDraw d) ((2+40*κ)*√((m:ℝ)*W))
 
 end Fine
 
-#print axioms Fine.cover
+#print axioms JointRanks.Degree.Fine.cover
 end JointRanks.Degree

@@ -367,7 +367,7 @@ theorem level_limit : Tendsto (fun ε : ℝ =>
     log_div hp.ne' (by positivity),log_mul two_ne_zero h0.ne',one_div ε,log_inv]
   ring
 
-#print axioms accuracy_ratio
-#print axioms level_unique
-#print axioms level_limit
+#print axioms JointRanks.Stationary.accuracy_ratio
+#print axioms JointRanks.Stationary.level_unique
+#print axioms JointRanks.Stationary.level_limit
 end JointRanks.Stationary

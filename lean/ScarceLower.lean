@@ -350,6 +350,6 @@ theorem draws_low (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 1 ≤ T i) (hd :
     have h1 := pow_le_pow_left₀ hz.p0 hp 2
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h1 hv) (sq_nonneg _)
 
-#print axioms budget_low
-#print axioms draws_low
+#print axioms JointRanks.Rare.budget_low
+#print axioms JointRanks.Rare.draws_low
 end JointRanks.Rare

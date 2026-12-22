@@ -224,5 +224,5 @@ theorem single_lower (hm : Tendsto m l atTop) {c : ℝ} (hc : c < 1) :
   rw [he] at x2 x3
   exact ⟨X,x0,x1,x2,x3⟩
 
-#print axioms single_lower
+#print axioms JointRanks.Rare.single_lower
 end JointRanks.Rare

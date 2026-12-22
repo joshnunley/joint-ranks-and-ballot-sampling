@@ -34,7 +34,7 @@ for mod in "${modules[@]}"; do
   fi
   cat "$log"
   # A report is required for every explicit #print command, in source order.
-  sed -n 's/^#print axioms /JointRanks./p' "$src" > "$out/names"
+  sed -n 's/^#print axioms //p' "$src" | sed '/^JointRanks\./!s/^/JointRanks./' > "$out/names"
   test -s "$out/names"
   sed -nE "s/^'([^']+)' (depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]|does not depend on any axioms)$/\1/p" "$log" > "$out/reports"
   if ! diff -u "$out/names" "$out/reports" || grep -Eq 'warning:|error:|sorryAx' "$log"; then

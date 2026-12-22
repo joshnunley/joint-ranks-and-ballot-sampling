@@ -238,5 +238,5 @@ theorem thin_blocks (hm : 0 < m) (h00 : limit fun _ => ∅) {B : Type} [Fintype 
   have : 0 ≤ E*(1/m) := by positivity
   linarith
 
-#print axioms thin_blocks
+#print axioms JointRanks.Reading.thin_blocks
 end JointRanks.Reading

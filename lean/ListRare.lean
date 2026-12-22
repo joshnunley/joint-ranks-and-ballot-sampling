@@ -228,5 +228,5 @@ theorem list_rare (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
   congr 1
   ring
 
-#print axioms list_rare
+#print axioms JointRanks.Hide.list_rare
 end JointRanks.Hide

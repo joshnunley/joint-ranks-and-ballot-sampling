@@ -516,7 +516,7 @@ theorem reserve_budget (hδ : 0 < δ) (hη : 0 < η) (hβ : 0 ≤ β) (hs : η*(
   have h10 := mul_le_mul_of_nonneg_left h6 (show (0:ℝ) ≤ η/(2*N) by positivity)
   linarith
 
-#print axioms reserve_budget
-#print axioms reserve_load
+#print axioms JointRanks.Field.reserve_budget
+#print axioms JointRanks.Field.reserve_load
 end Field
 end JointRanks

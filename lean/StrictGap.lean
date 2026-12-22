@@ -205,9 +205,9 @@ theorem power_reads_high {α : ℝ} (h0 : 1/4 < α) (h1 : α < 1/2) :
   rw [sqrt_div (log_pos h3).le,sqrt_mul hm'.le,sqrt_mul hm'.le]
   field_simp
 
-#print axioms sample_iff
-#print axioms budget_iff
-#print axioms sample_liminf
-#print axioms power_reads_low
-#print axioms power_reads_high
+#print axioms JointRanks.Reading.sample_iff
+#print axioms JointRanks.Reading.budget_iff
+#print axioms JointRanks.Reading.sample_liminf
+#print axioms JointRanks.Reading.power_reads_low
+#print axioms JointRanks.Reading.power_reads_high
 end JointRanks.Reading

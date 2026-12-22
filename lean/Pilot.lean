@@ -217,8 +217,8 @@ theorem seen_welfare (hN : 0 < N) {P : Fin N → Ballot m} {u : Fin N → Fin m 
   refine sum_congr rfl fun c _ => ?_
   rw [← sum_mul]; ring
 
-#print axioms play_reads
-#print axioms missed_deep
-#print axioms seen_welfare
+#print axioms JointRanks.Degree.Plan.play_reads
+#print axioms JointRanks.Degree.Plan.missed_deep
+#print axioms JointRanks.Degree.Plan.seen_welfare
 end Degree.Plan
 end JointRanks

@@ -198,8 +198,8 @@ theorem table_iff (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hdm : 
     rw [div_self (by positivity)] at h2
     simpa only [e1] using h2
 
-#print axioms table_limit
-#print axioms table_few
-#print axioms table_middle
-#print axioms table_iff
+#print axioms JointRanks.Degree.table_limit
+#print axioms JointRanks.Degree.table_few
+#print axioms JointRanks.Degree.table_middle
+#print axioms JointRanks.Degree.table_iff
 end JointRanks.Degree

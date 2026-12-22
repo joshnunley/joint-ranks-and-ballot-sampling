@@ -293,5 +293,5 @@ theorem family_sized {ε δ s : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1/20) (hδ1 :
     have h8 : 0 ≤ ε/(2*V 0) := by positivity
     exact h.total hε hε1 hm hΛ (by linarith) hY1 hY0
 
-#print axioms family_sized
+#print axioms JointRanks.Predict.family_sized
 end JointRanks.Predict

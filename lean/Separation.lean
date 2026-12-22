@@ -171,6 +171,6 @@ theorem paid_total (k : ℕ) : ∑ i ∈ range k, x (i+1)*gap i ≤ V 0 := by
   have : 0 ≤ Stationary.rate k*(left k)^2 := by positivity
   linarith
 
-#print axioms family_exists
-#print axioms left_tendsto
+#print axioms JointRanks.Predict.family_exists
+#print axioms JointRanks.Predict.left_tendsto
 end JointRanks.Predict

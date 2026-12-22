@@ -231,6 +231,6 @@ theorem trace_matches (x : Fin T → Perm (Fin L)) (t : Tree T (L+o)) (S : Histo
       · rw [grow,Function.update_of_ne hl]; exact hS l
     · exact ih _ _ hS
 
-#print axioms process
-#print axioms fold_super
+#print axioms JointRanks.Rare.process
+#print axioms JointRanks.Rare.fold_super
 end JointRanks.Rare

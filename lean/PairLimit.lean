@@ -84,6 +84,6 @@ theorem pair_limit (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hdm :
     refine (pair_le a4).trans ((a1 (d i) a2 a3).trans ?_)
     exact mul_le_mul_of_nonneg_right (by linarith [min_le_left (c-1) 1]) (tableLead_pos a4).le
 
-#print axioms tables_pairs
-#print axioms pair_limit
+#print axioms JointRanks.Reading.tables_pairs
+#print axioms JointRanks.Reading.pair_limit
 end JointRanks.Reading

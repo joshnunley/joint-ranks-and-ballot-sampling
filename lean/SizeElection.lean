@@ -147,6 +147,6 @@ theorem moved_same (a : Fin g × Fin b) {κ : Ballot (u+g*b) → ℤ}
     rw [h,h,h,h]
     exact exchange_two hb (spot a t) _ _
 
-#print axioms even_agrees
-#print axioms moved_same
+#print axioms JointRanks.Size.even_agrees
+#print axioms JointRanks.Size.moved_same
 end JointRanks.Size

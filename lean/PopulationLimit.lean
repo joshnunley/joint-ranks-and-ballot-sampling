@@ -437,7 +437,7 @@ theorem population_iff (hm : Tendsto m l atTop)
 
 end
 
-#print axioms population_limit
-#print axioms population_middle
-#print axioms population_iff
+#print axioms JointRanks.Templates.population_limit
+#print axioms JointRanks.Templates.population_middle
+#print axioms JointRanks.Templates.population_iff
 end JointRanks.Templates

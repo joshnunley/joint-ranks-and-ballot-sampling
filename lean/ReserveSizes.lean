@@ -731,5 +731,5 @@ theorem sizes_exist (F : Field Ω A) {κ a Y E θ β lam r : ℝ} {n p : ℕ}
     exact h1
   · rw [hς]; exact w3
 
-#print axioms sizes_exist
+#print axioms JointRanks.Field.sizes_exist
 end JointRanks.Field

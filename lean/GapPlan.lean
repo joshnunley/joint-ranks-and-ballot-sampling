@@ -419,9 +419,9 @@ theorem load_eq (hκ : 0 ≤ κ) (hr : J < r) :
   field_simp
   ring
 
-#print axioms gain_eq
-#print axioms load_eq
-#print axioms own_column
-#print axioms off_column
+#print axioms JointRanks.Rankings.Design.gain_eq
+#print axioms JointRanks.Rankings.Design.load_eq
+#print axioms JointRanks.Rankings.Design.own_column
+#print axioms JointRanks.Rankings.Design.off_column
 end Design
 end JointRanks.Rankings

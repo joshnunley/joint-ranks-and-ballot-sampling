@@ -136,6 +136,6 @@ theorem cost_half {n v : ℝ} (hn : 0 < n) (h0 : 0 ≤ v) (hv : v ≤ n) : cost 
   have := mul_le_mul_of_nonneg_left h3 hn.le
   linarith
 
-#print axioms kernel_pair
-#print axioms kernel_inverse
+#print axioms JointRanks.Degree.kernel_pair
+#print axioms JointRanks.Degree.kernel_inverse
 end JointRanks.Degree

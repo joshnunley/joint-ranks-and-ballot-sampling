@@ -198,6 +198,6 @@ theorem loss_small : x 2 * (1/gap 1 - 1/gap 0) < 1 := by
   have hg : 0.596 < gap 0 := by linarith
   nlinarith [mul_pos (sub_pos.mpr hg) (by linarith : 0 < 3.404 - gap 0)]
 
-#print axioms depth_exists
-#print axioms loss_small
+#print axioms JointRanks.Stationary.depth_exists
+#print axioms JointRanks.Stationary.loss_small
 end JointRanks.Stationary

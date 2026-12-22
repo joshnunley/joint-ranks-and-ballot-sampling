@@ -406,5 +406,5 @@ theorem hide_rare (e : Cand k L o ≃ Fin m) (hd1 : 1 ≤ d) (hdb : d ≤ b) {n 
         _ ≤ _ := mul_le_mul_of_nonneg_right hr hW0.le
     linarith
 
-#print axioms hide_rare
+#print axioms JointRanks.Hide.hide_rare
 end JointRanks.Hide

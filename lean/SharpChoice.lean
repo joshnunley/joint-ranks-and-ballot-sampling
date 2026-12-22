@@ -111,6 +111,6 @@ theorem divisor_use {ξ κ A : ℝ} (hκ : 0 < κ) (_hκ1 : κ ≤ 1/2) (hA : 0 
   rw [div_mul_eq_mul_div,div_le_iff₀ h2]
   exact mul_le_mul_of_nonneg_left hx1 hκ.le
 
-#print axioms even_choice
-#print axioms coef_choice
+#print axioms JointRanks.Degree.even_choice
+#print axioms JointRanks.Degree.coef_choice
 end JointRanks.Degree

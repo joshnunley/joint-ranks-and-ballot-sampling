@@ -182,5 +182,5 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
   rw [add_zero] at hR
   exact le_of_tendsto_of_tendsto' hl hR hstep
 
-#print axioms real_guarantee
+#print axioms JointRanks.Reading.real_guarantee
 end JointRanks.Reading

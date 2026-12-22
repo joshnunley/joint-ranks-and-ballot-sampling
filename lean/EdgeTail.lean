@@ -332,5 +332,5 @@ theorem edge_eq : edge = 1-profit := by
   have h6 := h.late hN h1 h4 h5.le
   linarith
 
-#print axioms edge_eq
+#print axioms JointRanks.Templates.edge_eq
 end JointRanks.Templates

@@ -298,5 +298,5 @@ theorem Fits.replicate (h : Fits μ P z s) {r f : ℕ} (hμ : 0 ≤ μ) (hk : 0 
       _ ≤ μ*n*n := by gcongr
       _ = _ := by ring
 
-#print axioms Fits.replicate
+#print axioms JointRanks.Templates.Fits.replicate
 end JointRanks.Templates

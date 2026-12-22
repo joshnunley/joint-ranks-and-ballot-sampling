@@ -257,9 +257,9 @@ theorem x_one : x 1 = 1 - 2 * V 0 := by
   rw [← gap_zero,gap,x_zero]
   ring
 
-#print axioms second_difference
-#print axioms gap_step
-#print axioms left_gap
-#print axioms value_zero
-#print axioms constant_integral
+#print axioms JointRanks.Stationary.second_difference
+#print axioms JointRanks.Stationary.gap_step
+#print axioms JointRanks.Stationary.left_gap
+#print axioms JointRanks.Stationary.value_zero
+#print axioms JointRanks.Stationary.constant_integral
 end JointRanks.Stationary

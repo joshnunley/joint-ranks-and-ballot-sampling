@@ -167,6 +167,6 @@ theorem bern_sum {n v : ℕ} (hv0 : 0 < v) (hv : v ≤ n+1) {x : ℝ} (h0 : 0 �
     field_simp
     ring
 
-#print axioms bern_sum
-#print axioms turn_complex
+#print axioms JointRanks.Degree.bern_sum
+#print axioms JointRanks.Degree.turn_complex
 end JointRanks.Degree

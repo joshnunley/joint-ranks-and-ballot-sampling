@@ -152,5 +152,5 @@ theorem mode_low {N j : ℕ} (hj : 0 < j) (hjN : j < N) :
     mul_le_mul_of_nonneg_right (by linarith) (hc j)
   linarith
 
-#print axioms mode_low
+#print axioms JointRanks.Degree.mode_low
 end JointRanks.Degree

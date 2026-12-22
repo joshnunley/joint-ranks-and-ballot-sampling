@@ -235,6 +235,6 @@ theorem sample_upper (hm : 4 ≤ m) (hT : 2 ≤ T) {h : ℕ} (hh : 0 < h)
     exact mul_le_mul_of_nonneg_left hq hs.le
   linarith
 
-#print axioms harmonic_upper
-#print axioms sample_upper
+#print axioms JointRanks.Reading.harmonic_upper
+#print axioms JointRanks.Reading.sample_upper
 end JointRanks.Reading

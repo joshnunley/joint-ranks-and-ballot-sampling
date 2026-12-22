@@ -292,5 +292,5 @@ theorem short_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, 
       _ ≤ 8*l*((1+3*γ)*u)^2 := by gcongr
       _ = _ := by ring
 
-#print axioms short_lower
+#print axioms JointRanks.Degree.short_lower
 end JointRanks.Degree

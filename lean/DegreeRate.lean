@@ -168,8 +168,8 @@ theorem reach_full {x : ℝ} (hd : 0 < d) (h : 2*d ≤ x) : reach d x = d := by
   rw [cost_self hd.ne']
   nlinarith
 
-#print axioms rate_series
-#print axioms rate_square
-#print axioms reach_square
-#print axioms reach_low
+#print axioms JointRanks.Degree.rate_series
+#print axioms JointRanks.Degree.rate_square
+#print axioms JointRanks.Degree.reach_square
+#print axioms JointRanks.Degree.reach_low
 end JointRanks.Degree

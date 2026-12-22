@@ -143,5 +143,5 @@ theorem large_upper {D η : ℝ} (hD : 0 < D) (hD1 : D ≤ 1) (hη : 0 < η) (h1
       _ = _ := by ring
   linarith
 
-#print axioms large_upper
+#print axioms JointRanks.Reading.large_upper
 end JointRanks.Reading

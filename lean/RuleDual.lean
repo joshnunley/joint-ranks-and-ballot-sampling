@@ -184,5 +184,5 @@ theorem rule_exists [Nonempty Θ] (hm : 0 < m) {P : Θ → Fin n → Ballot m} {
   rw [h7,le_div_iff₀ hsum]
   linarith
 
-#print axioms rule_exists
+#print axioms JointRanks.Reading.rule_exists
 end JointRanks.Reading

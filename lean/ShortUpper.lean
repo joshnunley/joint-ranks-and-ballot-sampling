@@ -263,5 +263,5 @@ theorem short_core {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ A₀ : ℝ,
     _ ≤ (2+12*ε+2*ε)*l₁ := mul_le_mul_of_nonneg_right (by linarith) hl0
     _ = (1+7*ε)*(2*l₁) := by ring
 
-#print axioms short_core
+#print axioms JointRanks.Degree.short_core
 end JointRanks.Degree

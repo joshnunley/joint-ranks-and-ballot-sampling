@@ -182,7 +182,7 @@ theorem circle_mean {a : ℝ} (ha : 0 < a) {M : ℕ} (hM : 0 < M) :
   calc _ ≤ (1+2/c)+(2/c+1) := add_le_add h2 h3
     _ = _ := by rw [e]; ring
 
-#print axioms coeff_circle
-#print axioms lifted_norm
-#print axioms circle_mean
+#print axioms JointRanks.Degree.coeff_circle
+#print axioms JointRanks.Degree.lifted_norm
+#print axioms JointRanks.Degree.circle_mean
 end JointRanks.Degree
