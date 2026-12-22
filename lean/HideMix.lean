@@ -117,12 +117,12 @@ theorem pair_flags (h : Pair x a c) (hb : 0 < b) (hK : (b:ℝ) < K) :
     linarith
 
 /-- The measures agree up to a small one-sided error on the flags of d positions. -/
-def Close (d : ℕ) (ε : ℝ) (x a c : ι → ℝ) (j k : ℕ) : Prop :=
+def Close (ε : ℝ) (x a c : ι → ℝ) (j k : ℕ) : Prop :=
   mom c x j k ≤ mom a x (j+1) k ∧
     ((j:ℝ)+1)*(mom a x (j+1) k-mom c x j k) ≤ ε*mom a x (j+1) k
 
-theorem close_all {ε : ℝ} (h : ∀ j k, j+k+1 = d → Close d ε x a c j k) (n : ℕ) :
-    ∀ j k, j+k+1+n = d → Close d ε x a c j k := by
+theorem close_all {ε : ℝ} (h : ∀ j k, j+k+1 = d → Close ε x a c j k) (n : ℕ) :
+    ∀ j k, j+k+1+n = d → Close ε x a c j k := by
   induction n with
   | zero => exact fun j k hj => h j k (by omega)
   | succ n ih =>
@@ -137,7 +137,7 @@ theorem close_all {ε : ℝ} (h : ∀ j k, j+k+1 = d → Close d ε x a c j k) (
     · nlinarith
 
 theorem favored_near (h : Pair x a c) (hb : 0 < b) (hK : (b:ℝ) < K) {ε : ℝ} (hε : 0 ≤ ε)
-    (hc : ∀ j k, j+k+1 = d → Close d ε x a c j k) {j k : ℕ} (hj : j+k+1 ≤ d) (hdb : d ≤ b) :
+    (hc : ∀ j k, j+k+1 = d → Close ε x a c j k) {j k : ℕ} (hj : j+k+1 ≤ d) (hdb : d ≤ b) :
     K*favored b K x c j k ≤ flagged b K x a c (j+1) k ∧
       ((j:ℝ)+1)*(flagged b K x a c (j+1) k - K*favored b K x c j k) ≤
         ε*flagged b K x a c (j+1) k := by
