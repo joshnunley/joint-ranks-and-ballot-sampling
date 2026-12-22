@@ -52,6 +52,7 @@ theorem crumb_nonneg (hs : Sizes L K h p) : 0 ≤ crumb L K h o p := by
     have : (K:ℝ)+1 ≤ L := by exact_mod_cast (by omega : K+1 ≤ L)
     linarith
   have := hs.p0
+  have hH : 0 ≤ H h := sum_nonneg fun i _ => by positivity
   unfold crumb
   positivity
 

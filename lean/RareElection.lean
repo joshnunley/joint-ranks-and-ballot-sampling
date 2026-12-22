@@ -130,11 +130,11 @@ theorem worth_out (hh : h ≤ L) (a : Fin L) (G : Perm (Fin L)) (t : Fin o) :
     · exact le_rfl
     · positivity
 
-/-- Other pool names earn at most 1 on a ballot with a on top, and otherwise
-at most an equal share of the unit. -/
-theorem worth_pool (h0 : 0 < h) (hh : h ≤ L) (a : Fin L) (G : Perm (Fin L)) (c : Fin L) :
+/-- Another pool name at place i earns at most 1/i on a ballot with a on top, and
+otherwise at most an equal share of the unit. -/
+theorem worth_pool (hh : h ≤ L) (a : Fin L) (G : Perm (Fin L)) (c : Fin L) :
     worth hh a G (poolName o c) ≤ ∑ i ∈ top L h, (if G i = c then 1 else 0) *
-      if (G.symm a).val < h then 1 else 1/((h+o : ℕ):ℝ) := by
+      if (G.symm a).val < h then 1/((i.val:ℝ)+1) else 1/((h+o : ℕ):ℝ) := by
   have he (i : Fin L) : G i = c ↔ i = G.symm c := (Equiv.eq_symm_apply _).symm
   simp only [he,ite_mul,one_mul,zero_mul]
   rw [sum_ite_eq']
@@ -146,9 +146,10 @@ theorem worth_pool (h0 : 0 < h) (hh : h ≤ L) (a : Fin L) (G : Perm (Fin L)) (c
     by_cases ha : (G.symm a).val < h
     · simp only [ha,if_true]
       split
-      · rw [div_le_one (by positivity)]
-        push_cast; linarith [(Nat.cast_nonneg (G.symm a).val : (0:ℝ) ≤ (G.symm a).val)]
-      · norm_num
+      · rename_i hlt
+        refine one_div_le_one_div_of_le (by positivity) ?_
+        exact_mod_cast hlt
+      · positivity
     · simp only [ha,if_false]
       split
       · exact le_rfl
@@ -167,6 +168,23 @@ variable (hs : Sizes L K h p) {A : Finset (Fin L)} (hA : A.card = K) {a : Fin L}
 
 theorem Sizes.le (hs : Sizes L K h p) : h ≤ L := by have := hs.room; omega
 
+theorem top_sum (hh : h ≤ L) : ∑ i ∈ top L h, 1/((i.val:ℝ)+1) = H h := by
+  unfold H
+  rw [← Fin.sum_univ_eq_sum_range]
+  unfold top
+  rcases Nat.eq_zero_or_pos h with h0 | h0
+  · subst h0; simp
+  refine sum_nbij' (fun i => ⟨i.val % h,Nat.mod_lt _ h0⟩)
+    (fun i => ⟨i.val,i.isLt.trans_le hh⟩) ?_ ?_ ?_ ?_ ?_
+  · simp
+  · intro i _; simp
+  · intro i hi
+    ext; exact Nat.mod_eq_of_lt (mem_filter.mp hi).2
+  · intro i _
+    ext; exact Nat.mod_eq_of_lt i.isLt
+  · intro i hi
+    simp [Nat.mod_eq_of_lt (mem_filter.mp hi).2]
+
 include hA ha in
 theorem mean_a : meanWorth (o:=o) p hs.le A a (poolName o a) = p/h * H h := by
   unfold meanWorth
@@ -177,21 +195,7 @@ theorem mean_a : meanWorth (o:=o) p hs.le A a (poolName o a) = p/h * H h := by
     intro i hi
     rw [← chance_a hs hA ha (mem_filter.mp hi).2,sum_mul]
     exact sum_congr rfl fun G _ => by ring
-  rw [sum_congr rfl h1,← mul_sum]
-  congr 1
-  unfold H
-  rw [← Fin.sum_univ_eq_sum_range]
-  unfold top
-  refine sum_nbij' (fun i => ⟨i.val % h,Nat.mod_lt _ hs.pos⟩)
-    (fun i => ⟨i.val,i.isLt.trans_le hs.le⟩) ?_ ?_ ?_ ?_ ?_
-  · simp
-  · intro i _; simp
-  · intro i hi
-    ext; exact Nat.mod_eq_of_lt (mem_filter.mp hi).2
-  · intro i _
-    ext; exact Nat.mod_eq_of_lt i.isLt
-  · intro i hi
-    simp [Nat.mod_eq_of_lt (mem_filter.mp hi).2]
+  rw [sum_congr rfl h1,← mul_sum,top_sum hs.le]
 
 include hs hA ha in
 theorem mean_out (t : Fin o) :
@@ -203,7 +207,7 @@ theorem mean_out (t : Fin o) :
 
 /-- Largest mean utility of another name in the pool. -/
 def crumb (L K h o : ℕ) (p : ℝ) : ℝ :=
-  h/(((K:ℝ)-1)*(h+o : ℕ)) + h*p/((L:ℝ)-K)
+  h/(((K:ℝ)-1)*(h+o : ℕ)) + H h*p/((L:ℝ)-K)
 
 include hA ha in
 theorem mean_pool {c : Fin L} (hca : c ≠ a) :
@@ -220,14 +224,15 @@ theorem mean_pool {c : Fin L} (hca : c ≠ a) :
   have hho : (0:ℝ) < ((h+o:ℕ):ℝ) := Nat.cast_pos.mpr (by omega)
   have hq : 0 ≤ 1-p := by linarith [hs.p1]
   have hln := rowLaw_nonneg hs.p0 hs.p1 h A a
-  let w : ℝ := if c ∈ A then 1/((h+o:ℕ):ℝ) else 1
-  have hw : 0 ≤ w := by unfold w; split <;> positivity
+  let w (i : Fin L) : ℝ := if c ∈ A then 1/((h+o:ℕ):ℝ) else 1/((i.val:ℝ)+1)
+  have hw (i) : 0 ≤ w i := by unfold w; split <;> positivity
   have hstep (G : Perm (Fin L)) : rowLaw p h A a G * worth hs.le a G (poolName o c) ≤
-      ∑ i ∈ top L h, (rowLaw p h A a G * if G i = c then 1 else 0) * w := by
-    have h1 := mul_le_mul_of_nonneg_left (worth_pool (o:=o) hs.pos hs.le a G c) (hln G)
+      ∑ i ∈ top L h, (rowLaw p h A a G * if G i = c then 1 else 0) * w i := by
+    have h1 := mul_le_mul_of_nonneg_left (worth_pool (o:=o) hs.le a G c) (hln G)
     refine h1.trans ?_
     rw [mul_sum]
     refine sum_le_sum fun i hi => ?_
+    have hih := (mem_filter.mp hi).2
     rw [mul_assoc]
     by_cases hG : G i = c
     · by_cases hc : c ∈ A
@@ -237,7 +242,7 @@ theorem mean_pool {c : Fin L} (hca : c ≠ a) :
             rw [if_neg,if_neg,add_zero]
             · intro hm
               obtain ⟨j,hj,hja,hr⟩ := (mem_filter.mp hm).2
-              exact hr i (mem_filter.mp hi).2 (fun e => hca (by rw [← hG,e,hja])) (hG ▸ hc)
+              exact hr i hih (fun e => hca (by rw [← hG,e,hja])) (hG ▸ hc)
             · intro hm
               have := (mem_filter.mp hm).2 _ hz
               rw [G.apply_symm_apply] at this
@@ -246,37 +251,40 @@ theorem mean_pool {c : Fin L} (hca : c ≠ a) :
         · refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (hln G)
           simp [hz,w,hc]
       · refine mul_le_mul_of_nonneg_left ?_ (hln G)
-        have hle : 1/((h+o:ℕ):ℝ) ≤ 1 := by
-          rw [div_le_one hho]; exact_mod_cast (by omega : 1 ≤ h+o)
+        have hle : 1/((h+o:ℕ):ℝ) ≤ 1/((i.val:ℝ)+1) := by
+          refine one_div_le_one_div_of_le (by positivity) ?_
+          exact_mod_cast (by omega : i.val+1 ≤ h+o)
         simp only [hG,if_true,one_mul,w,hc,if_false]
         split
         · exact le_rfl
         · exact hle
     · simp [hG]
   unfold meanWorth
-  calc _ ≤ ∑ G, ∑ i ∈ top L h, (rowLaw p h A a G * if G i = c then 1 else 0) * w :=
+  calc _ ≤ ∑ G, ∑ i ∈ top L h, (rowLaw p h A a G * if G i = c then 1 else 0) * w i :=
         sum_le_sum fun G _ => hstep G
-    _ = ∑ i ∈ top L h, (∑ G, rowLaw p h A a G * if G i = c then 1 else 0) * w := by
+    _ = ∑ i ∈ top L h, (∑ G, rowLaw p h A a G * if G i = c then 1 else 0) * w i := by
         rw [sum_comm]; exact sum_congr rfl fun i _ => (sum_mul _ _ _).symm
-    _ ≤ ∑ _i ∈ top L h, (if c ∈ A then (1-p)/((K:ℝ)-1) else p/((L:ℝ)-K)) * w :=
+    _ ≤ ∑ i ∈ top L h, (if c ∈ A then (1-p)/((K:ℝ)-1) else p/((L:ℝ)-K)) * w i :=
         sum_le_sum fun i hi => mul_le_mul_of_nonneg_right
-          (chance_other hs hA ha (mem_filter.mp hi).2 hca) hw
-    _ = h * ((if c ∈ A then (1-p)/((K:ℝ)-1) else p/((L:ℝ)-K)) * w) := by
-        rw [sum_const,top_card hs.le,nsmul_eq_mul]
+          (chance_other hs hA ha (mem_filter.mp hi).2 hca) (hw i)
     _ ≤ _ := by
+        rw [← mul_sum]
         unfold crumb w
         have hp0 := hs.p0
+        have hH : 0 ≤ H h := sum_nonneg fun i _ => by positivity
         by_cases hc : c ∈ A
         · simp only [hc,if_true]
-          have e1 : (h:ℝ)*((1-p)/((K:ℝ)-1)*(1/((h+o:ℕ):ℝ))) ≤ h/(((K:ℝ)-1)*(h+o : ℕ)) := by
-            rw [div_mul_div_comm,mul_div_assoc']
+          rw [sum_const,top_card hs.le,nsmul_eq_mul]
+          have e1 : (1-p)/((K:ℝ)-1)*(h*(1/((h+o:ℕ):ℝ))) ≤ h/(((K:ℝ)-1)*(h+o : ℕ)) := by
+            rw [mul_one_div,div_mul_div_comm]
             refine div_le_div_of_nonneg_right ?_ (by positivity)
             nlinarith [(Nat.cast_nonneg h : (0:ℝ) ≤ h)]
-          have e2 : 0 ≤ h*p/((L:ℝ)-K) := by positivity
+          have e2 : 0 ≤ H h*p/((L:ℝ)-K) := by positivity
           linarith
-        · simp only [hc,if_false,mul_one]
+        · simp only [hc,if_false]
+          rw [top_sum hs.le]
           have e1 : 0 ≤ h/(((K:ℝ)-1)*(h+o : ℕ)) := by positivity
-          rw [mul_div_assoc']
+          have e2 : p/((L:ℝ)-K)*H h = H h*p/((L:ℝ)-K) := by ring
           linarith
 
 theorem law_rational {q : ℚ} (h : ℕ) (A : Finset (Fin L)) (a : Fin L) (G : Perm (Fin L)) :
