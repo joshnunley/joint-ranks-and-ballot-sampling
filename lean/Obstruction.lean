@@ -89,7 +89,7 @@ theorem prime_pair (hN : Linked N) (hp : p.Prime) (h2p : 2 ≤ p) (h0 : ¬ (p:�
 def block (k : ℕ) : Finset ℕ := (Ioc (2^k) (2^(k+1))).filter Nat.Prime
 
 theorem block_few (hN : Linked N) (hpos : ∀ i, 0 < N i) {k : ℕ} (hk0 : N 0 ≤ 2^k) (hk1 : N 1 ≤ 2^k)
-    (hk : 1 ≤ k) : ((block k).card:ℝ)*log 2 ≤ log (N (2^(k+1)))+log (N (2^(k+1)+1)) := by
+    (_hk : 1 ≤ k) : ((block k).card:ℝ)*log 2 ≤ log (N (2^(k+1)))+log (N (2^(k+1)+1)) := by
   set j := 2^(k+1) with hj
   have hdiv : ∏ p ∈ block k, p ∣ N j*N (j+1) := by
     refine prod_primes_dvd _ (fun p hp => (mem_filter.mp hp).2.prime) fun p hp => ?_
@@ -134,7 +134,7 @@ theorem primes_many {c : ℝ} (hc : ∀ᶠ k : ℕ in atTop, ((block k).card:ℝ
       have h2 : Ico (2^k+1) (2^(k+1)+1) = Ioc (2^k) (2^(k+1)) := by
         ext n; simp only [mem_Ico,mem_Ioc]; omega
       rw [h2,hf]
-      simp only [Set.indicator_apply,Set.mem_setOf_eq]
+      simp only [Set.indicator_apply,Set.mem_ofPred_eq]
       rw [← sum_filter,← nsmul_eq_mul]
       refine sum_le_card_nsmul _ _ _ fun n hn => ?_
       have h3 := (mem_Ioc.mp (mem_filter.mp hn).1).1

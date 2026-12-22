@@ -218,6 +218,7 @@ theorem large_few (P : Fin n → Ballot m) (s : ℕ) (hs : 0 < s) :
     _ ≤ ∑ c, fans P c := sum_le_sum_of_subset (filter_subset _ _)
     _ = n := h1
 
+omit [NeZero m] in
 /-- Tables of order m determine every ballot. -/
 theorem full_align {P Q : Fin n → Ballot m} (h : Agree (tableStats m m) P Q) :
     ∃ σ : Perm (Fin n), ∀ v, Q (σ v) = P v := by

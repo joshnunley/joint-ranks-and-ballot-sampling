@@ -47,12 +47,12 @@ theorem own_mix (w w' : Θ → Fin m → Fin n → Fin m → ℝ) (a b : ℝ) :
     own (fun θ i v c => a*w θ i v c+b*w' θ i v c) = a*own w+b*own w' := by
   simp only [own,sum_add_distrib,mul_sum]
 
-theorem rule_exists [Nonempty Θ] (hm : 0 < m) {P : Θ → Fin n → Ballot m} {F : ℝ} (hF : 0 ≤ F)
+theorem rule_exists [Nonempty Θ] (hm : 0 < m) {P : Θ → Fin n → Ballot m} {F : ℝ} (_hF : 0 ≤ F)
     (h : ∀ z w, Charges P z w → (∀ c, column w c ≤ 1) → own w ≤ F) :
     ∃ q : Fin m → ℝ, lottery q ∧ ∀ θ, ∀ u : Fin n → Fin m → ℝ, (∀ v, agrees (P θ v) (u v)) →
       ∀ a, ∑ v, u v a ≤ F * ∑ c, q c * ∑ v, u v c := by
   classical
-  haveI : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+  have : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
   let S : Set (Fin m → ℝ) := {g | ∀ c, g c < 0}
   let C : Set (Fin m → ℝ) := {g | ∃ z w, Charges P z w ∧ g = fun c => F*column w c-own w}
   have hS1 : Convex ℝ S := by
