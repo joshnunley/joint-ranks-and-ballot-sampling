@@ -201,13 +201,14 @@ theorem capped {s T d L G ε : ℝ} {u : ℕ} (hs : 4 ≤ s) (hT : 1 ≤ T) (hd 
       _ = ε*1*(s/4)^2 := by ring
       _ ≤ _ := by gcongr
 
-/-- The bound for limited reads with every constant fixed. -/
-theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
-    (hε : 0 < ε) (hε1 : ε ≤ 1/4) (hεδ : 32*ε + 32*√ε ≤ δ^3) (hs4 : 4 ≤ √(m:ℝ))
-    (hR : 1 ≤ √(m:ℝ)/T) {G : ℝ} (hG : 1 ≤ G) (hGL : G ≤ log m) (hLδ : 4 ≤ δ*log m)
+/-- The bound for limited reads, given a rank x where the harmonic rule stops. -/
+theorem match_core {m T d u : ℕ} {δ ε x : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) (hεδ : 32*ε + 32*√ε ≤ δ^3) (hs4 : 4 ≤ √(m:ℝ))
+    (hx : 1 ≤ x) (hR : √(m:ℝ)/T ≤ x) {G : ℝ} (hG : 1 ≤ G) (hGL : G ≤ log m) (hLδ : 4 ≤ δ*log m)
     (hs9 : 80*(⌈2*(4*log (log m))⌉₊:ℝ)^9/√(log m) ≤ δ) (hu0 : 0 < u) (hud : u ≤ d)
-    (hu1 : 2*(u:ℝ) ≤ √m) (key : √(m:ℝ)/T*(log m)^2 ≤ ε*(G*√G)*(u:ℝ)^2) :
-    drawCost m T d ≤ √((m:ℝ)*H ⌈√(√(m:ℝ)/T)⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
+    (hu1 : 2*(u:ℝ) ≤ √m) (key : √(m:ℝ)/T*(log m)^2 ≤ ε*(G*√G)*(u:ℝ)^2)
+    (f1 : 2*√x ≤ u) (f2 : √(m:ℝ)/T/(u:ℝ)^2 ≤ √G/√(log m)) (f3 : 1/(u:ℝ) ≤ √G/√(log m))
+    (f4 : log m/(G*u) ≤ √ε) :
+    drawCost m T d ≤ √((m:ℝ)*H ⌈√x⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
   have hG0 : 0 < G := by linarith
   have hs0 : 0 < √(m:ℝ) := by linarith
   have hm0 : (0:ℝ) < m := sqrt_pos.mp hs0
@@ -218,12 +219,11 @@ theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ
   set L := log (m:ℝ) with hLdef
   have hL4 : 4 ≤ L := by nlinarith
   have hL0 : 0 < L := by linarith
-  obtain ⟨f1,f2,f3,f4⟩ := match_facts hR hG hGL hu' hε hε1 key
-  have hsR : 1 ≤ √(√(m:ℝ)/T) := one_le_sqrt.mpr hR
-  set h := ⌈√(√(m:ℝ)/T)⌉₊ with hh
+  have hsR : 1 ≤ √x := one_le_sqrt.mpr hx
+  set h := ⌈√x⌉₊ with hh
   have hh0 : 0 < h := Nat.ceil_pos.mpr (by linarith)
   have hhu : h ≤ u := by
-    have := (Nat.ceil_lt_add_one (show 0 ≤ √(√(m:ℝ)/T) by linarith)).le
+    have := (Nat.ceil_lt_add_one (show 0 ≤ √x by linarith)).le
     have : (h:ℝ) ≤ u := by linarith
     exact_mod_cast this
   set a := ⌈L⌉₊ with ha
@@ -254,7 +254,8 @@ theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ
   have hW : 0 < √((m:ℝ)*G) := sqrt_pos.mpr (mul_pos hm0 hG0)
   set s := ⌈2*(4*log L)⌉₊
   have c1 : √(m:ℝ)/T ≤ (h:ℝ)^2 := by
-    calc √(m:ℝ)/T = √(√(m:ℝ)/T)^2 := (sq_sqrt (by linarith)).symm
+    calc √(m:ℝ)/T ≤ x := hR
+      _ = √x^2 := (sq_sqrt (by linarith)).symm
       _ ≤ (h:ℝ)^2 := pow_le_pow_left₀ (by linarith) (Nat.le_ceil _) 2
   have c2 : (t:ℝ)*u*(δ*√((m:ℝ)*G)) ≤ a*m := by
     rw [hE]
@@ -287,6 +288,17 @@ theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ
       _ = 80*(s:ℝ)^9/√L*(√(m:ℝ)*√G) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hs9 (by positivity)
   linarith
+
+/-- The bound for limited reads with every constant fixed. -/
+theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
+    (hε : 0 < ε) (hε1 : ε ≤ 1/4) (hεδ : 32*ε + 32*√ε ≤ δ^3) (hs4 : 4 ≤ √(m:ℝ))
+    (hR : 1 ≤ √(m:ℝ)/T) {G : ℝ} (hG : 1 ≤ G) (hGL : G ≤ log m) (hLδ : 4 ≤ δ*log m)
+    (hs9 : 80*(⌈2*(4*log (log m))⌉₊:ℝ)^9/√(log m) ≤ δ) (hu0 : 0 < u) (hud : u ≤ d)
+    (hu1 : 2*(u:ℝ) ≤ √m) (key : √(m:ℝ)/T*(log m)^2 ≤ ε*(G*√G)*(u:ℝ)^2) :
+    drawCost m T d ≤ √((m:ℝ)*H ⌈√(√(m:ℝ)/T)⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
+  have hR0 : 0 < (u:ℝ) := Nat.cast_pos.mpr hu0
+  obtain ⟨f1,f2,f3,f4⟩ := match_facts hR hG hGL hR0 hε hε1 key
+  exact match_core hT hδ0 hδ1 hεδ hs4 hR le_rfl hG hGL hLδ hs9 hu0 hud hu1 key f1 f2 f3 f4
 
 /-- Theorem 3(ii). -/
 theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤ d i)
