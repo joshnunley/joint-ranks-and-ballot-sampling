@@ -147,7 +147,7 @@ theorem data_guarantee {Ω Θ : Type} [Fintype Ω] [Fintype Θ] [DecidableEq Ω]
     exact_mod_cast this
   have hs1 : Tendsto s atTop (𝓝 1) := by
     rw [← h1 θ₀]
-    exact tendsto_finset_sum _ fun ω _ => hy (θ₀,ω)
+    exact tendsto_finsetSum _ fun ω _ => hy (θ₀,ω)
   let v (N : ℕ) (θ : Θ) (ω : Ω) : ℝ := y N (θ,ω)/s N
   have hv (θ ω) : Tendsto (fun N => v N θ ω) atTop (𝓝 (w θ ω)) := by
     have := (hy (θ,ω)).div hs1 one_ne_zero
@@ -156,11 +156,11 @@ theorem data_guarantee {Ω Θ : Type} [Fintype Ω] [Fintype Θ] [DecidableEq Ω]
   let g (N : ℕ) (θ : Θ) (c : Fin m) : ℝ := ∑ ω, v N θ ω * u θ ω c
   let g' (θ : Θ) (c : Fin m) : ℝ := ∑ ω, w θ ω * u θ ω c
   have hg (θ c) : Tendsto (fun N => g N θ c) atTop (𝓝 (g' θ c)) :=
-    tendsto_finset_sum _ fun ω _ => (hv θ ω).mul_const _
+    tendsto_finsetSum _ fun ω _ => (hv θ ω).mul_const _
   let r (N : ℕ) : ℝ := ∑ θ, z θ * ∑ c, |g N θ c - g' θ c|
   have hr : Tendsto r atTop (𝓝 0) := by
     have h2 : Tendsto r atTop (𝓝 (∑ θ, z θ * ∑ c, |g' θ c - g' θ c|)) :=
-      tendsto_finset_sum _ fun θ _ => (tendsto_finset_sum _ fun c _ =>
+      tendsto_finsetSum _ fun θ _ => (tendsto_finsetSum _ fun c _ =>
         ((hg θ c).sub_const _).abs).const_mul _
     simpa using h2
   have hstep : ∀ᶠ N in atTop, ∑ θ, z θ * g N θ (a θ) ≤ F * (U + r N) := by
@@ -213,7 +213,7 @@ theorem data_guarantee {Ω Θ : Type} [Fintype Ω] [Fintype Θ] [DecidableEq Ω]
             (mul_le_mul_of_nonneg_left h5 (hQ.1 c)).trans (mul_le_mul_of_nonneg_right h4 h6)
           linarith
   have hl : Tendsto (fun N => ∑ θ, z θ * g N θ (a θ)) atTop (𝓝 (∑ θ, z θ * g' θ (a θ))) :=
-    tendsto_finset_sum _ fun θ _ => (hg θ (a θ)).const_mul _
+    tendsto_finsetSum _ fun θ _ => (hg θ (a θ)).const_mul _
   have hR : Tendsto (fun N => F * (U + r N)) atTop (𝓝 (F * (U + 0))) :=
     (hr.const_add U).const_mul F
   rw [add_zero] at hR

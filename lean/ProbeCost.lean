@@ -81,6 +81,7 @@ theorem mean_bound {ρ : ℝ} (hρ : 0 ≤ ρ) (hr : ∀ i < D.b, (D.cut (i+1):�
   unfold deepL H g
   rw [if_pos rfl]; ring
 
+omit [NeZero m] in
 theorem deepL_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) : 0 ≤ D.deepL ρ v := by
   unfold deepL H; positivity
 

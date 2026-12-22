@@ -18,7 +18,7 @@ variable {h n i s : ℕ} {z : ℂ}
 
 theorem ev_geo (h : ℕ) (z : ℂ) : ev (geo h) z = ∑ a ∈ range h, z^a := by
   unfold ev geo
-  rw [eval₂_finset_sum]
+  rw [eval₂_finsetSum]
   simp
 
 theorem ev_shape (h n i : ℕ) (z : ℂ) :

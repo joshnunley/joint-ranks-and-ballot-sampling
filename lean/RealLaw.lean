@@ -55,7 +55,7 @@ theorem rounded_limit {w : Ω → ℝ} (h0 : ∀ ω, 0 ≤ w ω) (h1 : ∑ ω, w
   · simp only [h,if_true]
     have h2 : Tendsto (fun N : ℕ => 1 - ∑ ν ∈ univ.erase o, (⌊w ν * N⌋₊ : ℝ)/N) atTop
         (𝓝 (1 - ∑ ν ∈ univ.erase o, w ν)) :=
-      tendsto_const_nhds.sub (tendsto_finset_sum _ fun ν _ => floor_limit (h0 ν))
+      tendsto_const_nhds.sub (tendsto_finsetSum _ fun ν _ => floor_limit (h0 ν))
     have h3 := add_sum_erase univ w (mem_univ o)
     rwa [show 1 - ∑ ν ∈ univ.erase o, w ν = w o by linarith] at h2
   · simp only [h,if_false]
@@ -130,12 +130,12 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
   have he (θ) : Tendsto (fun N => e N θ) atTop (𝓝 0) := by
     have h2 : Tendsto (fun N => e N θ) atTop
         (𝓝 (∑ x : Fin T → Ω, |∏ j, w θ (x j) - ∏ j, w θ (x j)|)) :=
-      tendsto_finset_sum _ fun x _ => ((tendsto_finset_prod _ fun j _ => hv θ (x j)).sub_const _).abs
+      tendsto_finsetSum _ fun x _ => ((tendsto_finsetProd _ fun j _ => hv θ (x j)).sub_const _).abs
     simpa using h2
   let g (N : ℕ) (θ : Θ) (c : Fin m) : ℝ := ∑ ω, v N θ ω * u θ ω c
   let g' (θ : Θ) (c : Fin m) : ℝ := ∑ ω, w θ ω * u θ ω c
   have hg (θ c) : Tendsto (fun N => g N θ c) atTop (𝓝 (g' θ c)) :=
-    tendsto_finset_sum _ fun ω _ => (hv θ ω).mul_const _
+    tendsto_finsetSum _ fun ω _ => (hv θ ω).mul_const _
   have hu0 (θ ω c) : 0 ≤ u θ ω c := (hu θ ω).1 c
   have hg0 (N θ c) : 0 ≤ g N θ c := sum_nonneg fun ω _ => mul_nonneg (hv0 N θ ω) (hu0 θ ω c)
   have hg0' (θ c) : 0 ≤ g' θ c := sum_nonneg fun ω _ => mul_nonneg (h0 θ ω) (hu0 θ ω c)
@@ -143,7 +143,7 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
   let r (N : ℕ) : ℝ := ∑ θ, z θ * ∑ c, (|g N θ c - g' θ c| + e N θ * g N θ c)
   have hr : Tendsto r atTop (𝓝 0) := by
     have h2 : Tendsto r atTop (𝓝 (∑ θ, z θ * ∑ c, (|g' θ c - g' θ c| + 0 * g' θ c))) :=
-      tendsto_finset_sum _ fun θ _ => (tendsto_finset_sum _ fun c _ =>
+      tendsto_finsetSum _ fun θ _ => (tendsto_finsetSum _ fun c _ =>
         ((hg θ c).sub_const _).abs.add ((he θ).mul (hg θ c))).const_mul _
     simpa using h2
   have hstep (N : ℕ) : ∑ θ, z θ * g N θ (a θ) ≤ F * (U + r N) := by
@@ -176,7 +176,7 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
           change _ ≤ (emitted (w θ) ρ B c + e N θ) * g N θ c at h7
           nlinarith
   have hl : Tendsto (fun N => ∑ θ, z θ * g N θ (a θ)) atTop (𝓝 (∑ θ, z θ * g' θ (a θ))) :=
-    tendsto_finset_sum _ fun θ _ => (hg θ (a θ)).const_mul _
+    tendsto_finsetSum _ fun θ _ => (hg θ (a θ)).const_mul _
   have hR : Tendsto (fun N => F * (U + r N)) atTop (𝓝 (F * (U + 0))) :=
     (hr.const_add U).const_mul F
   rw [add_zero] at hR

@@ -96,8 +96,7 @@ theorem picked_sum {s D : ℕ} (hs : 0 < s) {F : ℕ → ℝ} {B τ : ℝ} (hB :
     · obtain ⟨hk1,hk2⟩ := mem_filter.mp hk
       rcases picked_side hs hk1 with ⟨h3,_⟩ | ⟨_,i,hi⟩
       · omega
-      · change F k ≤ B*τ^(s+2*s*((D-k)/(2*s)))
-        rw [show D-k = s+2*s*i by omega,e1]
+      · rw [show D-k = s+2*s*i by omega,e1]
         exact hdown k _ hi
   calc _ ≤ 2*(B*τ^s)+2*(B*τ^s) := add_le_add a1 a2
     _ = _ := by ring

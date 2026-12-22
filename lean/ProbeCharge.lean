@@ -38,6 +38,7 @@ def meanCharge (B : Ballot m) (y : Fin m → ℝ) (r : Fin m) : ℝ :=
 
 variable {v S}
 
+omit [NeZero m] in
 theorem window_block (ω : D.Step) {r : Fin m} (h : r ∈ ω.2.1.1) : r ∈ D.block ω.1 :=
   (mem_powersetCard.mp ω.2.1.2).1 h
 
@@ -72,10 +73,12 @@ theorem guess_mean (hv0 : 0 < v) (hv : v ≤ D.n+1) (B : Ballot m) (y : Fin m �
 
 variable {K : ℝ}
 
+omit [NeZero m] in
 theorem bern_flat (hK : 0 ≤ K) (h : ∀ i ≤ D.n, |bern D.n v i| ≤ K/((i:ℝ)+1)) {i : ℕ} (hi : i ≤ D.n) :
     |bern D.n v i| ≤ K :=
   (h i hi).trans (div_le_self hK (by linarith [Nat.cast_nonneg (α:=ℝ) i]))
 
+omit [NeZero m] in
 theorem lift_bounds {i : Fin D.b} {r : Fin m} (h : r ∈ D.block i) :
     0 ≤ D.lift i r.val ∧ D.lift i r.val ≤ D.b*D.size i/(D.u*D.cut i) ∧ D.lift i r.val ≤ D.b/D.u := by
   have hu : (0:ℝ) < D.u := Nat.cast_pos.mpr D.draw
@@ -111,7 +114,7 @@ theorem guess_size (hK : 0 ≤ K) (h : ∀ i ≤ D.n, |bern D.n v i| ≤ K/((i:�
   · simpa using hr0
 
 /-- Mean squared size of the estimates on one ballot. -/
-theorem guess_square (hK : 0 ≤ K) (h : ∀ i ≤ D.n, |bern D.n v i| ≤ K/((i:ℝ)+1)) (B : Ballot m)
+theorem guess_square (_hK : 0 ≤ K) (h : ∀ i ≤ D.n, |bern D.n v i| ≤ K/((i:ℝ)+1)) (B : Ballot m)
     {y : Fin m → ℝ} (hy : ∀ i, 0 ≤ y i) :
     ∑ ω, D.stepW ω * ∑ r, (D.guess v S B y ω r)^2 ≤ 17*(D.b*K)^2/(D.u*(D.n+1)) := by
   have hb : (0:ℝ) < D.b := Nat.cast_pos.mpr D.some

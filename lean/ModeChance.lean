@@ -27,12 +27,12 @@ theorem chance_variance (N : ℕ) (p : ℝ) :
     ∑ k ∈ range (N+1), ((N:ℝ)*p-k)^2*chance N p k = N*p*(1-p) := by
   have h := congrArg (Polynomial.eval p) (bernsteinPolynomial.variance ℝ N)
   simp only [Polynomial.eval_finsetSum,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_sub,
-    Polynomial.eval_smul,Polynomial.eval_X,Polynomial.eval_natCast,Polynomial.eval_one,
+    Polynomial.eval_X,Polynomial.eval_natCast,Polynomial.eval_one,
     bernsteinPolynomial,nsmul_eq_mul] at h
   rw [← h]
   exact sum_congr rfl fun k _ => by unfold chance; ring
 
-theorem chance_step {N j : ℕ} (hj : 0 < j) (hjN : j < N) {k : ℕ} (hk : k < N) :
+theorem chance_step {N j : ℕ} (_hj : 0 < j) (_hjN : j < N) {k : ℕ} (hk : k < N) :
     chance N ((j:ℝ)/N) (k+1)*(((k:ℝ)+1)*((N:ℝ)-j)) = chance N ((j:ℝ)/N) k*(((N:ℝ)-k)*j) := by
   have hN : (0:ℝ) < N := Nat.cast_pos.mpr (by omega)
   have h1 : (N.choose (k+1):ℝ)*((k:ℝ)+1) = N.choose k*((N:ℝ)-k) := by

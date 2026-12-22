@@ -104,7 +104,7 @@ theorem value_near {ε c Λ Λ' S : ℝ} {m : ℕ} (hε : 0 < ε) (hε1 : ε < 1
 
 /-- The number of draws is not much larger than √m. -/
 theorem draws_log {ε A u l : ℝ} (hm : 0 < m) (hT : 0 < T) (hε : 0 < ε)
-    (hl : l = log m) (hl1 : 1 ≤ l) (hAu : A ≤ u) (hu : 0 ≤ u) (hul : u^2 ≤ l/ε)
+    (hl : l = log m) (hl1 : 1 ≤ l) (hAu : A ≤ u) (hul : u^2 ≤ l/ε)
     (hTA : (T:ℝ) ≤ √(m*l)*exp A) (hbig : 320*(√(1/ε)+1)/ε ≤ √l) :
     log T ≤ (1/2+ε/320)*l := by
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm
@@ -277,7 +277,7 @@ theorem short_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, 
     obtain ⟨v,g,s,hg0,hsv,hvd,hdvs,hg1,hs1,hs2,hcost⟩ := order_choice hd hA1 hγ h2 hdA h5u hu0
       fun w hw => le_csSup allowed_bounded hw
     obtain ⟨hTM,hTm,hTle⟩ := draws_form hm hd hT hdl hA0.le
-    have hlog := draws_log (ε:=ε/3) hm hT (by positivity) hl hl1 hAu hu0.le hul hTle
+    have hlog := draws_log (ε:=ε/3) hm hT (by positivity) hl hl1 hAu hul hTle
       (le_sqrt_of_sq_le hlb)
     have hleak := leak_small (T:=T) (s:=s) hd hγ hA0 hu0 hdA (by linarith)
       (le_sqrt_of_sq_le (by linarith : (8/(γ*κ))^2 ≤ A)) hκ hg1 hs1

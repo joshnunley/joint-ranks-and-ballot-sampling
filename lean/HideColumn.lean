@@ -149,7 +149,7 @@ theorem share_group (a : Σ i, Fin (k i)) (v : Voter k × Perm (Fin L)) (c : Can
     unfold share size long
     rw [if_neg (lt_irrefl _)]
 
-theorem share_hidden (hb : b ≤ L) (a : {a // a ∈ A}) (v : Voter k × Perm (Fin L))
+theorem share_hidden (_hb : b ≤ L) (a : {a // a ∈ A}) (v : Voter k × Perm (Fin L))
     (c : Cand k L o) :
     share b (bar b A (.inr a) v) v c ≤ (if Alone b A a.1 v.2 then
       (if level b v.1 ((turn k o v.2).symm c) ≤ r+(v.2.symm a.1).val then

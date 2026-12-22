@@ -102,7 +102,7 @@ theorem pair_step (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
     refine ⟨hS.few.trans ?_,hS.half,hS.block,hS.small.trans ?_,hS.reads,hS.short.trans ?_,
       hS.draws.trans ?_,hS.wide.trans ?_⟩ <;> gcongr
   obtain ⟨o,A,hA,he,hR,hcap⟩ := count_step hm hδ hδ1 hx hy hs hh0 hσ hσm hS' hF.block hflags
-    (by rw [← hgs]; exact u1) (by rw [← hgs]; exact u2) (by rw [← hgs]; exact u3)
+    (by rw [← hgs]; exact u1) (by rw [← hgs]; exact u3)
   refine ⟨?_,hSr,hSm.trans (by gcongr; linarith),hbK,groups x y h σ,_,o,A,(1+5*δ)/σ,rfl,hS'.block,
     by rw [hA,hgs],he,hR,by positivity,hcap,?_⟩
   · refine le_trans (le_of_eq ?_) hK
@@ -119,7 +119,7 @@ theorem pair_step (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
     have hg : 0 ≤ gain x := sum_nonneg fun i _ => div_nonneg (hx i) (by positivity)
     have h6 : 2*√(m*max 0 (worthOf x y h)) ≤ σ*(gain x+y*h) := by
       rcases h5 with h5 | h5
-      · exact worth_square hx hy hh0 hσ hσm (le_max_left _ _) h5
+      · exact worth_square hx hy hh0 hσ hσm h5
       · rw [h5,mul_zero,sqrt_zero,mul_zero]; positivity
     have h7 : (1-δ)*(gain x+y*h) ≤
         gain x+y*K*solo r b (favored b K z w 0 (b-1)) := by

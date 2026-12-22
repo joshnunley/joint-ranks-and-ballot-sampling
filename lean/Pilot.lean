@@ -69,6 +69,7 @@ theorem visit_mean (r : Fin m) : ∑ ω, D.stepW ω * (if r ∈ ω.2.1.1 then 1 
   unfold visit
   simp only [mul_one,chance_sum]
 
+omit [NeZero m] in
 theorem visit_nonneg (r : Fin m) : 0 ≤ D.visit r :=
   sum_nonneg fun i _ => by split <;> positivity
 
@@ -77,6 +78,7 @@ theorem visit_le_one (r : Fin m) : D.visit r ≤ 1 := by
   refine (sum_le_sum fun ω _ => mul_le_of_le_one_right (D.stepW_nonneg ω) ?_).trans_eq D.step_total
   split <;> norm_num
 
+omit [NeZero m] in
 theorem visit_total : ∑ r, D.visit r = D.u := by
   have hb : (0:ℝ) < D.b := Nat.cast_pos.mpr D.some
   unfold visit
@@ -88,6 +90,7 @@ theorem visit_total : ∑ r, D.visit r = D.u := by
   simp only [h,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
   field_simp
 
+omit [NeZero m] in
 /-- A deep position is sampled at least in proportion to its utility. -/
 theorem visit_low {B : Ballot m} {u : Fin m → ℝ} (hu : agrees B u) (a : Fin m) :
     (D.u:ℝ)/D.b * (if D.cut 0 ≤ (B.symm a).val ∧ (B.symm a).val < D.cut D.b then u a else 0) ≤

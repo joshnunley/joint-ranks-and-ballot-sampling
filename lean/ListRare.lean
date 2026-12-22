@@ -95,7 +95,7 @@ theorem growth_small {δ c K d T M s l lk p gap : ℝ} (hδ : 0 < δ) (hc : 0 < 
     _ ≤ l*(18^2*9216*144/(c*δ^3))*(c*δ^3/(18^2*9216*144)) := by gcongr
     _ = _ := by field_simp
 
-theorem repeat_rare {δ q : ℝ} {T : ℕ} (hδ : 0 < δ) (hδ1 : δ < 1) (hq0 : 0 ≤ q) (hq : q ≤ 1/2)
+theorem repeat_rare {δ q : ℝ} {T : ℕ} (hδ : 0 < δ) (hδ1 : δ < 1) (hq : q ≤ 1/2)
     (hTq : T*q ≤ δ) : 0 < (1-q)⁻¹^T*(1+δ) ∧ (1-q)⁻¹^T*(1+δ) ≤ ((1-δ)^2)⁻¹ := by
   have h2 : 1-δ ≤ (1-q)^T := by
     have := one_add_mul_le_pow (show (-2:ℝ) ≤ -q by linarith) T
@@ -135,7 +135,7 @@ theorem rare_choice {δ l lk : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1/10) (hl : 8 
     exact ⟨hn2,(mul_le_mul_of_nonneg_right hn2 hD0.le).trans hDl⟩
 
 /-- The hidden group is much larger than the number of reads. -/
-theorem group_room {c d s l M K : ℝ} (hc : 0 < c) (hs : 0 < s) (hl : 0 < l) (hd0 : 0 ≤ d)
+theorem group_room {c d s l M K : ℝ} (hc : 0 < c) (hs : 0 < s) (hl : 0 < l)
     (hd : d ≤ l) (hsl : s ≤ l) (hM : 3/c*l*l ≤ M) (hK : c*(M/s) ≤ K) : 2*d < K := by
   refine lt_of_lt_of_le ?_ hK
   rw [← mul_div_assoc,lt_div_iff₀ hs]
@@ -205,9 +205,9 @@ theorem list_rare (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
   have hq2 : (d:ℝ)*(b/((L:ℝ)-d)) ≤ 1/2 := by
     have := mul_le_mul_of_nonneg_right hT1 hq0
     linarith
-  obtain ⟨r1,r2⟩ := repeat_rare hδ (by linarith) hq0 hq2 (hTq.trans (by linarith))
+  obtain ⟨r1,r2⟩ := repeat_rare hδ (by linarith) hq2 (hTq.trans (by linarith))
   have h2dK : 2*(d:ℝ) < groupSize m s x y :=
-    group_room hc hs' hl0 (Nat.cast_nonneg d) hd hsl hlM hK1
+    group_room hc hs' hl0 hd hsl hlM hK1
   obtain ⟨hM,hgE⟩ := modest_pair (K:=groupSize m s x y) (p:=(n:ℝ)+1) hF.pair hb0 hK0 hd0 hbd.le
     (by linarith [Nat.cast_nonneg (α:=ℝ) n]) hD0.le
     hn3 h2dK hclose hgap

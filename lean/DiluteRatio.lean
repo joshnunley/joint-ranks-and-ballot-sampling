@@ -72,7 +72,7 @@ theorem new_disjoint (M : Fin T → Finset (Fin L)) (a : Fin L) :
     · subst hij; exact h3 k g3 g4
     · exact h3 i hij g1
 
-theorem unshown_used (hj : j ∈ unshown M a) : M j ⊆ used M a := fun c hc =>
+theorem unshown_used (hj : j ∈ unshown M a) : M j ⊆ used M a := fun _c hc =>
   mem_insert_of_mem (mem_union_left _ (mem_biUnion.mpr ⟨j,hj,hc⟩))
 
 theorem old_used : oldNames M a ⊆ used M a := fun _ hc =>

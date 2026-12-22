@@ -120,8 +120,8 @@ theorem size_bound (hg : 0 < g) (h0 : 0 < b) (hb : b ≤ u) (hPu : P ≤ u) (hbP
     (h2 : 2*g*∑ j : Fin b, ((j.val*(R*b):ℝ)/P+1)/((j.val:ℝ)+1)+(g*b)*(2*(R*b)*g/u) ≤ W)
     (hF : F ∈ sizedFactors (tableStats (u+g*b) 1 ∪ pairStats (u+g*b)) (q*(R*b*(2*(g+1)))+rest)) :
     (g*b)*(q*(2*R*harm b)) ≤ F*(q*W+(g*b)*(rest/(u+g*b:ℕ))) := by
-  haveI : NeZero b := ⟨h0.ne'⟩
-  haveI : Nonempty (Fin g × Fin b) := ⟨⟨⟨0,hg⟩,⟨0,h0⟩⟩⟩
+  have : NeZero b := ⟨h0.ne'⟩
+  have : Nonempty (Fin g × Fin b) := ⟨⟨⟨0,hg⟩,⟨0,h0⟩⟩⟩
   let φ := filler (R:=R) (b:=b) hPu hc
   let J := (Fin q × Main R g b) ⊕ Fin rest
   let V (a : Fin g × Fin b) : J → Ballot (u+g*b)

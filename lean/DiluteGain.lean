@@ -56,7 +56,7 @@ theorem veil_mean_pool {c : Fin L} (hca : c ≠ a) :
     refine mul_le_mul_of_nonneg_left ?_ (hln G)
     have e1 : 0 ≤ 1/((h+o:ℕ):ℝ) := by positivity
     by_cases h1 : G i = c <;> by_cases h2 : a ∈ lead h G <;> simp only [h1,h2,hlead,and_true,
-      and_false,if_true,if_false,one_mul,zero_mul,add_zero,false_and] <;> linarith
+      and_false,if_true,if_false,one_mul,zero_mul,add_zero] <;> linarith
   unfold veilWorth
   calc _ ≤ ∑ G, ∑ i ∈ top L h, _ := sum_le_sum fun G _ => hstep G
     _ = ∑ i ∈ top L h, ((∑ G, veilLaw p ρ h A a G * if G i = c then 1 else 0) * (1/((h+o:ℕ):ℝ)) +

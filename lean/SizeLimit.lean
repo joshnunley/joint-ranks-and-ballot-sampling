@@ -24,7 +24,7 @@ theorem harm_log (b : ℕ) : log ((b:ℝ)+1) ≤ harm b := by
   rw [harm_eq]; exact_mod_cast log_add_one_le_harmonic b
 
 theorem harm_one {b : ℕ} (hb : 0 < b) : 1 ≤ harm b := by
-  haveI : NeZero b := ⟨hb.ne'⟩
+  have : NeZero b := ⟨hb.ne'⟩
   have h := single_le_sum (f:=fun j : Fin b => 1/((j.val:ℝ)+1)) (fun j _ => by positivity)
     (mem_univ (⟨0,hb⟩ : Fin b))
   simpa [harm] using h

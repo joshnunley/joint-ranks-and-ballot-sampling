@@ -76,7 +76,7 @@ theorem pat_mode (n : ℕ) (j : Fin (n+1)) :
 theorem chance_mean (n : ℕ) (z : ℝ) : ∑ j ∈ range (n+1), (j:ℝ)*chance n z j = n*z := by
   have h := congrArg (Polynomial.eval z) (bernsteinPolynomial.sum_smul ℝ n)
   simp only [Polynomial.eval_finsetSum,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_sub,
-    Polynomial.eval_smul,Polynomial.eval_X,Polynomial.eval_natCast,Polynomial.eval_one,
+    Polynomial.eval_X,Polynomial.eval_natCast,Polynomial.eval_one,
     bernsteinPolynomial,nsmul_eq_mul] at h
   rw [← h]
   exact sum_congr rfl fun k _ => by unfold chance; ring
@@ -115,4 +115,5 @@ theorem root_mean (n : ℕ) (i : Fin (n+1)) :
   rw [div_le_iff₀ (by norm_num),div_add' _ _ _ hq.ne',div_le_iff₀ hq]
   nlinarith
 
+#print axioms root_mean
 end JointRanks.Hide

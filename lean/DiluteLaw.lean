@@ -185,7 +185,7 @@ theorem markW_empty (hh : 0 < h) (Z : Finset (Fin L)) (a : Fin L) : markW h Z a 
   unfold markW backW
   simp [pairW_empty,h1]
 
-theorem mark_sum_new (hh : 0 < h) (ha : a ∉ Z) (hN : N.card < h) :
+theorem mark_sum_new (_hh : 0 < h) (ha : a ∉ Z) (hN : N.card < h) :
     ∑ c ∈ univ \ N, markW h Z a (insert c N) = if a ∈ N then
       1/(h:ℝ) * ∑ c ∈ univ \ N.erase a, backW Z (insert c (N.erase a)) else
       1/(h:ℝ) * backW Z N + ((h-N.card:ℕ)-1:ℝ)/h * ∑ c ∈ univ \ N, backW Z (insert c N) := by

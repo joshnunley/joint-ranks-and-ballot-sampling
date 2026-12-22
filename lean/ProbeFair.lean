@@ -53,9 +53,11 @@ theorem head_square (B : Ballot m) {y : Fin m → ℝ} (hy : ∀ i, 0 ≤ y i) :
 /-- Law of one draw: a voter and the random questions. -/
 def drawW (N : ℕ) (z : Fin N × D.Step) : ℝ := (1:ℝ)/N * D.stepW z.2
 
+omit [NeZero m] in
 theorem drawW_nonneg {N : ℕ} (z : Fin N × D.Step) : 0 ≤ D.drawW N z :=
   mul_nonneg (by positivity) (D.stepW_nonneg _)
 
+omit [NeZero m] in
 theorem drawW_mean {N : ℕ} (F : Fin N × D.Step → ℝ) :
     ∑ z, D.drawW N z * F z = (∑ i, ∑ ω, D.stepW ω * F (i,ω))/N := by
   rw [Fintype.sum_prod_type,sum_div]
@@ -63,6 +65,7 @@ theorem drawW_mean {N : ℕ} (F : Fin N × D.Step → ℝ) :
   rw [sum_div]
   exact sum_congr rfl fun ω _ => by unfold drawW; ring
 
+omit [NeZero m] in
 theorem drawW_total {N : ℕ} (hN : 0 < N) : ∑ z, D.drawW N z = 1 := by
   have h := D.drawW_mean (N:=N) fun _ => 1
   simp only [mul_one,D.step_total,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at h

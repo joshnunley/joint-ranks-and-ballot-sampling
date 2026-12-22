@@ -82,7 +82,7 @@ def moved (a : Fin g × Fin b) (v : Main R g b) : Perm (Slot g b u) :=
 theorem moved_none (a : Fin g × Fin b) (t : Fin R × Fin b) (o : Bool) (c : Slot g b u) :
     (moved hb φ a (t,o,none)).symm c =
       (flip hb o).symm (cross hb (spot a t) ((round φ t).symm c)) := by
-  simp only [moved,Perm.mul_def,Equiv.symm_trans_apply,Equiv.symm_symm]
+  simp only [moved,Perm.mul_def,Equiv.symm_trans_apply]
   congr 1
 
 theorem moved_own (a : Fin g × Fin b) (t : Fin R × Fin b) (o : Bool) (c : Slot g b u) :

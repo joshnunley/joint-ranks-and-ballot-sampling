@@ -87,7 +87,7 @@ theorem single_read (hm : 8 ≤ m) (hT : 0 < T) (hd : 0 < d) :
   linarith
 
 /-- Consequences of a bounded matching cost, for real parameters. -/
-theorem order_facts {R G L u ε : ℝ} (hR : 0 ≤ R) (hG : 1 ≤ G) (hGL : G ≤ L) (hu : 0 < u)
+theorem order_facts {R G L u ε : ℝ} (_hR : 0 ≤ R) (hG : 1 ≤ G) (hGL : G ≤ L) (hu : 0 < u)
     (hε : ε ≤ 1/4) (hε1 : √ε ≤ 1/2) (key : R*L^2 ≤ ε*(G*√G)*u^2) (f4 : L/(G*u) ≤ √ε) :
     2*√(max 1 R) ≤ u ∧ R/u^2 ≤ √G/√L ∧ 1/u ≤ √G/√L := by
   have hG0 : 0 < G := by linarith

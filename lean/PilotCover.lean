@@ -73,6 +73,7 @@ theorem play_rule {T : ℕ} {limit : Asked T m → Prop} {K U : ℕ} {η l : ℝ
       simp only [stream,hkT,dif_pos,shown]
       exact ⟨trivial,fun _ _ => trivial⟩]
 
+omit [NeZero m] in
 theorem part_target {P : Fin N → Ballot m} {u : Fin N → Fin m → ℝ} (hu : ∀ i, agrees (P i) (u i))
     (S : Finset (Fin m)) (a : Fin m) :
     part P u (ranksIn m 0 D.h ∪ ranksIn m (D.cut 0) (D.cut D.b)) a ≤
@@ -99,6 +100,7 @@ theorem part_target {P : Fin N → Ballot m} {u : Fin N → Fin m → ℝ} (hu :
   · simp
   · rfl
 
+omit [NeZero m] in
 theorem visit_lottery : Reading.lottery fun r => D.visit r/D.u := by
   have hu : (0:ℝ) < D.u := Nat.cast_pos.mpr D.draw
   refine ⟨fun r => div_nonneg (D.visit_nonneg r) hu.le,?_⟩

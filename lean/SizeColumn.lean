@@ -10,20 +10,23 @@ variable {g b u R : ℕ} (hb : b ≤ u) [NeZero b] (φ : Fin R × Fin b → Perm
 /-- Place among the first b after reversal. -/
 def rank (o : Bool) : Perm (Fin b) := if o then Fin.revPerm else Equiv.refl _
 
+omit [NeZero b] in
 theorem num_flip (o : Bool) (j : Fin b) :
     num ((flip hb o).symm (.inr (Fin.castLE hb j) : Slot g b u)) = (rank o j).val := by
   cases o
   · exact num_filler _
   · refine (num_back hb _).trans ?_
-    rw [if_pos (by simpa using j.isLt)]
+    rw [if_pos (by simp)]
     simp [rank]; omega
 
+omit [NeZero b] in
 theorem flip_active (o : Bool) (c : Fin g × Fin b) : ∃ c' : Fin g × Fin b,
     (flip hb o).symm (.inl c : Slot g b u) = .inl c' := by
   cases o
   · exact ⟨c,rfl⟩
   · exact ⟨(c.1,c.2.rev),rfl⟩
 
+omit [NeZero b] in
 theorem active_late (o : Bool) (c : Fin g × Fin b) :
     u ≤ num ((flip hb o).symm (.inl c : Slot g b u)) := by
   obtain ⟨c',h⟩ := flip_active hb o c
@@ -50,6 +53,7 @@ theorem cut_pos (a : Fin g × Fin b) (v : Main R g b) : 0 < cut (u:=u) a v := by
   · exact h1.trans_le hb
 
 include hb in
+omit [NeZero b] in
 theorem cut_le (a : Fin g × Fin b) (v : Main R g b) : cut (u:=u) a v ≤ u := by
   obtain ⟨t,o,_ | h⟩ := v
   · have := (rank o (spot a t).2).isLt
@@ -135,6 +139,7 @@ theorem sum_rank (k : Fin b) (o : Bool) (F : Fin b → ℝ) : ∑ s, F (rank o (
 theorem sum_shift (s : Fin b) (o : Bool) (F : Fin b → ℝ) : ∑ k, F (rank o (k-s)) = ∑ j, F j := by
   rw [← Equiv.sum_comp ((Equiv.subRight s).trans (rank o)) F]; rfl
 
+omit [NeZero b] in
 theorem sum_main (F : Main R g b → ℝ) :
     ∑ v, F v = ∑ t, ∑ o, F (t,o,none)+∑ t, ∑ o, ∑ h, F (t,o,some h) := by
   rw [Fintype.sum_prod_type,← sum_add_distrib]

@@ -26,7 +26,7 @@ theorem excess_draws {m T d : ℕ} (hm : 0 < m) (hT : 0 < T) :
   field_simp
 
 /-- The mass for a degree v of order at least √d. -/
-theorem mass_base {m d v : ℕ} {ξ : ℝ} (hξ : 0 ≤ ξ) (hξ1 : ξ ≤ 1/8) (hm : 0 < m) (hd : 0 < d)
+theorem mass_base {m d v : ℕ} {ξ : ℝ} (_hξ : 0 ≤ ξ) (hξ1 : ξ ≤ 1/8) (hm : 0 < m) (hd : 0 < d)
     (hv : (9:ℝ)/128*d ≤ (v:ℝ)^2) :
     √((m:ℝ)*V ((1+3*ξ)*log m/(8*(v:ℝ)^2))) ≤ 3*base m d := by
   have hm0 : (0:ℝ) < m := Nat.cast_pos.mpr hm

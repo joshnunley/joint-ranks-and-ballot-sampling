@@ -85,7 +85,7 @@ theorem leaf_total {F : Entries (Fin m) → ℝ} (hF : Falls d F) {t : Tree T m}
     exact (card_le_card (insert_subset_insert _ (hS j))).trans h1
 
 /-- The chance of electing c is at most the weight of its leaves. -/
-theorem leaf_bound {F : Entries (Fin m) → ℝ} (hF : Falls d F) {w : Ω → ℝ} (hw : ∀ ω, 0 ≤ w ω)
+theorem leaf_bound {F : Entries (Fin m) → ℝ} (_hF : Falls d F) {w : Ω → ℝ} (hw : ∀ ω, 0 ≤ w ω)
     {B : Ω → Ballot m} {lam : ℝ}
     (hc : ∀ E, (places E).card ≤ d → hit w B E ≤ lam * F E) {t : Tree T m} {R : Asked T m}
     (ht : t.legal (perDraw d) R) {S : History T m} (hS : Inside S R) (c : Fin m) :

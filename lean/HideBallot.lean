@@ -50,7 +50,7 @@ theorem level_count (hb : b ≤ L) {j : ℕ} (hj : j ≤ r+b) (g : Voter k) :
         if g i = c then (if i.val < j+1 then 1 else 0) else 0 := by
       unfold level
       by_cases h : g i = c
-      · simp [h,Nat.lt_succ_iff]
+      · simp [h]
       · simp only [h,if_false]
         rw [if_neg (by omega)]
     simp only [h3]

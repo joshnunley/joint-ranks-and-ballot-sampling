@@ -9,7 +9,7 @@ open Finset Equiv JointRanks.Reading
 variable {T m d : ℕ} {Ω : Type} [Fintype Ω]
 
 /-- A moment bound gives a bound with a small remainder. -/
-theorem rare_split {x y z ε : ℝ} {p : ℕ} (hε : 0 < ε) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+theorem rare_split {x y z ε : ℝ} {p : ℕ} (hε : 0 < ε) (_hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
     (h : x^(p+1) ≤ y^p*z) : x ≤ (1+ε)*y+((1+ε)^p)⁻¹*z := by
   have h1 : 0 < 1+ε := by linarith
   have h2 : 0 ≤ ((1+ε)^p)⁻¹*z := by positivity

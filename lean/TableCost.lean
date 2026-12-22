@@ -26,8 +26,8 @@ theorem seen_same (hd : d ≤ m) {P Q : Fin n → Ballot m} (h : Agree (tableSta
     have h3 : ((∑ v, if ∀ c ∈ S, (P v).symm c = u c then 1 else 0 : ℤ):ℝ) =
         ((∑ v, if ∀ c ∈ S, (Q v).symm c = u c then 1 else 0 : ℤ):ℝ) := by
       refine congrArg _ (Eq.trans (sum_congr rfl fun v _ => ?_) (h2.trans (sum_congr rfl fun v _ => ?_)))
-      · split <;> rename_i h <;> simp [h]
-      · split <;> rename_i h <;> simp [h]
+      · split <;> rename_i h <;> simp
+      · split <;> rename_i h <;> simp
     push_cast at h3
     convert h3
   have h2 := marginal _ _ _ (by simpa using hd) (padded_tables _ _ _ _ h1)

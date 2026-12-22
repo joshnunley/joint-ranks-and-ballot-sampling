@@ -169,8 +169,7 @@ theorem far_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, �
     obtain ⟨v,g,s,hg0,hsv,hvd,hdvs,hg1,hs1,hs2,hcost⟩ := order_choice hd hX1 hγ h2 hdA h5u hu0
       fun w hw => le_csSup allowed_bounded hw
     obtain ⟨hTM,hTm,hTle⟩ := draws_form hm hd hT hdl hA0
-    have hlog := draws_log (ε:=ε/12) (u:=2*u) hm hT (by positivity) hl hl1 (by linarith)
-      (by linarith) (by
+    have hlog := draws_log (ε:=ε/12) (u:=2*u) hm hT (by positivity) hl hl1 (by linarith) (by
         rw [le_div_iff₀ (by positivity)] at hul ⊢
         linarith) hTle (le_sqrt_of_sq_le hlb)
     obtain ⟨k1,k2⟩ := leak_rare (T:=T) (s:=s) (l:=l) hd hγ hX1 hu0 hdA (by linarith) hκ

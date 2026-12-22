@@ -171,6 +171,7 @@ theorem swap_part {C D Q : Finset X} (hD : D ⊆ C) {g : Finset X → ℝ} {k : 
       exact (mem_sdiff.mp hx).2 (h ▸ mem_inter.mpr ⟨hA,(mem_sdiff.mp hx).1⟩)
   rwa [e1,e2] at h1
 
+omit [Fintype X] in
 theorem subset_mean (C : Finset X) (ρ : ℝ) :
     ∑ D ∈ C.powerset, (D.card:ℝ)*(ρ^D.card*(1-ρ)^(C.card-D.card)) = C.card*ρ := by
   induction C using Finset.induction_on with
@@ -194,6 +195,7 @@ theorem subset_mean (C : Finset X) (ρ : ℝ) :
       push_cast; ring
     rw [h1,h2,ih,ht]; push_cast; ring
 
+omit [Fintype X] in
 /-- At least half of the weight has at most twice the mean number of names. -/
 theorem subset_half (C : Finset X) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) {y : ℕ}
     (hy : 2*(C.card*ρ) ≤ y+1) :

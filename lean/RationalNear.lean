@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.Algebra.Rat
 
@@ -42,7 +42,7 @@ theorem rational_near (x : I → ℝ) (hx : ∀ i, 0 ≤ x i) : ∃ y : ℕ → 
   have hy (i) : Tendsto (fun N => (y N i:ℝ)) atTop (𝓝 (x i)) := by
     rw [hv i]
     simp only [y,Rat.cast_sum,Rat.cast_mul]
-    exact tendsto_finset_sum _ fun k _ => (hq k).const_mul _
+    exact tendsto_finsetSum _ fun k _ => (hq k).const_mul _
   have h0 : ∀ᶠ N in atTop, ∀ i, 0 ≤ y N i := by
     refine eventually_all.mpr fun i => ?_
     rcases (hx i).eq_or_lt with h | h
@@ -61,7 +61,7 @@ theorem rational_near (x : I → ℝ) (hx : ∀ i, 0 ≤ x i) : ∃ y : ℕ → 
     rw [Submodule.coe_smul,Rat.smul_def]
   have h2 (k) : ∑ i, c i*b.repr (v i) k = 0 := by
     have h := congrArg (fun w => b.repr w k) h1
-    simpa only [map_sum,map_smul,Finsupp.coe_finset_sum,Finset.sum_apply,Finsupp.coe_smul,
+    simpa only [map_sum,map_smul,Finsupp.coe_finsetSum,Finset.sum_apply,Finsupp.coe_smul,
       Pi.smul_apply,smul_eq_mul,map_zero,Finsupp.coe_zero,Pi.zero_apply] using h
   simp only [y,mul_sum]
   rw [sum_comm]

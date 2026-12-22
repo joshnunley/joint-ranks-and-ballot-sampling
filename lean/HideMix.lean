@@ -176,7 +176,7 @@ theorem favored_same (hK : 0 < K)
   field_simp
 
 /-- Chance that the favored name stands alone at a given place. -/
-theorem favored_alone (hb : 0 < b) (hK : 0 < K) :
+theorem favored_alone (hb : 0 < b) (_hK : 0 < K) :
     favored b K x c 0 (b-1) = mom c x 0 (b-1)*((1-b/K)+1/(K*∑ i, c i))/K := by
   have h1 : extra b c x (0+1) (b-1) = mom c x 0 (b-1) := by
     unfold extra

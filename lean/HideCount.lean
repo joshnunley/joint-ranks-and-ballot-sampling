@@ -49,7 +49,6 @@ theorem count_step {m L b d : ℕ} {P α : ℕ → ℕ → ℝ} (hm : 0 < m) (h�
     (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1) (hh : 0 < h) (hσ : 0 < σ)
     (hσm : σ^2*load x y h = m) (hS : Sizes m L b d x y h σ δ) (hb : 0 < b) (hP : Flags b P α)
     (hα : hidden y h σ*α 0 (b-1) ≤ 2)
-    (hh1 : (1-δ)*h ≤ hidden y h σ*solo r b (α 0 (b-1)))
     (hh2 : hidden y h σ*solo r b (α 0 (b-1)) ≤ (1+δ)*h) :
     ∃ (o : ℕ) (A : Finset (Fin L)), A.card = hidden y h σ ∧
       Nonempty (Cand (groups x y h σ) L o ≃ Fin m) ∧ Room r L o b (groups x y h σ) P α A ∧
@@ -185,7 +184,7 @@ theorem count_step {m L b d : ℕ} {P α : ℕ → ℕ → ℝ} (hm : 0 < m) (h�
 
 /-- The square inequality that produces the constant 2√V. -/
 theorem worth_square (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hh : 0 < h) (hσ : 0 < σ) {m : ℝ}
-    (hσm : σ^2*load x y h = m) {v : ℝ} (hv0 : 0 ≤ v)
+    (hσm : σ^2*load x y h = m) {v : ℝ}
     (hv : v ≤ gain x-Rankings.cost x+y*h*(1-∑ i, x i-y)) :
     2*√(m*v) ≤ σ*(gain x+y*h) := by
   have hc : 0 ≤ Rankings.cost x := sum_nonneg fun i _ => mul_nonneg (hx i) (later_nonneg hx i)

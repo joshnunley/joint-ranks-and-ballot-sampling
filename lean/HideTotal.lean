@@ -135,6 +135,7 @@ theorem long_hidden (θ : Rival k A) (c : Fin L) {β : ℝ} (hβ : weightOf b P 
   rw [sum_const,top_card R.pool,nsmul_eq_mul]
   ring
 
+omit R in
 /-- Short prefixes of the groups reach only members of the groups. -/
 theorem brief_other (c : Fin L ⊕ Fin o) : ∑ a : Σ i, Fin (k i), x a.1 *
     mean k (order b P α A (.inl a : Rival k A)) (fun v => brief v a (.inr c : Cand k L o) b) ≤ 0 := by
@@ -156,7 +157,7 @@ theorem brief_other (c : Fin L ⊕ Fin o) : ∑ a : Σ i, Fin (k i), x a.1 *
   unfold mean
   simp
 
-theorem brief_group (hx : ∀ i, 0 ≤ x i) (c : Σ i, Fin (k i)) : ∑ a : Σ i, Fin (k i), x a.1 *
+theorem brief_group (_hx : ∀ i, 0 ≤ x i) (c : Σ i, Fin (k i)) : ∑ a : Σ i, Fin (k i), x a.1 *
     mean k (order b P α A (.inl a : Rival k A)) (fun v => brief v a (.inl c : Cand k L o) b) ≤
       1/(k c.1:ℝ)*later x c.1 := by
   -- the law does not depend on the rival
@@ -225,6 +226,7 @@ theorem lone_group (a : {a // a ∈ A}) (c : Σ i, Fin (k i)) :
       rw [if_neg (by omega)]
   · simp [h]
 
+omit R in
 theorem lone_out (a : {a // a ∈ A}) (c : Fin o) :
     mean k (order b P α A (.inr a : Rival k A)) (fun v => lone v a (.inr (.inr c) : Cand k L o) b) ≤
       0 := by

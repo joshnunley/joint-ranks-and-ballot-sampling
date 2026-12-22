@@ -224,7 +224,6 @@ theorem favor_step (h : Flags b P α) (ha : a ∈ A) (hA : b < A.card) (hB : b �
       rw [hj0] at hs
       rw [Nat.add_sub_cancel]
       push_cast
-      push_cast at hs
       linear_combination hs - ((i:ℝ)+1)*h4
 
 theorem alone_nonneg {q : ℝ} (hq : 0 ≤ q) (A : Finset (Fin L)) (a : Fin L) (N : Finset (Fin L)) :

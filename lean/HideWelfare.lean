@@ -102,7 +102,7 @@ theorem column_max (hx : ∀ i, 0 ≤ x i) (hy : 0 ≤ y) {β W : ℝ}
           refine sum_congr rfl fun i _ => ?_
           change ∑ _a : Fin (k i), x i * B = _
           rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
-        have h3 := brief_other R (x:=x) (.inl c : Fin L ⊕ Fin o)
+        have h3 := brief_other (b:=b) (k:=k) (P:=P) (α:=α) (A:=A) (x:=x) (.inl c : Fin L ⊕ Fin o)
         rw [← h2]
         refine le_trans ?_ (add_le_of_nonpos_left h3)
         rw [← sum_add_distrib]
@@ -135,11 +135,11 @@ theorem column_max (hx : ∀ i, 0 ≤ x i) (hy : 0 ≤ y) {β W : ℝ}
         exact add_le_add (lone_hidden R a hc) (hB _)
       refine (add_le_add h1 h2).trans (le_trans (le_of_eq ?_) hW.hidden)
       rw [hBd]; unfold total; ring
-    · refine (column_parts R hx hy (.inr (.inl c)) (fun θ => long_any R θ _) (brief_other R _)
+    · refine (column_parts R hx hy (.inr (.inl c)) (fun θ => long_any R θ _) (brief_other _)
         (fun a => lone_filler R a (mem_compl.mpr hc))).trans (le_trans (le_of_eq ?_) hW.plain)
       ring
-  · refine (column_parts R hx hy (.inr (.inr c)) (fun θ => long_any R θ _) (brief_other R _)
-      (fun a => lone_out R a c)).trans (le_trans ?_ hW.plain)
+  · refine (column_parts R hx hy (.inr (.inr c)) (fun θ => long_any R θ _) (brief_other _)
+      (fun a => lone_out a c)).trans (le_trans ?_ hW.plain)
     have : 0 ≤ y*A.card*(α 0 (b-1)*b/Aᶜ.card) := by positivity
     rw [mul_zero,add_zero,zero_add,mul_one_div]
     linarith
