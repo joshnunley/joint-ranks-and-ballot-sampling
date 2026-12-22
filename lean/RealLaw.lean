@@ -62,18 +62,18 @@ theorem rounded_limit {w : Ω → ℝ} (h0 : ∀ ω, 0 ≤ w ω) (h1 : ∑ ω, w
     exact floor_limit (h0 ω)
 
 /-- Chance that c is elected when the draws follow w and voters of type ω report B ω. -/
-def chosen (w : Ω → ℝ) (ρ : Rule T m limit) (B : Ω → Ballot m) (c : Fin m) : ℝ :=
+def emitted (w : Ω → ℝ) (ρ : Rule T m limit) (B : Ω → Ballot m) (c : Fin m) : ℝ :=
   sampled w fun x => ρ.output (fun j => B (x j)) c
 
 omit [DecidableEq Ω] in
-theorem chosen_nonneg {w : Ω → ℝ} (h0 : ∀ ω, 0 ≤ w ω) (ρ : Rule T m limit) (B : Ω → Ballot m)
-    (c : Fin m) : 0 ≤ chosen w ρ B c := sampled_nonneg h0 fun _ => (ρ.output_lottery _).1 _
+theorem emitted_nonneg {w : Ω → ℝ} (h0 : ∀ ω, 0 ≤ w ω) (ρ : Rule T m limit) (B : Ω → Ballot m)
+    (c : Fin m) : 0 ≤ emitted w ρ B c := sampled_nonneg h0 fun _ => (ρ.output_lottery _).1 _
 
 omit [DecidableEq Ω] in
 /-- The chances of election change little with the law, uniformly over all rules. -/
-theorem chosen_near (w w' : Ω → ℝ) (ρ : Rule T m limit) (B : Ω → Ballot m) (c : Fin m) :
-    chosen w' ρ B c ≤ chosen w ρ B c + ∑ x : Fin T → Ω, |∏ j, w' (x j) - ∏ j, w (x j)| := by
-  unfold chosen sampled
+theorem emitted_near (w w' : Ω → ℝ) (ρ : Rule T m limit) (B : Ω → Ballot m) (c : Fin m) :
+    emitted w' ρ B c ≤ emitted w ρ B c + ∑ x : Fin T → Ω, |∏ j, w' (x j) - ∏ j, w (x j)| := by
+  unfold emitted sampled
   rw [← sum_add_distrib]
   refine sum_le_sum fun x _ => ?_
   have h1 := (ρ.output_lottery fun j => B (x j)).1 c
@@ -89,7 +89,7 @@ omit [Fintype Θ] in
 theorem realized_guarantee {n : ℕ} {φ : Fin n → Ω} {w : Ω → ℝ} (hφ : Realizes φ w)
     {ρ : Rule T m limit} {F : ℝ} (hρ : guarantees n ρ F) {B : Ω → Ballot m}
     {u : Ω → Fin m → ℝ} (hu : ∀ ω, agrees (B ω) (u ω)) (a : Fin m) :
-    ∑ ω, w ω * u ω a ≤ F * ∑ c, chosen w ρ B c * ∑ ω, w ω * u ω c := by
+    ∑ ω, w ω * u ω a ≤ F * ∑ c, emitted w ρ B c * ∑ ω, w ω * u ω c := by
   have hwel (c) : welfare (fun i => u (φ i)) c = ∑ ω, w ω * u ω c := by
     rw [← hφ.mean fun ω => u ω c,← mul_sum]
     unfold welfare
@@ -103,7 +103,7 @@ theorem realized_guarantee {n : ℕ} {φ : Fin n → Ω} {w : Ω → ℝ} (hφ :
     ∑ c, ρ.output (fun j => B (y j)) c * welfare (fun i => u (φ i)) c).trans ?_
   rw [sampled_sum]
   refine sum_congr rfl fun c _ => ?_
-  rw [hwel,mul_comm,chosen,← sampled_mul]
+  rw [hwel,mul_comm,emitted,← sampled_mul]
   exact congrArg _ (funext fun y => mul_comm _ _)
 
 /-- Averaged guarantees for laws with real weights. If every rule gives at most U on the
@@ -112,7 +112,7 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
     {F : ℝ} (hF : F ∈ factors T m limit) {B : Ω → Ballot m} {u : Θ → Ω → Fin m → ℝ}
     (hu : ∀ θ ω, agrees (B ω) (u θ ω)) (a : Θ → Fin m) {z : Θ → ℝ} (hz : ∀ θ, 0 ≤ z θ) {U : ℝ}
     (hU : ∀ ρ : Rule T m limit,
-      ∑ θ, z θ * ∑ c, chosen (w θ) ρ B c * ∑ ω, w θ ω * u θ ω c ≤ U) :
+      ∑ θ, z θ * ∑ c, emitted (w θ) ρ B c * ∑ ω, w θ ω * u θ ω c ≤ U) :
     ∑ θ, z θ * ∑ ω, w θ ω * u θ ω (a θ) ≤ F * U := by
   rcases isEmpty_or_nonempty Θ with hΘ | ⟨⟨θ₀⟩⟩
   · simp only [univ_eq_empty,sum_empty] at hU ⊢
@@ -151,10 +151,10 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
       (fun θ ω => rounded_rational _ _ _ _)
     choose φ hφ using hφ
     obtain ⟨ρ,hρ⟩ := hF.2 n hn
-    calc _ ≤ ∑ θ, z θ * (F * ∑ c, chosen (v N θ) ρ B c * g N θ c) :=
+    calc _ ≤ ∑ θ, z θ * (F * ∑ c, emitted (v N θ) ρ B c * g N θ c) :=
           sum_le_sum fun θ _ => mul_le_mul_of_nonneg_left
             (realized_guarantee (hφ θ) hρ (hu θ) (a θ)) (hz θ)
-      _ = F * ∑ θ, z θ * ∑ c, chosen (v N θ) ρ B c * g N θ c := by
+      _ = F * ∑ θ, z θ * ∑ c, emitted (v N θ) ρ B c * g N θ c := by
           rw [mul_sum]; exact sum_congr rfl fun θ _ => by ring
       _ ≤ F * (U + r N) := by
           refine mul_le_mul_of_nonneg_left (le_trans ?_ (add_le_add_left (hU ρ) _)) hF.1
@@ -163,17 +163,17 @@ theorem real_guarantee {w : Θ → Ω → ℝ} (h0 : ∀ θ ω, 0 ≤ w θ ω) (
           refine sum_le_sum fun θ _ => ?_
           rw [← mul_add,← sum_add_distrib]
           refine mul_le_mul_of_nonneg_left (sum_le_sum fun c _ => ?_) (hz θ)
-          have h2 := chosen_near (w θ) (v N θ) ρ B c
-          have h3 := chosen_nonneg (h0 θ) ρ B c
-          have h4 : chosen (w θ) ρ B c ≤ 1 := by
+          have h2 := emitted_near (w θ) (v N θ) ρ B c
+          have h3 := emitted_nonneg (h0 θ) ρ B c
+          have h4 : emitted (w θ) ρ B c ≤ 1 := by
             refine (sampled_mono (h0 θ) fun x => ?_).trans_eq (sampled_one (T:=T) (h1 θ))
             rw [← (ρ.output_lottery fun j => B (x j)).2]
             exact single_le_sum (fun c _ => (ρ.output_lottery fun j => B (x j)).1 c) (mem_univ c)
           have h5 := le_abs_self (g N θ c - g' θ c)
           have h6 := abs_nonneg (g N θ c - g' θ c)
           have h7 := mul_le_mul_of_nonneg_right h2 (hg0 N θ c)
-          change _ ≤ chosen (w θ) ρ B c * g' θ c + _
-          change _ ≤ (chosen (w θ) ρ B c + e N θ) * g N θ c at h7
+          change _ ≤ emitted (w θ) ρ B c * g' θ c + _
+          change _ ≤ (emitted (w θ) ρ B c + e N θ) * g N θ c at h7
           nlinarith
   have hl : Tendsto (fun N => ∑ θ, z θ * g N θ (a θ)) atTop (𝓝 (∑ θ, z θ * g' θ (a θ))) :=
     tendsto_finset_sum _ fun θ _ => (hg θ (a θ)).const_mul _

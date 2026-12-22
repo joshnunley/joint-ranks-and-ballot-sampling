@@ -116,7 +116,7 @@ theorem shared_lottery {F : Entries (Fin m) → ℝ} (hF : Falls d F) (B : Ω �
     (ρ : Rule T m (perDraw d)) :
     ∃ q : Fin m → ℝ, (∀ c, 0 ≤ q c) ∧ ∑ c, q c ≤ 1 ∧ ∀ w : Ω → ℝ, (∀ ω, 0 ≤ w ω) → ∀ lam : ℝ,
       (∀ E, (places E).card ≤ d → hit w B E ≤ lam * F E) →
-      ∀ c, chosen w ρ B c ≤ lam^T * q c := by
+      ∀ c, emitted w ρ B c ≤ lam^T * q c := by
   have hS : Inside (fun _ => ∅ : History T m) (fun _ => ∅) := fun j => by simp [places]
   refine ⟨fun c => ∑ s, ρ.weight s * leaf F (ρ.tree s) (fun _ => ∅) c,fun c => sum_nonneg fun s _ =>
     mul_nonneg (ρ.nonneg s) (leaf_nonneg hF (ρ.legal s) _ c),?_,fun w hw lam hc c => ?_⟩
@@ -125,7 +125,7 @@ theorem shared_lottery {F : Entries (Fin m) → ℝ} (hF : Falls d F) (B : Ω �
     rw [← mul_sum]
     refine mul_le_of_le_one_right (ρ.nonneg s) ((leaf_total hF (ρ.legal s) hS).trans ?_)
     exact prod_le_one (fun j _ => hF.nonneg _) fun j _ => hF.start
-  · unfold chosen Rule.output
+  · unfold emitted Rule.output
     rw [sampled_sum,mul_sum]
     refine sum_le_sum fun s _ => ?_
     rw [sampled_mul]
