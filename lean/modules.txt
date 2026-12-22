@@ -226,3 +226,6 @@ SharpPlan.lean
 SharpUpper.lean
 CoarseLists.lean
 EdgeTail.lean
+ProgramLists.lean
+FiniteProgram.lean
+ProgramValue.lean
