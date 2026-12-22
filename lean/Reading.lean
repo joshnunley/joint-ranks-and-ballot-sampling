@@ -32,6 +32,11 @@ def lottery (q : Fin m → ℝ) : Prop := (∀ c, 0 ≤ q c) ∧ ∑ c, q c = 1
 
 namespace Tree
 
+/-- The procedure asks the questions in the list, whatever the answers are. -/
+def fixed : Tree T m → List (Fin T × Fin m) → Prop
+  | stop _, l => l = []
+  | ask j r t, l => ∃ l', l = (j,r) :: l' ∧ ∀ c, (t c).fixed l'
+
 def run (x : Fin T → Ballot m) : Tree T m → Fin m → ℝ
   | stop q => q
   | ask j r t => (t (x j r)).run x
@@ -81,6 +86,9 @@ theorem output_lottery (r : Rule T m limit) (x : Fin T → Ballot m) : lottery (
 
 end Rule
 
+/-- All questions are chosen before the first answer. They may depend on the random seed. -/
+def Rule.Early (r : Rule T m limit) : Prop := ∀ s, ∃ l, (r.tree s).fixed l
+
 /-- Mean over T independent draws from a finite law. -/
 def sampled {Ω : Type} [Fintype Ω] (p : Ω → ℝ) (f : (Fin T → Ω) → ℝ) : ℝ :=
   ∑ x, (∏ j, p (x j)) * f x
@@ -104,11 +112,21 @@ def factors (T m : ℕ) (limit : Asked T m → Prop) : Set ℝ :=
 
 def distortion (T m : ℕ) (limit : Asked T m → Prop) : ℝ := sInf (factors T m limit)
 
+/-- Factors attained by rules that choose all questions before the first answer. -/
+def earlyFactors (T m : ℕ) (limit : Asked T m → Prop) : Set ℝ :=
+  {F | 0 ≤ F ∧ ∀ n : ℕ, 0 < n → ∃ r : Rule T m limit, r.Early ∧ guarantees n r F}
+
+def preset (T m : ℕ) (limit : Asked T m → Prop) : ℝ := sInf (earlyFactors T m limit)
+
 def perDraw (d : ℕ) (S : Asked T m) : Prop := ∀ j, (S j).card ≤ d
 def altogether (N : ℕ) (S : Asked T m) : Prop := ∑ j, (S j).card ≤ N
 
 /-- T draws with at most d positions on each. -/
 def drawCost (m T d : ℕ) : ℝ := distortion T m (perDraw d)
+/-- T draws with at most d positions on each, all chosen in advance. -/
+def earlyDraw (m T d : ℕ) : ℝ := preset T m (perDraw d)
+/-- N reads altogether, all chosen in advance. -/
+def earlyRead (m N : ℕ) : ℝ := preset N m (altogether N)
 /-- T complete draws. -/
 def sampleCost (m T : ℕ) : ℝ := drawCost m T m
 /-- N reads altogether, spread over any draws. At most N draws are ever used. -/
@@ -215,6 +233,17 @@ theorem distortion_le {F : ℝ} (hF : 0 ≤ F)
     (h : ∀ n : ℕ, 0 < n → ∃ r : Rule T m limit, guarantees n r F) : distortion T m limit ≤ F :=
   csInf_le (factors_below T m limit) ⟨hF,h⟩
 
+theorem early_factors (T m : ℕ) (limit : Asked T m → Prop) :
+    earlyFactors T m limit ⊆ factors T m limit := fun _ hF =>
+  ⟨hF.1,fun n hn => (hF.2 n hn).imp fun _ h => h.2⟩
+
+theorem early_below (T m : ℕ) (limit : Asked T m → Prop) : BddBelow (earlyFactors T m limit) :=
+  ⟨0,fun _ h => h.1⟩
+
+theorem early_le {F : ℝ} (hF : 0 ≤ F)
+    (h : ∀ n : ℕ, 0 < n → ∃ r : Rule T m limit, r.Early ∧ guarantees n r F) : preset T m limit ≤ F :=
+  csInf_le (early_below T m limit) ⟨hF,h⟩
+
 def Rule.relax {limit' : Asked T m → Prop} (hl : ∀ S, limit S → limit' S)
     (r : Rule T m limit) : Rule T m limit' where
   Seed := r.Seed
@@ -230,7 +259,7 @@ theorem factors_mono {limit' : Asked T m → Prop} (hl : ∀ S, limit S → limi
   ⟨h.1,fun n hn => (h.2 n hn).imp' (Rule.relax hl) fun _ hr => hr⟩
 
 /-- Uniform choice always guarantees the factor m. -/
-theorem uniform_factor (hm : 0 < m) (h0 : limit fun _ => ∅) : (m:ℝ) ∈ factors T m limit := by
+theorem uniform_early (hm : 0 < m) (h0 : limit fun _ => ∅) : (m:ℝ) ∈ earlyFactors T m limit := by
   have hp : (0:ℝ) < m := Nat.cast_pos.mpr hm
   refine ⟨hp.le,fun n hn => ⟨{
     Seed := Unit
@@ -239,13 +268,35 @@ theorem uniform_factor (hm : 0 < m) (h0 : limit fun _ => ∅) : (m:ℝ) ∈ fact
     nonneg := fun _ => zero_le_one
     total := by simp
     tree := fun _ => .stop fun _ => 1/m
-    legal := fun _ => ⟨h0,fun _ => by positivity,by simp [hp.ne']⟩ },?_⟩⟩
+    legal := fun _ => ⟨h0,fun _ => by positivity,by simp [hp.ne']⟩ },fun _ => ⟨[],rfl⟩,?_⟩⟩
   intro P u hu a
   have hw := welfare_total hn hu
   unfold earned Rule.output
   simp only [Fintype.sum_unique,one_mul,Tree.run,← mul_sum,hw,mul_one]
   rw [sampled_const (uniform_total hn),mul_one_div_cancel hp.ne',← hw]
   exact single_le_sum (fun c _ => welfare_nonneg hu c) (mem_univ a)
+
+theorem uniform_factor (hm : 0 < m) (h0 : limit fun _ => ∅) : (m:ℝ) ∈ factors T m limit :=
+  early_factors T m limit (uniform_early hm h0)
+
+/-- Choosing the questions in advance never helps. -/
+theorem distortion_early (hm : 0 < m) (h0 : limit fun _ => ∅) :
+    distortion T m limit ≤ preset T m limit :=
+  csInf_le_csInf (factors_below T m limit) ⟨_,uniform_early hm h0⟩ (early_factors T m limit)
+
+theorem draw_early (hm : 0 < m) {d : ℕ} : drawCost m T d ≤ earlyDraw m T d :=
+  distortion_early hm fun _ => by simp
+
+theorem read_early (hm : 0 < m) {N : ℕ} : readCost m N ≤ earlyRead m N :=
+  distortion_early hm (by simp [altogether])
+
+theorem early_field (hm : 0 < m) (h0 : limit fun _ => ∅) : preset T m limit ≤ m :=
+  csInf_le (early_below T m limit) (uniform_early hm h0)
+
+theorem early_mono {limit' : Asked T m → Prop} (hm : 0 < m) (h0 : limit fun _ => ∅)
+    (hl : ∀ S, limit S → limit' S) : preset T m limit' ≤ preset T m limit :=
+  csInf_le_csInf (early_below T m limit') ⟨_,uniform_early hm h0⟩ fun _ h =>
+    ⟨h.1,fun n hn => (h.2 n hn).imp' (Rule.relax hl) fun _ hr => hr⟩
 
 /-- A lower bound for the optimum follows from one bad electorate size. -/
 theorem le_distortion (hm : 0 < m) (h0 : limit fun _ => ∅) {F : ℝ} {n : ℕ} (hn : 0 < n)

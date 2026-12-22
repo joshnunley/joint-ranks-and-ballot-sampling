@@ -102,7 +102,7 @@ theorem budget_upper (hm : 4 ≤ m) (hN8 : 8 ≤ N) (hN : (N:ℝ) ≤ √m) {h :
     (hR : √(m:ℝ)/N ≤ h) {s a : ℕ} (hs4 : (4:ℝ) ≤ 2^s) (ha0 : 0 < a)
     (ha : 8*(√(m:ℝ)/N) ≤ 2^a) {E : ℝ} (hE : 0 < E) (hcap : (N:ℝ)*E ≤ a*m)
     (hdeep : 16*(a:ℝ)^2*m ≤ 2^s*E^2) :
-    readCost m N ≤ √((m:ℝ)*H h) + (2*tailTotal+1)*√m + √((m:ℝ)*s) +
+    earlyRead m N ≤ √((m:ℝ)*H h) + (2*tailTotal+1)*√m + √((m:ℝ)*s) +
       (3*E + 64*(a:ℝ)^2*m^2/((N:ℝ)^2*E^2)) := by
   classical
   have hm0 : 0 < m := by omega
@@ -187,7 +187,7 @@ theorem budget_upper (hm : 4 ≤ m) (hN8 : 8 ≤ N) (hN : (N:ℝ) ≤ √m) {h :
       simp only [ranksIn,mem_union,mem_filter,mem_univ,true_and]
       have := r.isLt
       omega
-  refine (csInf_le (factors_below N m _) (hall.factor hm0)).trans ?_
+  refine (csInf_le (early_below N m _) (hall.factor hm0)).trans ?_
   have c1 : ∑ j ∈ range q, 2*tailCost j*√(m:ℝ) ≤ 2*tailTotal*√m := by
     rw [← sum_mul,← mul_sum]
     have := tail_sum q

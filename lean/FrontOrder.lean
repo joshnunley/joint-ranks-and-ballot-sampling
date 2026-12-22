@@ -75,7 +75,7 @@ theorem large_fields : ∃ m₀ : ℕ, 16 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m �
 
 /-- Upper order from matches. -/
 theorem match_order : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T → 0 < d →
-    drawCost m T d ≤ C*√((m:ℝ)*matchFront m T d) := by
+    earlyDraw m T d ≤ C*√((m:ℝ)*matchFront m T d) := by
   obtain ⟨m₀,h0,hm₀⟩ := large_fields
   have ht := tailTotal_nonneg
   refine ⟨2*tailTotal+400+√m₀,by positivity,fun m T d hm hT hd => ?_⟩
@@ -84,7 +84,7 @@ theorem match_order : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T 
   · obtain ⟨a1,a2,a3,a4,_⟩ := hm₀ m h
     refine (match_order_large hT hd a1 a2 a3 a4).trans ?_
     exact mul_le_mul_of_nonneg_right (by linarith [sqrt_nonneg (m₀:ℝ)]) hW
-  · have h1 : drawCost m T d ≤ m := distortion_field hm perDraw_none
+  · have h1 : earlyDraw m T d ≤ m := early_field hm perDraw_none
     have h2 : √(m:ℝ) ≤ √((m:ℝ)*matchFront m T d) :=
       sqrt_le_sqrt (le_mul_of_one_le_right (Nat.cast_nonneg m) (one_le_matchFront m T d))
     calc _ ≤ (m:ℝ) := h1
@@ -135,9 +135,10 @@ theorem match_lower : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 0 < T �
     have h5 : (m:ℝ) ≤ m₀ := by exact_mod_cast h3.le
     nlinarith
 
-/-- Theorem 3, uniform order in the early range. -/
+/-- Theorem 3, uniform order in the early range. The upper bound holds with all positions chosen
+in advance. -/
 theorem early_order : ∃ c C : ℝ, 0 < c ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T → 0 < d → Early m T d →
-    c*√((m:ℝ)*front m T d) ≤ drawCost m T d ∧ drawCost m T d ≤ C*√((m:ℝ)*front m T d) := by
+    c*√((m:ℝ)*front m T d) ≤ drawCost m T d ∧ earlyDraw m T d ≤ C*√((m:ℝ)*front m T d) := by
   obtain ⟨C,_,hC⟩ := match_order
   obtain ⟨C',hC',hL⟩ := match_lower
   refine ⟨1/C',C,by positivity,fun m T d hm hT hd he => ?_⟩

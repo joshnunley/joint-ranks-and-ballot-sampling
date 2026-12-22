@@ -9,14 +9,15 @@ variable {T m : ℕ} {limit : Asked T m → Prop}
 
 /-- Weighted rules of total mass at most M cover the utilities at the ranks in I. -/
 def Covered (T m : ℕ) (limit : Asked T m → Prop) (M : ℝ) (I : Finset (Fin m)) : Prop :=
-  ∃ (Z : Type) (_ : Fintype Z) (D : Z → ℝ) (r : Z → Rule T m limit), (∀ z, 0 ≤ D z) ∧
+  ∃ (Z : Type) (_ : Fintype Z) (D : Z → ℝ) (r : Z → Rule T m limit), (∀ z, (r z).Early) ∧
+    (∀ z, 0 ≤ D z) ∧
     ∑ z, D z ≤ M ∧ ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
       (∀ i, agrees (P i) (u i)) → ∀ a, part P u I a ≤ ∑ z, D z * earned (r z) P u
 
 theorem Covered.mono {M M' : ℝ} {I I' : Finset (Fin m)} (h : Covered T m limit M I)
     (hM : M ≤ M') (hI : I' ⊆ I) : Covered T m limit M' I' := by
-  obtain ⟨Z,_,D,r,hD,hs,hc⟩ := h
-  refine ⟨Z,_,D,r,hD,hs.trans hM,fun n hn P u hu a => le_trans ?_ (hc n hn P u hu a)⟩
+  obtain ⟨Z,_,D,r,he,hD,hs,hc⟩ := h
+  refine ⟨Z,_,D,r,he,hD,hs.trans hM,fun n hn P u hu a => le_trans ?_ (hc n hn P u hu a)⟩
   refine div_le_div_of_nonneg_right (sum_le_sum fun i _ => ?_) (Nat.cast_nonneg _)
   by_cases hi : (P i).symm a ∈ I'
   · simp [hi,hI hi]
@@ -26,11 +27,11 @@ theorem Covered.sum {L : Type} (s : Finset L) {M : L → ℝ} {I : L → Finset 
     {U : Finset (Fin m)} (h : ∀ l ∈ s, Covered T m limit (M l) (I l))
     (hU : ∀ r ∈ U, ∃ l ∈ s, r ∈ I l) : Covered T m limit (∑ l ∈ s, M l) U := by
   classical
-  choose! Z hZ D r hD hs hc using h
+  choose! Z hZ D r he hD hs hc using h
   have h0 (l : s) := hD l.1 l.2
   let _ (l : s) : Fintype (Z l.1) := hZ l.1 l.2
   refine ⟨Σ l : s, Z l.1,inferInstance,fun e => D e.1.1 e.2,fun e => r e.1.1 e.1.2 e.2,
-    fun e => h0 e.1 e.2,?_,fun n hn P u hu a => ?_⟩
+    fun e => he e.1.1 e.1.2 e.2,fun e => h0 e.1 e.2,?_,fun n hn P u hu a => ?_⟩
   · rw [Fintype.sum_sigma,← sum_coe_sort s M]
     exact sum_le_sum fun l _ => hs l.1 l.2
   · rw [Fintype.sum_sigma]
@@ -59,12 +60,12 @@ theorem Covered.add {M M' : ℝ} {I I' U : Finset (Fin m)} (h : Covered T m limi
   simpa using this
 
 theorem Covered.nonneg {M : ℝ} {I : Finset (Fin m)} (h : Covered T m limit M I) : 0 ≤ M := by
-  obtain ⟨Z,_,D,r,hD,hs,_⟩ := h
+  obtain ⟨Z,_,D,r,he,hD,hs,_⟩ := h
   exact (sum_nonneg fun z _ => hD z).trans hs
 
 theorem Covered.factor (hm : 0 < m) {M : ℝ} (h : Covered T m limit M univ) :
-    M ∈ factors T m limit := by
-  obtain ⟨Z,_,D,r,hD,hs,hc⟩ := h
+    M ∈ earlyFactors T m limit := by
+  obtain ⟨Z,_,D,r,he,hD,hs,hc⟩ := h
   have hpos : 0 < ∑ z, D z := by
     by_contra hz
     have hz : ∀ z, D z = 0 := fun z =>
@@ -81,7 +82,7 @@ theorem Covered.factor (hm : 0 < m) {M : ℝ} (h : Covered T m limit M univ) :
     have := hc 1 one_pos _ u hu c
     simp [part,hz,u] at this
     linarith
-  refine ⟨(sum_nonneg fun z _ => hD z).trans hs,fun n hn => ⟨mixture D hD hpos r,?_⟩⟩
+  refine ⟨(sum_nonneg fun z _ => hD z).trans hs,fun n hn => ⟨mixture D hD hpos r,mixture_early hD hpos he,?_⟩⟩
   intro P u hu a
   have h1 := cover hD hpos r (n:=n) (fun P u hu a => by
     have := hc n hn P u hu a
@@ -91,8 +92,8 @@ theorem Covered.factor (hm : 0 < m) {M : ℝ} (h : Covered T m limit M univ) :
 theorem Covered.uniform_tail (hm : 0 < m) (h0 : limit fun _ => ∅) {k : ℕ} (hk : 0 < k)
     {I : Finset (Fin m)} (h : ∀ r ∈ I, k ≤ r.val) : Covered T m limit (m/k) I := by
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm
-  obtain ⟨r,hr⟩ := uniform_rule (T:=T) (limit:=limit) hm h0
-  refine ⟨Unit,inferInstance,fun _ => m/k,fun _ => r,fun _ => by positivity,by simp,
+  obtain ⟨r,he,hr⟩ := uniform_rule (T:=T) (limit:=limit) hm h0
+  refine ⟨Unit,inferInstance,fun _ => m/k,fun _ => r,fun _ => he,fun _ => by positivity,by simp,
     fun n hn P u hu a => ?_⟩
   simp only [Fintype.sum_unique,hr n hn P u hu]
   refine (tail_part hn hu hk h a).trans_eq (by field_simp)
@@ -100,10 +101,10 @@ theorem Covered.uniform_tail (hm : 0 < m) (h0 : limit fun _ => ∅) {k : ℕ} (h
 theorem Covered.harmonic (hm : 0 < m) (h0 : limit fun _ => ∅) (j : Fin T)
     (h1 : ∀ r : Fin m, limit fun i => if i = j then {r} else ∅) {I : Finset (Fin m)}
     (hI : I.Nonempty) : Covered T m limit √((m:ℝ) * harmonicMass I) I := by
-  obtain ⟨r,hr⟩ := single_rule j h1 _ (harmonic_lottery hI)
-  obtain ⟨r',hr'⟩ := uniform_rule (T:=T) (limit:=limit) hm h0
+  obtain ⟨r,he,hr⟩ := single_rule j h1 _ (harmonic_lottery hI)
+  obtain ⟨r',he',hr'⟩ := uniform_rule (T:=T) (limit:=limit) hm h0
   refine ⟨Bool,inferInstance,fun _ => √((m:ℝ) * harmonicMass I)/2,fun b => if b then r else r',
-    fun _ => by positivity,by rw [Fintype.sum_bool,add_halves],fun n hn P u hu a => ?_⟩
+    fun b => by cases b; exacts [he',he],fun _ => by positivity,by rw [Fintype.sum_bool,add_halves],fun n hn P u hu a => ?_⟩
   simp only [Fintype.sum_bool,if_true,hr n hn P u,Bool.false_eq_true,if_false,hr' n hn P u hu]
   exact harmonic_cover hm hu hI a
 

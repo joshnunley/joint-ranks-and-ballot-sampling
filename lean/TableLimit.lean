@@ -29,7 +29,7 @@ theorem table_upper {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∀ᶠ m : ℕ
     unfold leading tableLead
     rw [reach_full (Nat.cast_pos.mpr hd) h2]
   rw [h4] at h3
-  exact (table_draws hm hdm T).trans h3
+  exact (table_draws hm hdm T).trans ((draw_early hm).trans h3)
 
 variable {ι : Type} {l : Filter ι} {m d : ι → ℕ}
 

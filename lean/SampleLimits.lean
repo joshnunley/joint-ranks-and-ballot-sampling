@@ -62,16 +62,18 @@ theorem sampleCost_le {m T d : ℕ} (hm : 0 < m) : sampleCost m T ≤ drawCost m
   distortion_mono hm (fun _ => by simp) fun S _ => perDraw_all m T S
 
 theorem draw_harmonic {m T d : ℕ} (hm : 0 < m) (hT : 0 < T) (hd : 0 < d) {h : ℕ} (hh : 0 < h) :
-    drawCost m T d ≤ √((m:ℝ)*H h) + m/h :=
+    earlyDraw m T d ≤ √((m:ℝ)*H h) + m/h :=
   harmonic_upper hm (fun _ => by simp) ⟨0,hT⟩ (fun r i => by
     dsimp only
     split
     · rw [card_singleton]; omega
     · simp) hh
 
-/-- One ballot, read at any number of positions. -/
-theorem one_draw (hm : Tendsto m l atTop) {d : ι → ℕ} (hd : ∀ᶠ i in l, 0 < d i) :
-    Tendsto (fun i => drawCost (m i) 1 (d i)/√((m i:ℝ)*(log (m i)/2))) l (𝓝 1) := by
+/-- One ballot, read at any number of positions, for any cost between the one of all rules and
+the one of rules with positions chosen in advance. -/
+theorem one_draw_any (hm : Tendsto m l atTop) {d : ι → ℕ} (hd : ∀ᶠ i in l, 0 < d i) {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, drawCost (m i) 1 (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) 1 (d i)) :
+    Tendsto (fun i => S i/√((m i:ℝ)*(log (m i)/2))) l (𝓝 1) := by
   have hM := real_top hm
   have hg : Tendsto (fun i => log (m i:ℝ)/2) l atTop :=
     (tendsto_log_atTop.comp hM).atTop_div_const (by norm_num)
@@ -79,30 +81,36 @@ theorem one_draw (hm : Tendsto m l atTop) {d : ι → ℕ} (hd : ∀ᶠ i in l, 
   refine ratio_one ?_ (fun c hc => ?_) fun c hc => ?_
   · filter_upwards [hm1,hg.eventually (eventually_gt_atTop 0)] with i h1 h2
     exact sqrt_pos.mpr (mul_pos (by linarith) h2)
-  · filter_upwards [single_lower hm hc,hm1] with i h1 h2
-    exact h1.trans (sampleCost_le (Nat.cast_pos.mp (lt_of_lt_of_le zero_lt_one h2)))
+  · filter_upwards [single_lower hm hc,hm1,hS] with i h1 h2 h3
+    exact (h1.trans (sampleCost_le (Nat.cast_pos.mp (lt_of_lt_of_le zero_lt_one h2)))).trans h3.1
   · refine upper_limit (B:=1) hg zero_le_one ?_ hc
-    filter_upwards [hm1,hd] with i h1 h2
+    filter_upwards [hm1,hd,hS] with i h1 h2 h3
     have h0 : (0:ℝ) < m i := by linarith
     have hs : 0 < √(m i:ℝ) := sqrt_pos.mpr h0
     have hc : 0 < ⌈√(m i:ℝ)⌉₊ := Nat.ceil_pos.mpr hs
-    refine (draw_harmonic (Nat.cast_pos.mp h0) one_pos h2 hc).trans (add_le_add ?_ ?_)
+    refine h3.2.trans ((draw_harmonic (Nat.cast_pos.mp h0) one_pos h2 hc).trans (add_le_add ?_ ?_))
     · exact sqrt_le_sqrt (mul_le_mul_of_nonneg_left (H_root h1) h0.le)
     · rw [one_mul,div_le_iff₀ (Nat.cast_pos.mpr hc)]
       calc (m i:ℝ) = √(m i:ℝ)*√(m i:ℝ) := (mul_self_sqrt h0.le).symm
         _ ≤ _ := mul_le_mul_of_nonneg_left (Nat.le_ceil _) hs.le
 
+theorem one_draw (hm : Tendsto m l atTop) {d : ι → ℕ} (hd : ∀ᶠ i in l, 0 < d i) :
+    Tendsto (fun i => drawCost (m i) 1 (d i)/√((m i:ℝ)*(log (m i)/2))) l (𝓝 1) :=
+  one_draw_any hm hd ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
+
 /-- At least two ballots, of smaller order than the root of the field. -/
-theorem few_draws (hT : ∀ᶠ i in l, 2 ≤ T i)
-    (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop) :
-    Tendsto (fun i => sampleCost (m i) (T i)/√((m i:ℝ)/2*log (√(m i:ℝ)/T i))) l (𝓝 1) := by
+theorem few_draws_any (hT : ∀ᶠ i in l, 2 ≤ T i)
+    (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop) {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, sampleCost (m i) (T i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (m i)) :
+    Tendsto (fun i => S i/√((m i:ℝ)/2*log (√(m i:ℝ)/T i))) l (𝓝 1) := by
   have hm := scarcity_field hR
   have hM := real_top hm
   have hg : Tendsto (fun i => log (√(m i:ℝ)/T i)/2) l atTop :=
     (tendsto_log_atTop.comp hR).atTop_div_const (by norm_num)
   have he (i) : (m i:ℝ)/2*log (√(m i:ℝ)/T i) = (m i:ℝ)*(log (√(m i:ℝ)/T i)/2) := by ring
   simp only [he]
-  refine ratio_one ?_ (fun c hc => many_lower hR hc) fun c hc => ?_
+  refine ratio_one ?_ (fun c hc => ((many_lower hR hc).and hS).mono fun i h => h.1.trans h.2.1)
+    fun c hc => ?_
   · filter_upwards [hM.eventually (eventually_ge_atTop 1),
       hg.eventually (eventually_gt_atTop 0)] with i h1 h2
     exact sqrt_pos.mpr (mul_pos (by linarith) h2)
@@ -111,13 +119,19 @@ theorem few_draws (hT : ∀ᶠ i in l, 2 ≤ T i)
       exact tsum_nonneg fun j => by unfold tailCost; positivity
     refine upper_limit (B:=tailTotal+1) hg (by linarith) ?_ hc
     filter_upwards [hm.eventually (eventually_ge_atTop 4),hT,
-      hR.eventually (eventually_ge_atTop 1)] with i h1 h2 h3
+      hR.eventually (eventually_ge_atTop 1),hS] with i h1 h2 h3 h4
     have hx : 0 < √(√(m i:ℝ)/T i) := sqrt_pos.mpr (by linarith)
-    refine (sample_upper h1 h2 (h:=⌈√(√(m i:ℝ)/T i)⌉₊) (Nat.ceil_pos.mpr hx) ?_
-      (perDraw_all _ _)).trans (add_le_add_left ?_ _)
+    refine h4.2.trans ((sample_upper h1 h2 (h:=⌈√(√(m i:ℝ)/T i)⌉₊) (Nat.ceil_pos.mpr hx) ?_
+      (perDraw_all _ _)).trans (add_le_add_left ?_ _))
     · calc √(m i:ℝ)/T i = √(√(m i:ℝ)/T i)^2 := (sq_sqrt (by linarith)).symm
         _ ≤ _ := pow_le_pow_left₀ hx.le (Nat.le_ceil _) 2
     · exact sqrt_le_sqrt (mul_le_mul_of_nonneg_left (H_root h3) (Nat.cast_nonneg _))
+
+theorem few_draws (hT : ∀ᶠ i in l, 2 ≤ T i)
+    (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop) :
+    Tendsto (fun i => sampleCost (m i) (T i)/√((m i:ℝ)/2*log (√(m i:ℝ)/T i))) l (𝓝 1) :=
+  few_draws_any hT hR (((scarcity_field hR).eventually_gt_atTop 0).mono fun _ h =>
+    ⟨le_rfl,draw_early h⟩)
 
 theorem ratio_congr {D s t : ι → ℝ} (h : Tendsto (fun i => D i/s i) l (𝓝 1))
     (hst : Tendsto (fun i => s i/t i) l (𝓝 1)) (hs : ∀ᶠ i in l, s i ≠ 0) :

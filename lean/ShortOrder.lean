@@ -6,8 +6,8 @@ noncomputable section
 namespace JointRanks.Degree
 open Finset Real JointRanks.Reading JointRanks.Rare Filter
 
-theorem less_room {m T d d' : ℕ} (hm : 0 < m) (h : d' ≤ d) : drawCost m T d ≤ drawCost m T d' :=
-  distortion_mono hm perDraw_none fun _ hS j => (hS j).trans h
+theorem less_room {m T d d' : ℕ} (hm : 0 < m) (h : d' ≤ d) : earlyDraw m T d ≤ earlyDraw m T d' :=
+  early_mono hm perDraw_none fun _ hS j => (hS j).trans h
 
 theorem leading_low {m d : ℕ} {x : ℝ} : 2*√((m:ℝ)*V 0) ≤ leading m d x := by
   unfold leading
@@ -42,7 +42,7 @@ theorem base_floor {m d : ℕ} (hm : 0 < m) (hL : 2 ≤ log (m:ℝ)) :
 /-- Theorem 5, first upper bound: S ≤ (1+ε) D(A) once A and m are large. -/
 theorem short_upper {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ A₀ : ℝ, ∀ᶠ m : ℕ in atTop,
     ∀ T d : ℕ, 0 < d → 0 < T → A₀ ≤ excess m T d →
-      drawCost m T d ≤ (1+ε)*leading m d (excess m T d) := by
+      earlyDraw m T d ≤ (1+ε)*leading m d (excess m T d) := by
   obtain ⟨A₁,hA1⟩ := short_core (ε:=ε/21) (by positivity) (by linarith)
   refine ⟨max (A₁+1) (6/ε+1),?_⟩
   have hL : Tendsto (fun m : ℕ => log (m:ℝ)) atTop atTop :=
@@ -148,7 +148,7 @@ theorem late_front {m T d : ℕ} (hm : 0 < m) (hd : 0 < d) (h : ¬Early m T d) :
 
 /-- Theorem 3, upper order for all parameters. -/
 theorem front_upper : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T → 0 < d →
-    drawCost m T d ≤ C*√((m:ℝ)*front m T d) := by
+    earlyDraw m T d ≤ C*√((m:ℝ)*front m T d) := by
   obtain ⟨_,C₁,_,hE⟩ := early_order
   obtain ⟨C₂,hC2,hM⟩ := match_order
   obtain ⟨A₀,hA⟩ := short_upper one_pos le_rfl
@@ -166,7 +166,7 @@ theorem front_upper : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T 
   have hm0 : (0:ℝ) < m := Nat.cast_pos.mpr hm
   have hd0 : (0:ℝ) < d := Nat.cast_pos.mpr hd
   rcases lt_or_ge m m₁ with h | h
-  · have h1 : drawCost m T d ≤ m := distortion_field hm perDraw_none
+  · have h1 : earlyDraw m T d ≤ m := early_field hm perDraw_none
     have h2 : √(m:ℝ) ≤ √((m:ℝ)*front m T d) := sqrt_le_sqrt (le_mul_of_one_le_right hm0.le hF)
     calc _ ≤ (m:ℝ) := h1
       _ = √(m:ℝ)*√m := (mul_self_sqrt hm0.le).symm

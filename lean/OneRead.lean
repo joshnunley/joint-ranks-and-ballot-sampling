@@ -58,17 +58,17 @@ theorem welfare_split {P : Fin n → Ballot m} {u : Fin n → Fin m → ℝ}
 
 theorem single_rule (j : Fin T) (h1 : ∀ r : Fin m, limit fun i => if i = j then {r} else ∅)
     (v : Fin m → ℝ) (hv : lottery v) :
-    ∃ r : Rule T m limit, ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
+    ∃ r : Rule T m limit, r.Early ∧ ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
       earned r P u = ∑ c, load P v c * welfare u c := by
   classical
-  obtain ⟨r,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) v hv.1 hv.2
+  obtain ⟨r,he,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) v hv.1 hv.2
     (fun r i => if i = j then {r} else ∅) h1
     (fun r x c => if c = x j r then 1 else 0)
     (fun r x => ⟨fun c => by dsimp only; split <;> norm_num,by simp⟩)
     (fun r x y h => by
       have := h j r (by simp)
       simp [this])
-  refine ⟨r,fun n hn P u => ?_⟩
+  refine ⟨r,he,fun n hn P u => ?_⟩
   unfold earned load
   simp only [hr,Function.comp_apply]
   rw [sampled_sum univ fun c x => (∑ i, v i * if c = P (x j) i then 1 else 0) * welfare u c]
@@ -83,13 +83,13 @@ theorem single_rule (j : Fin T) (h1 : ∀ r : Fin m, limit fun i => if i = j the
   simp [h]
 
 theorem uniform_rule (hm : 0 < m) (h0 : limit fun _ => ∅) :
-    ∃ r : Rule T m limit, ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
+    ∃ r : Rule T m limit, r.Early ∧ ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
       (∀ i, agrees (P i) (u i)) → earned r P u = 1/m := by
   have hp : (0:ℝ) < m := Nat.cast_pos.mpr hm
-  obtain ⟨r,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) (I:=Unit) (fun _ => 1)
+  obtain ⟨r,he,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) (I:=Unit) (fun _ => 1)
     (fun _ => zero_le_one) (by simp) (fun _ _ => ∅) (fun _ => h0) (fun _ _ _ => 1/m)
     (fun _ _ => ⟨fun _ => by positivity,by simp [hp.ne']⟩) (fun _ _ _ _ => rfl)
-  refine ⟨r,fun n hn P u hu => ?_⟩
+  refine ⟨r,he,fun n hn P u hu => ?_⟩
   unfold earned
   simp only [hr,Fintype.sum_unique,one_mul,← mul_sum,welfare_total hn hu,mul_one]
   exact sampled_const (uniform_total hn) _

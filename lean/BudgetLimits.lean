@@ -7,29 +7,36 @@ open Finset Filter Topology Real JointRanks.Rare
 variable {ι : Type} {l : Filter ι} {m N : ι → ℕ}
 
 /-- So few reads that one read is as good. -/
-theorem budget_small (hm : Tendsto m l atTop) (hN1 : ∀ᶠ i in l, 1 ≤ N i)
-    (hN : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l (𝓝 0)) :
-    Tendsto (fun i => readCost (m i) (N i)/√((m i:ℝ)*log (m i)/2)) l (𝓝 1) := by
+theorem budget_small_any (hm : Tendsto m l atTop) (hN1 : ∀ᶠ i in l, 1 ≤ N i)
+    (hN : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l (𝓝 0)) {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, readCost (m i) (N i) ≤ S i ∧ S i ≤ earlyRead (m i) (N i)) :
+    Tendsto (fun i => S i/√((m i:ℝ)*log (m i)/2)) l (𝓝 1) := by
   have hM := real_top hm
   have hg : Tendsto (fun i => log (m i:ℝ)/2) l atTop :=
     (tendsto_log_atTop.comp hM).atTop_div_const (by norm_num)
   have he (i) : (m i:ℝ)*log (m i)/2 = (m i:ℝ)*(log (m i)/2) := by ring
   simp only [he]
-  refine ratio_one ?_ (fun c hc => budget_low hm hN1 hN hc) fun c hc => ?_
+  refine ratio_one ?_ (fun c hc => ((budget_low hm hN1 hN hc).and hS).mono
+    fun i h => h.1.trans h.2.1) fun c hc => ?_
   · filter_upwards [hM.eventually (eventually_ge_atTop 1),
       hg.eventually (eventually_gt_atTop 0)] with i h1 h2
     exact sqrt_pos.mpr (mul_pos (by linarith) h2)
   · refine upper_limit (B:=1) hg zero_le_one ?_ hc
-    filter_upwards [hM.eventually (eventually_ge_atTop 1),hN1] with i h1 h2
+    filter_upwards [hM.eventually (eventually_ge_atTop 1),hN1,hS] with i h1 h2 h3
     have h0 : (0:ℝ) < m i := by linarith
     have hs : 0 < √(m i:ℝ) := sqrt_pos.mpr h0
     have hc : 0 < ⌈√(m i:ℝ)⌉₊ := Nat.ceil_pos.mpr hs
-    refine (harmonic_upper (Nat.cast_pos.mp h0) (by simp [altogether]) ⟨0,h2⟩
-      (altogether_one h2 _) hc).trans (add_le_add ?_ ?_)
+    refine h3.2.trans ((harmonic_upper (Nat.cast_pos.mp h0) (by simp [altogether]) ⟨0,h2⟩
+      (altogether_one h2 _) hc).trans (add_le_add ?_ ?_))
     · exact sqrt_le_sqrt (mul_le_mul_of_nonneg_left (H_root h1) h0.le)
     · rw [one_mul,div_le_iff₀ (Nat.cast_pos.mpr hc)]
       calc (m i:ℝ) = √(m i:ℝ)*√(m i:ℝ) := (mul_self_sqrt h0.le).symm
         _ ≤ _ := mul_le_mul_of_nonneg_left (Nat.le_ceil _) hs.le
+
+theorem budget_small (hm : Tendsto m l atTop) (hN1 : ∀ᶠ i in l, 1 ≤ N i)
+    (hN : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l (𝓝 0)) :
+    Tendsto (fun i => readCost (m i) (N i)/√((m i:ℝ)*log (m i)/2)) l (𝓝 1) :=
+  budget_small_any hm hN1 hN ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,read_early h⟩)
 
 theorem four_pow_ge {G : ℝ} (_hG : 0 ≤ G) : 8*rexp G ≤ 2^(⌈2*G⌉₊+3) := by
   have h1 : rexp G ≤ 2^⌈2*G⌉₊ := by
@@ -87,15 +94,17 @@ theorem deep_bound {M G a n δ S Q ε : ℝ} (hn : 0 < n) (hδ : 0 < δ) (hS : 0
     _ ≤ _ := mul_le_mul_of_nonneg_right h2 hS.le
 
 /-- The middle range. -/
-theorem budget_medium (hR : Tendsto (fun i => √(m i:ℝ)/N i) l atTop)
-    (hN : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l atTop) :
-    Tendsto (fun i => readCost (m i) (N i)/√((m i:ℝ)*log (√(m i:ℝ)/N i))) l (𝓝 1) := by
+theorem budget_medium_any (hR : Tendsto (fun i => √(m i:ℝ)/N i) l atTop)
+    (hN : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l atTop) {F : ι → ℝ}
+    (hF : ∀ᶠ i in l, readCost (m i) (N i) ≤ F i ∧ F i ≤ earlyRead (m i) (N i)) :
+    Tendsto (fun i => F i/√((m i:ℝ)*log (√(m i:ℝ)/N i))) l (𝓝 1) := by
   have hN0 := scarcity_draws hR
   have hm := scarcity_field hR
   have hM := real_top hm
   let G (i : ι) : ℝ := log (√(m i:ℝ)/N i)
   have hG : Tendsto G l atTop := tendsto_log_atTop.comp hR
-  refine ratio_one ?_ (fun c hc => budget_middle hR hN hc) fun c hc => ?_
+  refine ratio_one ?_ (fun c hc => ((budget_middle hR hN hc).and hF).mono
+    fun i h => h.1.trans h.2.1) fun c hc => ?_
   · filter_upwards [hM.eventually (eventually_ge_atTop 1),
       hG.eventually (eventually_gt_atTop 0)] with i h1 h2
     exact sqrt_pos.mpr (mul_pos (by linarith) h2)
@@ -150,8 +159,8 @@ theorem budget_medium (hR : Tendsto (fun i => √(m i:ℝ)/N i) l atTop)
     exact_mod_cast le_of_sq_le_sq h6 (Nat.cast_nonneg _)
   filter_upwards [hm.eventually (eventually_ge_atTop 4),hN8,hR.eventually (eventually_ge_atTop 1),
     hG.eventually (eventually_ge_atTop 4),hs.eventually (eventually_ge_atTop 2),hpow,
-    t1.eventually (gt_mem_nhds hc4),t2.eventually (gt_mem_nhds hc4),t3.eventually (gt_mem_nhds hc4)]
-    with i a1 a2 a3 a4 a5 a6 a7 a8 a9
+    t1.eventually (gt_mem_nhds hc4),t2.eventually (gt_mem_nhds hc4),t3.eventually (gt_mem_nhds hc4),
+    hF] with i a1 a2 a3 a4 a5 a6 a7 a8 a9 b0
   have hm0 : (0:ℝ) < m i := by exact_mod_cast (by omega : 0 < m i)
   have hNp : (0:ℝ) < N i := by exact_mod_cast (by omega : 0 < N i)
   have hrt : 0 < √(m i:ℝ) := sqrt_pos.mpr hm0
@@ -218,7 +227,13 @@ theorem budget_medium (hR : Tendsto (fun i => √(m i:ℝ)/N i) l atTop)
     calc _ = 3*δ*S := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hδ2 hS.le
   change _ ≤ c*S
-  linarith
+  linarith [b0.2]
+
+theorem budget_medium (hR : Tendsto (fun i => √(m i:ℝ)/N i) l atTop)
+    (hN : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l atTop) :
+    Tendsto (fun i => readCost (m i) (N i)/√((m i:ℝ)*log (√(m i:ℝ)/N i))) l (𝓝 1) :=
+  budget_medium_any hR hN (((scarcity_field hR).eventually_gt_atTop 0).mono fun _ h =>
+    ⟨le_rfl,read_early h⟩)
 
 theorem scale_pos (hm : Tendsto m l atTop) : ∀ᶠ i in l, 0 < √((m i:ℝ)*log (m i)) := by
   filter_upwards [(real_top hm).eventually (eventually_gt_atTop 1)] with i h

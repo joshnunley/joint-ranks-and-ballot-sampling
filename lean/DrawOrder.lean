@@ -58,10 +58,10 @@ theorem one_le_matchFront (m T d : ℕ) : 1 ≤ matchFront m T d := le_max_left 
 
 /-- A single harmonic read. -/
 theorem single_read (hm : 8 ≤ m) (hT : 0 < T) (hd : 0 < d) :
-    drawCost m T d ≤ 3*√((m:ℝ)*log m) := by
+    earlyDraw m T d ≤ 3*√((m:ℝ)*log m) := by
   have hm0 : 0 < m := by omega
   have hm' : (8:ℝ) ≤ m := by exact_mod_cast hm
-  have h1 : drawCost m T d ≤ _ := read_order hm0 hT (perDraw_none (T:=T) (m:=m) (d:=d)) fun r => perDraw_one hd ⟨0,hT⟩ r
+  have h1 : earlyDraw m T d ≤ _ := read_order hm0 hT (perDraw_none (T:=T) (m:=m) (d:=d)) fun r => perDraw_one hd ⟨0,hT⟩ r
   have hl : 1 ≤ log (m:ℝ) := by
     rw [le_log_iff_exp_le (by linarith)]
     have e1 := add_one_le_exp (-(1/2):ℝ)
@@ -136,7 +136,7 @@ theorem order_facts {R G L u ε : ℝ} (hR : 0 ≤ R) (hG : 1 ≤ G) (hGL : G �
 theorem match_order_large (hT : 2 ≤ T) (hd : 0 < d) (hs4 : 4 ≤ √(m:ℝ)) (hL : 4096 ≤ log (m:ℝ))
     (hs9 : 80*(⌈2*(4*log (log m))⌉₊:ℝ)^9/√(log m) ≤ 1)
     (hLs : (log (m:ℝ))^2/√m < (1/262144)/16) :
-    drawCost m T d ≤ (2*tailTotal+400)*√((m:ℝ)*matchFront m T d) := by
+    earlyDraw m T d ≤ (2*tailTotal+400)*√((m:ℝ)*matchFront m T d) := by
   have hs0 : 0 < √(m:ℝ) := by linarith
   have hm0 : (0:ℝ) < m := sqrt_pos.mp hs0
   have hmn : 0 < m := Nat.cast_pos.mp hm0

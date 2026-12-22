@@ -34,7 +34,7 @@ theorem interval_cover (hm : 0 < m) (h0 : limit fun _ => ∅) (j₀ : Fin T)
     Covered T m limit √((m:ℝ) * ∑ i ∈ Ico a b, 1/((i:ℝ)+1)) (ranksIn m a b) := by
   rcases (ranksIn m a b).eq_empty_or_nonempty with he | he
   · rw [he]
-    refine ⟨Empty,inferInstance,fun _ => 0,fun e => e.elim,fun e => e.elim,
+    refine ⟨Empty,inferInstance,fun _ => 0,fun e => e.elim,fun e => e.elim,fun e => e.elim,
       by rw [univ_eq_empty,sum_empty]; exact sqrt_nonneg _,?_⟩
     intro n _ P u _ a
     simp [part]
@@ -50,14 +50,14 @@ theorem head_cover (hm : 0 < m) (h0 : limit fun _ => ∅) (j₀ : Fin T)
 
 theorem harmonic_upper (hm : 0 < m) (h0 : limit fun _ => ∅) (j₀ : Fin T)
     (h1 : ∀ r : Fin m, limit fun i => if i = j₀ then {r} else ∅) {h : ℕ} (hh : 0 < h) :
-    distortion T m limit ≤ √((m:ℝ) * H h) + m/h := by
+    preset T m limit ≤ √((m:ℝ) * H h) + m/h := by
   have hc := (head_cover hm h0 j₀ h1 h).add
     (Covered.uniform_tail (T:=T) (limit:=limit) hm h0 hh (I:=ranksIn m h m)
       fun r hr => (mem_filter.mp hr).2.1) (U:=univ) fun r _ => by
     simp only [ranksIn,mem_union,mem_filter,mem_univ,true_and]
     have := r.isLt
     omega
-  exact csInf_le (factors_below T m limit) (hc.factor hm)
+  exact csInf_le (early_below T m limit) (hc.factor hm)
 
 def tailCost (j : ℕ) : ℝ := 2/((j:ℝ)+1)^2 + 80*((j:ℝ)+1)^8*(1/2)^j
 
@@ -129,7 +129,7 @@ theorem probe_count {m T k : ℕ} (hk : 0 < k) (hT : 2 ≤ T) (hkm : (k:ℝ) ≤
 /-- Doubling blocks from h up to the square root cost a fixed multiple of it. -/
 theorem sample_upper (hm : 4 ≤ m) (hT : 2 ≤ T) {h : ℕ} (hh : 0 < h)
     (hR : √(m:ℝ)/T ≤ (h:ℝ)^2) (hl : ∀ S : Asked T m, limit S) :
-    distortion T m limit ≤ √((m:ℝ) * H h) + (tailTotal+1) * √m := by
+    preset T m limit ≤ √((m:ℝ) * H h) + (tailTotal+1) * √m := by
   classical
   have hm0 : 0 < m := by omega
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm0
@@ -227,7 +227,7 @@ theorem sample_upper (hm : 4 ≤ m) (hT : 2 ≤ T) {h : ℕ} (hh : 0 < h)
     simp only [ranksIn,mem_union,mem_filter,mem_univ,true_and]
     have := r.isLt
     omega
-  refine (csInf_le (factors_below T m limit) (hall.factor hm0)).trans ?_
+  refine (csInf_le (early_below T m limit) (hall.factor hm0)).trans ?_
   have : (m:ℝ)/((2^q*h:ℕ):ℝ) ≤ √m := by
     rw [div_le_iff₀ (by positivity)]
     push_cast

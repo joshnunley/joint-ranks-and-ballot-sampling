@@ -61,19 +61,26 @@ theorem sampled_widen {Ω : Type} [Fintype Ω] [Nonempty Ω] {p : Ω → ℝ} (h
     simp [stream]
   simpa only [h1,h2] using key
 
-theorem distortion_widen (hm : 0 < m) (h : T ≤ T') {limit : Asked T m → Prop}
-    {limit' : Asked T' m → Prop} (h0 : limit fun _ => ∅)
-    (hl : ∀ S, limit S → limit' (extend T' S)) :
-    distortion T' m limit' ≤ distortion T m limit := by
-  refine csInf_le_csInf (factors_below T' m limit') ⟨_,uniform_factor hm h0⟩ fun G hG =>
-    ⟨hG.1,fun n hn => ?_⟩
-  obtain ⟨r,hr⟩ := hG.2 n hn
+theorem Tree.widen_fixed (h : T ≤ T') (t : Tree T m) {l : List (Fin T × Fin m)} (ht : t.fixed l) :
+    (t.widen h).fixed (l.map fun e => (Fin.castLE h e.1,e.2)) := by
+  induction t generalizing l with
+  | stop q => obtain rfl := ht; rfl
+  | ask j r t ih =>
+    obtain ⟨l',rfl,ht⟩ := ht
+    exact ⟨_,rfl,fun c => ih c (ht c)⟩
+
+/-- The rule with further draws attains the same factors. -/
+theorem widen_rule (h : T ≤ T') {limit : Asked T m → Prop} {limit' : Asked T' m → Prop}
+    (hl : ∀ S, limit S → limit' (extend T' S)) (r : Rule T m limit) :
+    ∃ r' : Rule T' m limit', (r.Early → r'.Early) ∧
+      ∀ (n : ℕ) (G : ℝ), 0 < n → guarantees n r G → guarantees n r' G := by
   have he : extend T' (fun _ : Fin T => (∅ : Finset (Fin m))) = fun _ => ∅ := by
     funext j; simp [extend]
   let r' : Rule T' m limit' := ⟨r.Seed,r.finite,r.weight,r.nonneg,r.total,
     fun s => (r.tree s).widen h,fun s => by
       rw [← he]; exact (r.tree s).widen_legal h hl _ (r.legal s)⟩
-  refine ⟨r',fun P u hu a => (hr P u hu a).trans_eq ?_⟩
+  refine ⟨r',fun hr s => (hr s).imp' _ fun _ ht => (r.tree s).widen_fixed h ht,
+    fun n G hn hr P u hu a => (hr P u hu a).trans_eq ?_⟩
   have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   congr 1
   unfold earned
@@ -85,12 +92,31 @@ theorem distortion_widen (hm : 0 < m) (h : T ≤ T') {limit : Asked T m → Prop
   rw [Tree.widen_run]
   rfl
 
+theorem distortion_widen (hm : 0 < m) (h : T ≤ T') {limit : Asked T m → Prop}
+    {limit' : Asked T' m → Prop} (h0 : limit fun _ => ∅)
+    (hl : ∀ S, limit S → limit' (extend T' S)) :
+    distortion T' m limit' ≤ distortion T m limit := by
+  refine csInf_le_csInf (factors_below T' m limit') ⟨_,uniform_factor hm h0⟩ fun G hG =>
+    ⟨hG.1,fun n hn => ?_⟩
+  obtain ⟨r,hr⟩ := hG.2 n hn
+  obtain ⟨r',_,h'⟩ := widen_rule h hl r
+  exact ⟨r',h' n G hn hr⟩
+
+theorem early_widen (hm : 0 < m) (h : T ≤ T') {limit : Asked T m → Prop}
+    {limit' : Asked T' m → Prop} (h0 : limit fun _ => ∅)
+    (hl : ∀ S, limit S → limit' (extend T' S)) : preset T' m limit' ≤ preset T m limit := by
+  refine csInf_le_csInf (early_below T' m limit') ⟨_,uniform_early hm h0⟩ fun G hG =>
+    ⟨hG.1,fun n hn => ?_⟩
+  obtain ⟨r,he,hr⟩ := hG.2 n hn
+  obtain ⟨r',he',h'⟩ := widen_rule h hl r
+  exact ⟨r',he' he,h' n G hn hr⟩
+
 theorem sampleCost_antitone (hm : 0 < m) (h : T ≤ T') : sampleCost m T' ≤ sampleCost m T :=
   distortion_widen hm h (by simp [perDraw]) fun S _ j =>
     (card_le_univ _).trans_eq (Fintype.card_fin m)
 
-theorem readCost_antitone (hm : 0 < m) (h : T ≤ T') : readCost m T' ≤ readCost m T := by
-  refine distortion_widen hm h (by simp [altogether]) fun S hS => ?_
+theorem altogether_extend (h : T ≤ T') (S : Asked T m) (hS : altogether T S) :
+    altogether T' (extend T' S) := by
   unfold altogether at hS ⊢
   refine le_trans ?_ (hS.trans h)
   have h1 : (univ.map (Fin.castLEEmb h)) ⊆ (univ : Finset (Fin T')) := subset_univ _
@@ -101,6 +127,12 @@ theorem readCost_antitone (hm : 0 < m) (h : T ≤ T') : readCost m T' ≤ readCo
     rw [dif_neg,card_empty]
     intro h2
     exact hj (mem_map.mpr ⟨⟨j,h2⟩,mem_univ _,rfl⟩)
+
+theorem readCost_antitone (hm : 0 < m) (h : T ≤ T') : readCost m T' ≤ readCost m T :=
+  distortion_widen hm h (by simp [altogether]) (altogether_extend h)
+
+theorem earlyRead_antitone (hm : 0 < m) (h : T ≤ T') : earlyRead m T' ≤ earlyRead m T :=
+  early_widen hm h (by simp [altogether]) (altogether_extend h)
 
 /-- A limit on all reads is a special case of complete draws. -/
 theorem sample_read (hm : 0 < m) : sampleCost m T ≤ readCost m T :=

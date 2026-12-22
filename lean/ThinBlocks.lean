@@ -42,14 +42,15 @@ theorem thin_blocks (hm : 0 < m) (h00 : limit fun _ => ∅) {B : Type} [Fintype 
     rw [← sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hk,nsmul_eq_mul]
     have := hk' β
     field_simp
-  choose r1 hr1 using fun β => single_rule (limit:=limit) j₀ h1 (v β) (hv β)
-  obtain ⟨r2,hr2⟩ := uniform_rule (T:=T) (limit:=limit) hm h00
-  choose r3 hr3 using fun β => window_select (T:=T) (limit:=limit) hm h0
+  choose r1 he1 hr1 using fun β => single_rule (limit:=limit) j₀ h1 (v β) (hv β)
+  obtain ⟨r2,he2,hr2⟩ := uniform_rule (T:=T) (limit:=limit) hm h00
+  choose r3 he3 hr3 using fun β => window_select (T:=T) (limit:=limit) hm h0
     (show u ≤ (I β).card by rw [hk]; exact hu β) hj (hR β) (L:=1) one_pos
   set W : ℝ := 4*A^2*m^2/(J.card*u^2*E^2)
   have hW : 0 < W := by positivity
   refine ⟨B ⊕ B ⊕ Unit,inferInstance,Sum.elim (fun _ => E/b) (Sum.elim (fun _ => W/b) fun _ => 2*E),
-    Sum.elim r1 (Sum.elim r3 fun _ => r2),?_,?_,?_⟩
+    Sum.elim r1 (Sum.elim r3 fun _ => r2),
+    by rintro (β|β|_); exacts [he1 β,he3 β,he2],?_,?_,?_⟩
   · rintro (_|_|_) <;> simp only [Sum.elim_inl,Sum.elim_inr] <;> positivity
   · simp only [Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,sum_const,card_univ,nsmul_eq_mul,
       Fintype.card_unit,Nat.cast_one,one_mul]

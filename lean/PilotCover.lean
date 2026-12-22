@@ -46,11 +46,11 @@ theorem profit_split {K U : ℕ} {η l : ℝ} (P : Fin N → Ballot m) (w : Fin 
 theorem play_rule {T : ℕ} {limit : Asked T m → Prop} {K U : ℕ} {η l : ℝ} (hl : 0 < l) (hU : 0 < U)
     (hT : K+U ≤ T)
     (hR : ∀ ξ : Fin T → D.Step, limit fun j => if j.val < K+U then D.asked (ξ j) else ∅) :
-    ∃ r : Rule T m limit, ∀ (N : ℕ) (_ : 0 < N) [Nonempty (Fin N)] (P : Fin N → Ballot m)
+    ∃ r : Rule T m limit, r.Early ∧ ∀ (N : ℕ) (_ : 0 < N) [Nonempty (Fin N)] (P : Fin N → Ballot m)
       (u : Fin N → Fin m → ℝ), Reading.earned r P u =
         draws (D.drawW N) K fun s => draws (D.drawW N) U fun s' =>
           D.profit v K U η l P (welfare u) (joined K s s') := by
-  obtain ⟨r,hr⟩ := seeded_rule (T:=T) (m:=m) (limit:=limit) D.stepW D.stepW_nonneg D.step_total
+  obtain ⟨r,he,hr⟩ := seeded_rule (T:=T) (m:=m) (limit:=limit) D.stepW D.stepW_nonneg D.step_total
     (fun j ω => if j.val < K+U then D.asked ω else ∅) hR
     (fun ξ x => D.play v K U η l (stream (Ω:=D.Record) fun j => (x j,ξ j)))
     (fun ξ x => D.play_lottery hl hU _)
@@ -59,7 +59,7 @@ theorem play_rule {T : ℕ} {limit : Asked T m → Prop} {K U : ℕ} {η l : ℝ
       simp only [stream,hkT,dif_pos]
       refine ⟨trivial,fun r hr => h ⟨k,hkT⟩ r ?_⟩
       simpa [hk] using hr)
-  refine ⟨r,fun N hN _ P u => ?_⟩
+  refine ⟨r,he,fun N hN _ P u => ?_⟩
   rw [hr,← draws_split (D.drawW N) K U (D.profit v K U η l P (welfare u))]
   have he := draws_extra (p:=D.drawW N) (D.drawW_total hN) (T-(K+U)) (K+U)
     (D.profit v K U η l P (welfare u)) fun s s' h => D.profit_reads P _ h
@@ -122,12 +122,13 @@ theorem probe_cover {T : ℕ} {limit : Asked T m → Prop} {K U : ℕ} {η l τ 
   have hV : 0 ≤ V (D.deepL ρ v) := by
     refine le_trans ?_ (price_bound (L:=D.deepL ρ v) (xs:=[]) (by simp))
     simpa [prefixCost] using D.deepL_nonneg (v:=v) hρ
-  obtain ⟨r1,hr1⟩ := D.play_rule (v:=v) (η:=η) (limit:=limit) hl hU hT hR
-  obtain ⟨r2,hr2⟩ := single_rule j₀ h1 _ D.visit_lottery
-  obtain ⟨r3,hr3⟩ := uniform_rule (T:=T) (limit:=limit) hm h00
+  obtain ⟨r1,he1,hr1⟩ := D.play_rule (v:=v) (η:=η) (limit:=limit) hl hU hT hR
+  obtain ⟨r2,he2,hr2⟩ := single_rule j₀ h1 _ D.visit_lottery
+  obtain ⟨r3,he3,hr3⟩ := uniform_rule (T:=T) (limit:=limit) hm h00
   set pad := (V (D.deepL ρ v) + η/2*(4+34*(D.b*C)^2/(D.u*(D.n+1))))/l + 2/(U*η) with hpad
   have hpad0 : 0 ≤ pad := by positivity
-  refine ⟨Fin 3,inferInstance,![l,τ*K*D.u,m*(pad+D.b/(D.u*K))],![r1,r2,r3],?_,?_,?_⟩
+  refine ⟨Fin 3,inferInstance,![l,τ*K*D.u,m*(pad+D.b/(D.u*K))],![r1,r2,r3],
+    fun z => by fin_cases z; exacts [he1,he2,he3],?_,?_,?_⟩
   · intro z; fin_cases z
     · exact hl.le
     · change 0 ≤ τ*K*D.u; positivity

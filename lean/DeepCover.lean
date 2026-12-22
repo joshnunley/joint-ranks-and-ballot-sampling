@@ -35,7 +35,7 @@ theorem doubling_cover {h q : ℕ} {M : ℕ → ℝ}
 
 theorem empty_cover {M : ℝ} (hM : 0 ≤ M) {I : Finset (Fin m)} (hI : ∀ r, r ∉ I) :
     Covered T m limit M I :=
-  ⟨Empty,inferInstance,fun _ => 0,fun e => e.elim,fun e => e.elim,by simpa using hM,
+  ⟨Empty,inferInstance,fun _ => 0,fun e => e.elim,fun e => e.elim,fun e => e.elim,by simpa using hM,
     fun n _ P u _ a => by simp [part,hI]⟩
 
 /-- Doubling blocks from h on, one of which is chosen at random. -/

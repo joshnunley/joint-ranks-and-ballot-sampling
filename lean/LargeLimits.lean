@@ -44,14 +44,15 @@ theorem full_ratio (hm : Tendsto m l atTop) {D : ι → ℝ}
     rw [sqrt_mul hv.le]; ring
 
 /-- Theorem 2, third line. -/
-theorem sample_large (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop) :
-    Tendsto (fun i => sampleCost (m i) (T i)/(2*√(V 0*m i))) l (𝓝 1) := by
+theorem sample_large_any (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop)
+    {S : ι → ℝ} (hS : ∀ᶠ i in l, sampleCost (m i) (T i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (m i)) :
+    Tendsto (fun i => S i/(2*√(V 0*m i))) l (𝓝 1) := by
   have hM := real_top hm
   refine full_ratio hm (fun C h0 h1 => ?_) fun ε h0 h1 => ?_
-  · filter_upwards [hm.eventually (full_lower h0 h1)] with i h
-    exact h (T i) _ (by simp [perDraw])
+  · filter_upwards [hm.eventually (full_lower h0 h1),hS] with i h h2
+    exact (h (T i) _ (by simp [perDraw])).trans h2.1
   · filter_upwards [hM.eventually (eventually_ge_atTop 1),
-      hT.eventually (eventually_ge_atTop (1/ε^2))] with i hm1 hT1
+      hT.eventually (eventually_ge_atTop (1/ε^2)),hS] with i hm1 hT1 h2
     have hm0 : (0:ℝ) < m i := by linarith
     have hm0' : 0 < m i := Nat.cast_pos.mp hm0
     have hs : 0 < √(m i:ℝ) := sqrt_pos.mpr hm0
@@ -63,7 +64,7 @@ theorem sample_large (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/
     have hT0 : (0:ℝ) < T i := lt_of_lt_of_le (by positivity) hT2
     have h := online_upper (T:=T i) (limit:=perDraw (m i)) hm0' h0 h1 hm0' le_rfl
       (Nat.cast_pos.mp hT0) (fun j => (card_le_univ _).trans_eq (Fintype.card_fin _))
-    refine h.trans ?_
+    refine h2.2.trans (h.trans ?_)
     have e1 : (m i:ℝ)*missed (m i) (m i) = 0 := by simp [missed]
     have e2 : (m i:ℝ)/((T i:ℝ)*ε) ≤ ε*√(m i) := by
       rw [div_le_iff₀ (by positivity)]
@@ -73,14 +74,19 @@ theorem sample_large (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/
     rw [e1,sqrt_mul hm0.le]
     linarith
 
+theorem sample_large (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop) :
+    Tendsto (fun i => sampleCost (m i) (T i)/(2*√(V 0*m i))) l (𝓝 1) :=
+  sample_large_any hm hT ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
+
 /-- Theorem 4, third line. -/
-theorem budget_large (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/√(m i)) l atTop) :
-    Tendsto (fun i => readCost (m i) (N i)/(2*√(V 0*m i))) l (𝓝 1) := by
+theorem budget_large_any (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/√(m i)) l atTop)
+    {F : ι → ℝ} (hF : ∀ᶠ i in l, readCost (m i) (N i) ≤ F i ∧ F i ≤ earlyRead (m i) (N i)) :
+    Tendsto (fun i => F i/(2*√(V 0*m i))) l (𝓝 1) := by
   have hM := real_top hm
   have hR : Tendsto (fun i => √(m i:ℝ)) l atTop := tendsto_sqrt_atTop.comp hM
   refine full_ratio hm (fun C h0 h1 => ?_) fun ε h0 h1 => ?_
-  · filter_upwards [hm.eventually (full_lower h0 h1)] with i h
-    exact h (N i) _ (by simp [altogether])
+  · filter_upwards [hm.eventually (full_lower h0 h1),hF] with i h h2
+    exact (h (N i) _ (by simp [altogether])).trans h2.1
   have ht := tailTotal_nonneg
   set D := ε/(4*(tailTotal+1)) with hD
   have hD0 : 0 < D := by positivity
@@ -97,7 +103,7 @@ theorem budget_large (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/
       linarith
     linarith
   filter_upwards [hR.eventually (eventually_ge_atTop (max 1 (max (h:ℝ) (2/D)))),
-    hN.eventually (eventually_ge_atTop (max (2*(1+1/D)) (h*(2/ε^2+1))))] with i h2 h3
+    hN.eventually (eventually_ge_atTop (max (2*(1+1/D)) (h*(2/ε^2+1)))),hF] with i h2 h3 h4
   have hr1 : 1 ≤ √(m i:ℝ) := (le_max_left _ _).trans h2
   have hr2 : (h:ℝ) ≤ √(m i:ℝ) := (le_max_left _ _).trans ((le_max_right _ _).trans h2)
   have hr3 : 2/D ≤ √(m i:ℝ) := (le_max_right _ _).trans ((le_max_right _ _).trans h2)
@@ -130,7 +136,7 @@ theorem budget_large (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/
     (by
       calc 2*(√(m i:ℝ)+√(m i:ℝ)/D) = 2*(1+1/D)*√(m i) := by ring
         _ ≤ _ := hN1)
-  refine hu.trans ?_
+  refine h4.2.trans (hu.trans ?_)
   have e2 : (m i:ℝ)/((S:ℝ)*ε) ≤ ε/2*√(m i) := by
     rw [div_le_iff₀ (by positivity)]
     calc (m i:ℝ) = √(m i:ℝ)*√(m i) := hss.symm
@@ -139,6 +145,10 @@ theorem budget_large (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/
   have e3 := mul_le_mul_of_nonneg_right hc hs.le
   rw [sqrt_mul hm0.le]
   linarith
+
+theorem budget_large (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/√(m i)) l atTop) :
+    Tendsto (fun i => readCost (m i) (N i)/(2*√(V 0*m i))) l (𝓝 1) :=
+  budget_large_any hm hN ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,read_early h⟩)
 
 #print axioms sample_large
 #print axioms budget_large

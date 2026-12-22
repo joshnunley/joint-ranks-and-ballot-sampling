@@ -72,7 +72,7 @@ theorem match_upper (hm : 4 ≤ m) (hT : 2 ≤ T) {h u s a t : ℕ} (hh : 0 < h)
     (hR : √(m:ℝ)/T ≤ (h:ℝ)^2) (hhu : h ≤ u) (hud : u ≤ d) (hum : 2*(u:ℝ) ≤ √m) (ha0 : 0 < a)
     (ha : √(m:ℝ) ≤ 2^a) (ht0 : 0 < t) (htT : t+1 ≤ T) {E : ℝ} (hE : 0 < E)
     (hcap : (t:ℝ)*u*E ≤ a*m) (hdeep : 4*(a:ℝ)^2*m ≤ 2^s*E^2) :
-    drawCost m T d ≤ √((m:ℝ)*H h) + (2*tailTotal+1)*√m +
+    earlyDraw m T d ≤ √((m:ℝ)*H h) + (2*tailTotal+1)*√m +
       40*(s:ℝ)^9*(√(m:ℝ)/T/u^2 + 1/u)*√m + (3*E + 4*(a:ℝ)^2*m^2/(t*u^2*E^2)) := by
   classical
   have hm0 : 0 < m := by omega
@@ -196,7 +196,7 @@ theorem match_upper (hm : 4 ≤ m) (hT : 2 ≤ T) {h u s a t : ℕ} (hh : 0 < h)
       simp only [ranksIn,mem_union,mem_filter,mem_univ,true_and]
       have := r.isLt
       omega
-  refine (csInf_le (factors_below T m _) (hall.factor hm0)).trans ?_
+  refine (csInf_le (early_below T m _) (hall.factor hm0)).trans ?_
   have d1 : ∑ j ∈ range q₁, tailCost j*√(m:ℝ) ≤ tailTotal*√m := by
     rw [← sum_mul]
     exact mul_le_mul_of_nonneg_right

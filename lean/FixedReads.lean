@@ -35,6 +35,12 @@ theorem script_run (F : (Fin T → Fin m → Fin m) → Fin m → ℝ) (l : List
     · have : (j,r) ≠ e := fun he => hj (congrArg Prod.fst he)
       simp [h,hj,this]
 
+theorem script_fixed (F : (Fin T → Fin m → Fin m) → Fin m → ℝ) (l : List (Fin T × Fin m))
+    (g : Fin T → Fin m → Fin m) : (script F l g).fixed l := by
+  induction l generalizing g with
+  | nil => rfl
+  | cons e l ih => exact ⟨l,rfl,fun _ => ih _⟩
+
 theorem script_legal (F : (Fin T → Fin m → Fin m) → Fin m → ℝ) (hF : ∀ g, lottery (F g))
     (l : List (Fin T × Fin m)) (g : Fin T → Fin m → Fin m) (S : Asked T m)
     (h : limit fun j => S j ∪ univ.filter fun r => (j,r) ∈ l) :
@@ -59,7 +65,7 @@ theorem script_legal (F : (Fin T → Fin m → Fin m) → Fin m → ℝ) (hF : �
 /-- Any output depending only on the requested entries comes from a tree. -/
 theorem fixed_tree (R : Asked T m) (hR : limit R) (f : (Fin T → Ballot m) → Fin m → ℝ)
     (hf : ∀ x, lottery (f x)) (hd : ∀ x y, (∀ j, ∀ r ∈ R j, x j r = y j r) → f x = f y) :
-    ∃ t : Tree T m, t.legal limit (fun _ => ∅) ∧ ∀ x, t.run x = f x := by
+    ∃ t : Tree T m, t.legal limit (fun _ => ∅) ∧ (∃ l, t.fixed l) ∧ ∀ x, t.run x = f x := by
   classical
   let F (g : Fin T → Fin m → Fin m) : Fin m → ℝ :=
     if h : ∃ x : Fin T → Ballot m, ∀ j, ∀ r ∈ R j, x j r = g j r then f h.choose else f fun _ => 1
@@ -70,7 +76,7 @@ theorem fixed_tree (R : Asked T m) (hR : limit R) (f : (Fin T → Ballot m) → 
     · exact hf _
   let l := (univ.filter fun e : Fin T × Fin m => e.2 ∈ R e.1).toList
   have hl (j : Fin T) (r : Fin m) : (j,r) ∈ l ↔ r ∈ R j := by simp [l]
-  refine ⟨script F l fun _ r => r,script_legal F hF l _ _ ?_,fun x => ?_⟩
+  refine ⟨script F l fun _ r => r,script_legal F hF l _ _ ?_,⟨l,script_fixed F l _⟩,fun x => ?_⟩
   · convert hR using 1
     funext j
     ext r
@@ -89,9 +95,9 @@ theorem fixed_rule {I : Type} [Fintype I] (v : I → ℝ) (hv : ∀ i, 0 ≤ v i
     (R : I → Asked T m) (hR : ∀ i, limit (R i))
     (f : I → (Fin T → Ballot m) → Fin m → ℝ) (hf : ∀ i x, lottery (f i x))
     (hd : ∀ i x y, (∀ j, ∀ r ∈ R i j, x j r = y j r) → f i x = f i y) :
-    ∃ r : Rule T m limit, ∀ x c, r.output x c = ∑ i, v i * f i x c := by
-  choose t ht hr using fun i => fixed_tree (R i) (hR i) (f i) (hf i) (hd i)
-  exact ⟨⟨I,inferInstance,v,hv,hs,t,ht⟩,fun x c =>
+    ∃ r : Rule T m limit, r.Early ∧ ∀ x c, r.output x c = ∑ i, v i * f i x c := by
+  choose t ht he hr using fun i => fixed_tree (R i) (hR i) (f i) (hf i) (hd i)
+  exact ⟨⟨I,inferInstance,v,hv,hs,t,ht⟩,he,fun x c =>
     sum_congr rfl fun i _ => by rw [hr]⟩
 
 /-- Choose a rule at random in proportion to its mass. -/
@@ -107,6 +113,10 @@ def mixture {I : Type} [Fintype I] (D : I → ℝ) (hD : ∀ i, 0 ≤ D i) (hs :
     exact div_self hs.ne'
   tree s := (r s.1).tree s.2
   legal s := (r s.1).legal s.2
+
+theorem mixture_early {I : Type} [Fintype I] {D : I → ℝ} (hD : ∀ i, 0 ≤ D i)
+    (hs : 0 < ∑ i, D i) {r : I → Rule T m limit} (h : ∀ i, (r i).Early) :
+    (mixture D hD hs r).Early := fun s => h s.1 s.2
 
 theorem mixture_output {I : Type} [Fintype I] {D : I → ℝ} (hD : ∀ i, 0 ≤ D i)
     (hs : 0 < ∑ i, D i) (r : I → Rule T m limit) (x : Fin T → Ballot m) (c : Fin m) :

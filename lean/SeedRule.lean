@@ -92,15 +92,15 @@ theorem seeded_rule {Ξ : Type} [Fintype Ξ] (κ : Ξ → ℝ) (hκ : ∀ ξ, 0 
     (R : Fin T → Ξ → Finset (Fin m)) (hR : ∀ ξ : Fin T → Ξ, limit fun j => R j (ξ j))
     (F : (Fin T → Ξ) → (Fin T → Ballot m) → Fin m → ℝ) (hF : ∀ ξ x, lottery (F ξ x))
     (hd : ∀ ξ x y, (∀ j, ∀ r ∈ R j (ξ j), x j r = y j r) → F ξ x = F ξ y) :
-    ∃ r : Rule T m limit, ∀ (n : ℕ) (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
+    ∃ r : Rule T m limit, r.Early ∧ ∀ (n : ℕ) (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
       earned r P u = sampled (T:=T) (fun z : Fin n × Ξ => (1:ℝ)/n * κ z.2) fun z =>
         ∑ c, F (fun j => (z j).2) (fun j => P (z j).1) c * welfare u c := by
   classical
-  obtain ⟨r,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) (I:=Fin T → Ξ)
+  obtain ⟨r,he,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) (I:=Fin T → Ξ)
     (fun ξ => ∏ j, κ (ξ j)) (fun ξ => prod_nonneg fun j _ => hκ _)
     (by rw [← Fintype.prod_sum fun (_ : Fin T) ξ => κ ξ]; simp [hs])
     (fun ξ j => R j (ξ j)) hR F hF hd
-  refine ⟨r,fun n P u => ?_⟩
+  refine ⟨r,he,fun n P u => ?_⟩
   unfold earned sampled
   rw [← (Equiv.arrowProdEquivProdArrow (Fin T) (fun _ => Fin n) (fun _ => Ξ)).symm.sum_comp,
     Fintype.sum_prod_type]

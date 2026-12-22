@@ -65,7 +65,7 @@ theorem excess_low {m T d : ℕ} {X : ℝ} (hm : 1 < m) (hd : 0 < d) (hT : 0 < T
 /-- The three conditions give the constant of complete rankings. -/
 theorem full_enough {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ X : ℝ, ∀ᶠ m : ℕ in atTop, ∀ T d : ℕ,
     0 < d → 0 < T → X ≤ T/√(m:ℝ) → X ≤ d/√(log m) → X ≤ d*turns m T d/log m →
-      drawCost m T d ≤ (1+ε)*(2*√((1+ε)*V 0*m)) := by
+      earlyDraw m T d ≤ (1+ε)*(2*√((1+ε)*V 0*m)) := by
   obtain ⟨A₀,hA⟩ := short_upper hε hε1
   obtain ⟨X,hXd⟩ : ∃ X, X = |A₀|+1/ε+1 := ⟨_,rfl⟩
   have hX1 : 1 ≤ X := by rw [hXd]; have := abs_nonneg A₀; have : 0 < 1/ε := by positivity
@@ -252,8 +252,10 @@ theorem leave_range {D X : ι → ℝ} (hm : Tendsto m l atTop)
   linarith
 
 /-- Theorem 3, part (iii). -/
-theorem draws_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : ∀ᶠ i in l, 0 < d i) :
-    Tendsto (fun i => drawCost (m i) (T i) (d i)/(2*√(V 0*m i))) l (𝓝 1) ↔
+theorem draws_iff_any (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : ∀ᶠ i in l, 0 < d i)
+    {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, drawCost (m i) (T i) (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (d i)) :
+    Tendsto (fun i => S i/(2*√(V 0*m i))) l (𝓝 1) ↔
       Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop ∧
       Tendsto (fun i => (d i:ℝ)/√(log (m i))) l atTop ∧
       Tendsto (fun i => d i*turns (m i) (T i) (d i)/log (m i)) l atTop := by
@@ -264,20 +266,22 @@ theorem draws_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : �
     have ha : Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop := by
       refine forced_large hm (fun τ hτ => ?_) h
       obtain ⟨B,h1,h2⟩ := strict_gap hτ
-      exact ⟨B,h1,(hm.eventually h2).mono fun i h => h (T i) _ (by simp [perDraw])⟩
+      exact ⟨B,h1,((hm.eventually h2).and hS).mono fun i h h3 =>
+        (h.1 (T i) _ (by simp [perDraw]) h3).trans h.2.1⟩
     refine ⟨ha,leave_range hm h fun K hK => ?_,leave_range hm h fun K hK => ?_⟩
     · obtain ⟨B,h1,h2⟩ := forced_positions hK
       refine ⟨B,h1,?_⟩
-      filter_upwards [hm.eventually h2,hd,hm1] with i h3 h4 h5 h6
-      exact h3 (T i) (d i) h4 ((div_le_iff₀ (sqrt_pos.mpr (log_pos h5))).mp h6)
+      filter_upwards [hm.eventually h2,hd,hm1,hS] with i h3 h4 h5 h7 h6
+      exact (h3 (T i) (d i) h4 ((div_le_iff₀ (sqrt_pos.mpr (log_pos h5))).mp h6)).trans h7.1
     · obtain ⟨B,h1,τ,h2⟩ := forced_turns hK
       refine ⟨B,h1,?_⟩
-      filter_upwards [hm.eventually h2,hd,hT,hm1,ha.eventually_ge_atTop τ] with i h3 h4 h5 h6 h7 h8
-      exact h3 (T i) (d i) h4 h5 h7 ((div_le_iff₀ (log_pos h6)).mp h8)
+      filter_upwards [hm.eventually h2,hd,hT,hm1,ha.eventually_ge_atTop τ,hS]
+        with i h3 h4 h5 h6 h7 h9 h8
+      exact (h3 (T i) (d i) h4 h5 h7 ((div_le_iff₀ (log_pos h6)).mp h8)).trans h9.1
   · rintro ⟨h1,h2,h3⟩
     refine full_ratio hm (fun C h0 h1 => ?_) fun ε h0 h1' => ?_
-    · filter_upwards [hm.eventually (full_lower h0 h1)] with i h
-      exact h (T i) _ (by simp [perDraw])
+    · filter_upwards [hm.eventually (full_lower h0 h1),hS] with i h h2
+      exact (h (T i) _ (by simp [perDraw])).trans h2.1
     · have hv := value_pos
       obtain ⟨η,hη0,hη1,hη⟩ : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧
           (1+η)*(2*√((1+η)*V 0)) ≤ 2*√(V 0+ε)+ε := by
@@ -292,11 +296,18 @@ theorem draws_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : �
         exact (min_le_left _ _).trans_lt (by linarith)
       obtain ⟨X,hX⟩ := full_enough hη0 hη1
       filter_upwards [hm.eventually hX,hd,hT,h1.eventually_ge_atTop X,h2.eventually_ge_atTop X,
-        h3.eventually_ge_atTop X] with i a1 a2 a3 a4 a5 a6
-      refine (a1 (T i) (d i) a2 a3 a4 a5 a6).trans ?_
+        h3.eventually_ge_atTop X,hS] with i a1 a2 a3 a4 a5 a6 a7
+      refine (a7.2.trans (a1 (T i) (d i) a2 a3 a4 a5 a6)).trans ?_
       rw [sqrt_mul (by positivity)]
       calc _ = (1+η)*(2*√((1+η)*V 0))*√(m i) := by ring
         _ ≤ _ := by gcongr
+
+theorem draws_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : ∀ᶠ i in l, 0 < d i) :
+    Tendsto (fun i => drawCost (m i) (T i) (d i)/(2*√(V 0*m i))) l (𝓝 1) ↔
+      Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop ∧
+      Tendsto (fun i => (d i:ℝ)/√(log (m i))) l atTop ∧
+      Tendsto (fun i => d i*turns (m i) (T i) (d i)/log (m i)) l atTop :=
+  draws_iff_any hm hT hd ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
 
 #print axioms draws_iff
 end JointRanks.Degree

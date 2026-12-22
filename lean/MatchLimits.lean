@@ -208,7 +208,7 @@ theorem match_core {m T d u : ℕ} {δ ε x : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ
     (hu1 : 2*(u:ℝ) ≤ √m) (key : √(m:ℝ)/T*(log m)^2 ≤ ε*(G*√G)*(u:ℝ)^2)
     (f1 : 2*√x ≤ u) (f2 : √(m:ℝ)/T/(u:ℝ)^2 ≤ √G/√(log m)) (f3 : 1/(u:ℝ) ≤ √G/√(log m))
     (f4 : log m/(G*u) ≤ √ε) :
-    drawCost m T d ≤ √((m:ℝ)*H ⌈√x⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
+    earlyDraw m T d ≤ √((m:ℝ)*H ⌈√x⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
   have hG0 : 0 < G := by linarith
   have hs0 : 0 < √(m:ℝ) := by linarith
   have hm0 : (0:ℝ) < m := sqrt_pos.mp hs0
@@ -295,17 +295,18 @@ theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ
     (hR : 1 ≤ √(m:ℝ)/T) {G : ℝ} (hG : 1 ≤ G) (hGL : G ≤ log m) (hLδ : 4 ≤ δ*log m)
     (hs9 : 80*(⌈2*(4*log (log m))⌉₊:ℝ)^9/√(log m) ≤ δ) (hu0 : 0 < u) (hud : u ≤ d)
     (hu1 : 2*(u:ℝ) ≤ √m) (key : √(m:ℝ)/T*(log m)^2 ≤ ε*(G*√G)*(u:ℝ)^2) :
-    drawCost m T d ≤ √((m:ℝ)*H ⌈√(√(m:ℝ)/T)⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
+    earlyDraw m T d ≤ √((m:ℝ)*H ⌈√(√(m:ℝ)/T)⌉₊) + (2*tailTotal+1)*√m + 5*(δ*√((m:ℝ)*G)) := by
   have hR0 : 0 < (u:ℝ) := Nat.cast_pos.mpr hu0
   obtain ⟨f1,f2,f3,f4⟩ := match_facts hR hG hGL hR0 hε hε1 key
   exact match_core hT hδ0 hδ1 hεδ hs4 hR le_rfl hG hGL hLδ hs9 hu0 hud hu1 key f1 f2 f3 f4
 
 /-- Theorem 3(ii). -/
-theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤ d i)
+theorem limited_draws_any (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤ d i)
     (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop)
     (hB : Tendsto (fun i => min (log (m i)) ((√(m i:ℝ)/T i*(log (m i)/d i)^2)^((2:ℝ)/3)) /
-      log (√(m i:ℝ)/T i)) l (𝓝 0)) :
-    Tendsto (fun i => drawCost (m i) (T i) (d i)/√((m i:ℝ)/2*log (√(m i:ℝ)/T i))) l (𝓝 1) := by
+      log (√(m i:ℝ)/T i)) l (𝓝 0)) {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, drawCost (m i) (T i) (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (d i)) :
+    Tendsto (fun i => S i/√((m i:ℝ)/2*log (√(m i:ℝ)/T i))) l (𝓝 1) := by
   have hm := scarcity_field hR
   have hM := real_top hm
   let G (i : ι) : ℝ := log (√(m i:ℝ)/T i)
@@ -315,14 +316,14 @@ theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤
   have hrt : Tendsto (fun i => √(m i:ℝ)) l atTop := tendsto_sqrt_atTop.comp hM
   have hG2 : Tendsto (fun i => G i/2) l atTop := hG.atTop_div_const (by norm_num)
   have he (i) : (m i:ℝ)/2*G i = (m i:ℝ)*(G i/2) := by ring
-  change Tendsto (fun i => drawCost (m i) (T i) (d i)/√((m i:ℝ)/2*G i)) l (𝓝 1)
+  change Tendsto (fun i => S i/√((m i:ℝ)/2*G i)) l (𝓝 1)
   simp only [he]
   refine ratio_one ?_ (fun c hc => ?_) fun c hc => ?_
   · filter_upwards [hM.eventually (eventually_ge_atTop 1),
       hG2.eventually (eventually_gt_atTop 0)] with i h1 h2
     exact sqrt_pos.mpr (mul_pos (by linarith) h2)
-  · filter_upwards [many_lower hR hc,hm.eventually (eventually_gt_atTop 0)] with i h1 h2
-    exact h1.trans (sampleCost_le h2)
+  · filter_upwards [many_lower hR hc,hm.eventually (eventually_gt_atTop 0),hS] with i h1 h2 h3
+    exact (h1.trans (sampleCost_le h2)).trans h3.1
   -- the constants
   obtain ⟨δ,hδ0,hδ1,hδ2⟩ : ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ 16*δ ≤ c-1 :=
     ⟨min 1 ((c-1)/16),lt_min one_pos (by linarith),min_le_left _ _,by
@@ -340,7 +341,7 @@ theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤
     (iterated_small hL).eventually (gt_mem_nhds hδ0),
     (log_square_small hM).eventually (gt_mem_nhds (show 0 < ε/16 by positivity)),
     hrt.eventually (eventually_ge_atTop 4),
-    hroot.eventually (gt_mem_nhds hδ0)] with i a1 a2 a3 a4 a5 a6 a7 a8 a9 b1
+    hroot.eventually (gt_mem_nhds hδ0),hS] with i a1 a2 a3 a4 a5 a6 a7 a8 a9 b1 b2
   have hG0 : 0 < G i := by linarith
   have hs0 : 0 < √(m i:ℝ) := by linarith
   have hm0 : (0:ℝ) < m i := sqrt_pos.mp hs0
@@ -371,7 +372,15 @@ theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤
   have p6 := mul_le_mul_of_nonneg_left p5 hδ0.le
   have p7 := mul_le_mul_of_nonneg_right hδ2 hW
   have p8 := mul_nonneg hδ0.le hW
-  linarith
+  linarith [b2.2]
+
+theorem limited_draws (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤ d i)
+    (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop)
+    (hB : Tendsto (fun i => min (log (m i)) ((√(m i:ℝ)/T i*(log (m i)/d i)^2)^((2:ℝ)/3)) /
+      log (√(m i:ℝ)/T i)) l (𝓝 0)) :
+    Tendsto (fun i => drawCost (m i) (T i) (d i)/√((m i:ℝ)/2*log (√(m i:ℝ)/T i))) l (𝓝 1) :=
+  limited_draws_any hT hd hR hB (((scarcity_field hR).eventually_gt_atTop 0).mono fun _ h =>
+    ⟨le_rfl,draw_early h⟩)
 
 #print axioms limited_draws
 end JointRanks.Reading

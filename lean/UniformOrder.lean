@@ -20,8 +20,8 @@ theorem order_split (m T : ℕ) : order m T = √m*√(1+log⁺ (√(m:ℝ)/T)) 
   sqrt_mul (Nat.cast_nonneg m) _
 
 theorem small_field {m T : ℕ} (hm : 0 < m) (h : m < 4) {limit : Asked T m → Prop}
-    (h0 : limit fun _ => ∅) : distortion T m limit ≤ 2*√(m:ℝ) := by
-  refine (distortion_field hm h0).trans ?_
+    (h0 : limit fun _ => ∅) : preset T m limit ≤ 2*√(m:ℝ) := by
+  refine (early_field hm h0).trans ?_
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm
   have h1 : (m:ℝ) ≤ 4 := by exact_mod_cast h.le
   have h2 : √(m:ℝ) ≤ 2 := by rw [sqrt_le_left (by norm_num)]; linarith
@@ -42,7 +42,7 @@ theorem head_order {m T : ℕ} (hm : 0 < m) {x : ℝ} (hx : 1 ≤ x) (hl : log x
 /-- One harmonic read. -/
 theorem read_order {m T : ℕ} (hm : 0 < m) (hT : 0 < T) {limit : Asked T m → Prop}
     (h0 : limit fun _ => ∅) (h1 : ∀ r : Fin m, limit fun i => if i = ⟨0,hT⟩ then {r} else ∅) :
-    distortion T m limit ≤ √((m:ℝ)*H ⌈√(m:ℝ)⌉₊) + √m := by
+    preset T m limit ≤ √((m:ℝ)*H ⌈√(m:ℝ)⌉₊) + √m := by
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm
   have hs := sqrt_pos.mpr hm'
   refine (harmonic_upper hm h0 ⟨0,hT⟩ h1 (Nat.ceil_pos.mpr hs)).trans (add_le_add_right ?_ _)
@@ -51,7 +51,7 @@ theorem read_order {m T : ℕ} (hm : 0 < m) (hT : 0 < T) {limit : Asked T m → 
     _ ≤ _ := mul_le_mul_of_nonneg_left (Nat.le_ceil _) hs.le
 
 theorem sample_order_upper {m T : ℕ} (hm : 0 < m) (hT : 0 < T) :
-    sampleCost m T ≤ (tailTotal+4)*order m T := by
+    earlyDraw m T m ≤ (tailTotal+4)*order m T := by
   have ht := tailTotal_nonneg
   have ho := order_ge m T
   have hs := sqrt_nonneg (m:ℝ)
@@ -126,7 +126,7 @@ theorem sample_order : ∃ c C : ℝ, 0 < c ∧ ∀ m T : ℕ, 0 < m → 0 < T �
     distortion_one hm (by simp [perDraw])
   suffices hs : ∃ C, 0 < C ∧ ∀ m T, 0 < m → 0 < T → order m T ≤ C*sampleCost m T by
     obtain ⟨C,hC,h⟩ := hs
-    refine ⟨1/C,tailTotal+4,by positivity,fun m T hm hT => ⟨?_,sample_order_upper hm hT⟩⟩
+    refine ⟨1/C,tailTotal+4,by positivity,fun m T hm hT => ⟨?_,(draw_early hm).trans (sample_order_upper hm hT)⟩⟩
     rw [one_div_mul_eq_div,div_le_iff₀ hC,mul_comm]
     exact h m T hm hT
   refine uniform_ratio (F:=order) (G:=sampleCost)
@@ -197,7 +197,7 @@ theorem sample_order : ∃ c C : ℝ, 0 < c ∧ ∀ m T : ℕ, 0 < m → 0 < T �
 
 theorem read_order_top {m N : ℕ} (hm : 4 ≤ m) (hN8 : 8 ≤ N) (hN : (N:ℝ) ≤ √m) {B : ℕ}
     (hB : 0 < B) (hR : √(m:ℝ)/N ≤ B) {a : ℕ} (ha0 : 0 < a) (ha : 8*(√(m:ℝ)/N) ≤ 2^a) :
-    readCost m N ≤ (√(H B) + (2*tailTotal+1) + 2 + 3*a + 64*(B:ℝ)^2)*√m := by
+    earlyRead m N ≤ (√(H B) + (2*tailTotal+1) + 2 + 3*a + 64*(B:ℝ)^2)*√m := by
   have hm' : (0:ℝ) < m := Nat.cast_pos.mpr (by omega)
   have hs := sqrt_pos.mpr hm'
   have hss : √(m:ℝ)*√m = m := mul_self_sqrt hm'.le
@@ -226,17 +226,13 @@ theorem read_order_top {m N : ℕ} (hm : 4 ≤ m) (hN8 : 8 ≤ N) (hN : (N:ℝ) 
       _ ≤ _ := by gcongr
   linarith
 
-/-- Theorem 4, uniform order. The common order function is the one of complete draws. -/
-theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N →
-    c*order m N ≤ readCost m N ∧ readCost m N ≤ C*order m N := by
-  obtain ⟨c,_,hc,h⟩ := sample_order
-  suffices hs : ∃ C, 0 < C ∧ ∀ m N, 0 < m → 0 < N → readCost m N ≤ C*order m N by
-    obtain ⟨C,_,hC⟩ := hs
-    exact ⟨c,C,hc,fun m N hm hN => ⟨(h m N hm hN).1.trans (sample_read hm),hC m N hm hN⟩⟩
+/-- Upper order with all reads chosen in advance. -/
+theorem read_order_upper : ∃ C : ℝ, 0 < C ∧ ∀ m N : ℕ, 0 < m → 0 < N →
+    earlyRead m N ≤ C*order m N := by
   have hge1 (m N : ℕ) (hm : 0 < m) : 1 ≤ order m N :=
     (one_le_sqrt.mpr (by exact_mod_cast hm)).trans (order_ge m N)
-  refine uniform_ratio (F:=readCost) (G:=order) (fun m N hm _ => one_pos.trans_le (hge1 m N hm))
-    (fun m N hm _ => (distortion_field hm (by simp [altogether])).trans
+  refine uniform_ratio (F:=earlyRead) (G:=order) (fun m N hm _ => one_pos.trans_le (hge1 m N hm))
+    (fun m N hm _ => (early_field hm (by simp [altogether])).trans
       (le_mul_of_one_le_right (Nat.cast_nonneg m) (hge1 m N hm))) fun l m N hm hN => ?_
   have hM := real_top hm
   have hm1 := hM.eventually (eventually_ge_atTop 1)
@@ -270,7 +266,7 @@ theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N
       refine mul_le_mul_of_nonneg_left ?_ hm0.le
       linarith
     have := order_ge (m i) (N i)
-    change distortion _ _ _ ≤ _
+    change preset _ _ _ ≤ _
     linarith
   · have hN2 : Tendsto (fun i => (N i:ℝ)^2/√((m i:ℝ)*log (m i))) l atTop := by
       have e1 : Tendsto (fun i => (m i:ℝ)^((1:ℝ)/8)) l atTop :=
@@ -301,7 +297,7 @@ theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N
         _ = _ := by rw [← rpow_add hm0,← rpow_natCast,← rpow_mul hm0.le]; norm_num
     rcases top_or_bounded l fun i => √(m i:ℝ)/N i with hR | ⟨B,hB⟩
     · refine ⟨2,?_⟩
-      have key := budget_medium hR hN2
+      have key := budget_medium_any hR hN2 ((hm.eventually_gt_atTop 0).mono fun i h => ⟨read_early h,le_rfl⟩)
       filter_upwards [key.eventually (gt_mem_nhds (show (1:ℝ) < 2 by norm_num)),hm1,
         hR.eventually (eventually_gt_atTop 1)] with i h3 h4 h5
       have hm0 : (0:ℝ) < m i := by linarith
@@ -350,10 +346,18 @@ theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N
         exact_mod_cast this
       have k6 := read_order_top k5 (by exact_mod_cast k3) k1 hb2 k4 (a:=b+3) (by omega)
         (by refine le_trans ?_ hb3; linarith)
-      refine (readCost_antitone (Nat.cast_pos.mp hm0) (min_le_left _ _)).trans (k6.trans ?_)
+      refine (earlyRead_antitone (Nat.cast_pos.mp hm0) (min_le_left _ _)).trans (k6.trans ?_)
       refine mul_le_mul_of_nonneg_left (order_ge _ _) ?_
       have := tailTotal_nonneg
       positivity
+
+/-- Theorem 4, uniform order. The common order function is the one of complete draws. -/
+theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N →
+    c*order m N ≤ readCost m N ∧ readCost m N ≤ C*order m N := by
+  obtain ⟨c,_,hc,h⟩ := sample_order
+  obtain ⟨C,_,hC⟩ := read_order_upper
+  exact ⟨c,C,hc,fun m N hm hN => ⟨(h m N hm hN).1.trans (sample_read hm),
+    (read_early hm).trans (hC m N hm hN)⟩⟩
 
 #print axioms sample_order
 #print axioms read_order_all

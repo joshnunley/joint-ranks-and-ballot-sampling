@@ -36,7 +36,7 @@ def allows (limit : Asked T m → Prop) (I : Finset (Fin m)) (u : ℕ) (j₀ : F
 theorem window_select (hm : 0 < m) {I : Finset (Fin m)} {u : ℕ} (h0 : 0 < u) (hu : u ≤ I.card)
     {j₀ : Fin T} {J : Finset (Fin T)} (hj : j₀ ∉ J) (hR : allows limit I u j₀ J)
     {L : ℕ} (hL : 0 < L) :
-    ∃ r : Rule T m limit, ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (v : Fin n → Fin m → ℝ),
+    ∃ r : Rule T m limit, r.Early ∧ ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (v : Fin n → Fin m → ℝ),
       (∀ i, agrees (P i) (v i)) → ∀ a, ∀ s : Finset (Fin n), (∀ i ∈ s, (P i).symm a ∈ I) →
         ∀ D : ℝ, (∀ i ∈ s, ahead P I a i ≤ D) →
         1/(L:ℝ) * ((u:ℝ)/I.card * (s.card/n) * (1 - (1 - (u:ℝ)/I.card * presence P I a)^J.card) -
@@ -44,10 +44,10 @@ theorem window_select (hm : 0 < m) {I : Finset (Fin m)} {u : ℕ} (h0 : 0 < u) (
             earned r P v := by
   classical
   have hw (z) : 0 ≤ windowWeight I u z := by unfold windowWeight; positivity
-  obtain ⟨r,hr⟩ := intersection_rule (T:=T) (limit:=limit) hm (μ:=windowWeight I u)
+  obtain ⟨r,he,hr⟩ := intersection_rule (T:=T) (limit:=limit) hm (μ:=windowWeight I u)
     (X:=Subtype.val) hw (window_total hu) hj hL
     (fun z => hR (fun j => (z j).1) fun j => mem_powersetCard.mp (z j).2)
-  refine ⟨r,fun n hn P v hv a s hs D hD => ?_⟩
+  refine ⟨r,he,fun n hn P v hv a s hs D hD => ?_⟩
   have hload (c) : load P (inclusion (windowWeight I u) Subtype.val) c =
       (u:ℝ)/I.card * presence P I c := by
     unfold presence load
@@ -124,11 +124,12 @@ theorem one_block (hm : 0 < m) (h00 : limit fun _ => ∅) {I : Finset (Fin m)} {
     unfold v
     rw [← sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hk,nsmul_eq_mul]
     field_simp
-  obtain ⟨r1,hr1⟩ := single_rule j₀ h1 v hv
-  obtain ⟨r2,hr2⟩ := uniform_rule (T:=T) (limit:=limit) hm h00
-  obtain ⟨r3,hr3⟩ := window_select (T:=T) (limit:=limit) hm h0 (hk ▸ hu) hj hR (L:=L)
+  obtain ⟨r1,he1,hr1⟩ := single_rule j₀ h1 v hv
+  obtain ⟨r2,he2,hr2⟩ := uniform_rule (T:=T) (limit:=limit) hm h00
+  obtain ⟨r3,he3,hr3⟩ := window_select (T:=T) (limit:=limit) hm h0 (hk ▸ hu) hj hR (L:=L)
     (Nat.cast_pos.mp hL0)
-  refine ⟨Fin 3,inferInstance,![δ*√m,δ*√m,20*m/(δ^4*J.card*u^2)],![r1,r2,r3],?_,?_,?_⟩
+  refine ⟨Fin 3,inferInstance,![δ*√m,δ*√m,20*m/(δ^4*J.card*u^2)],![r1,r2,r3],
+    fun z => by fin_cases z; exacts [he1,he2,he3],?_,?_,?_⟩
   · intro z; fin_cases z <;> simp <;> positivity
   · simp only [Fin.sum_univ_three,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val]
     linarith

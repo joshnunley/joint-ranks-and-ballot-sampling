@@ -177,7 +177,7 @@ variable {μ X}
 theorem intersection_rule (hm : 0 < m) (hμ : ∀ z, 0 ≤ μ z) (hs : ∑ z, μ z = 1)
     {j₀ : Fin T} {J : Finset (Fin T)} (hj : j₀ ∉ J) {L : ℕ} (hL : 0 < L)
     (hR : ∀ z : Fin T → Ξ, limit fun j => if j = j₀ ∨ j ∈ J then X (z j) else ∅) :
-    ∃ r : Rule T m limit, ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
+    ∃ r : Rule T m limit, r.Early ∧ ∀ n : ℕ, 0 < n → ∀ (P : Fin n → Ballot m) (u : Fin n → Fin m → ℝ),
       (∀ i, agrees (P i) (u i)) → ∀ a, ∀ s : Finset (Fin n), ∀ δ : ℝ,
         (∀ i ∈ s, ∑ c with (P i).symm c < (P i).symm a,
           pairing μ X ((P i).symm a) ((P i).symm c) * load P (inclusion μ X) c ≤ δ) →
@@ -186,7 +186,7 @@ theorem intersection_rule (hm : 0 < m) (hμ : ∀ z, 0 ≤ μ z) (hs : ∑ z, μ
           welfare u a ≤ earned r P u := by
   classical
   have hL' : (0:ℝ) < L := Nat.cast_pos.mpr hL
-  obtain ⟨r,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) (I:=Fin T → Ξ)
+  obtain ⟨r,he,hr⟩ := fixed_rule (T:=T) (m:=m) (limit:=limit) (I:=Fin T → Ξ)
     (fun z => ∏ j, μ (z j)) (fun z => prod_nonneg fun _ _ => hμ _)
     (by rw [← Fintype.prod_sum fun (_ : Fin T) z => μ z]; simp [hs])
     (fun z j => if j = j₀ ∨ j ∈ J then X (z j) else ∅) hR
@@ -195,7 +195,7 @@ theorem intersection_rule (hm : 0 < m) (hμ : ∀ z, 0 ≤ μ z) (hs : ∑ z, μ
     (fun z x y h => meet_reads _ _ _ _
       (fun r hr => h j₀ r (by simpa using hr))
       (fun j hj r hr => h j r (by simpa [hj] using hr)))
-  refine ⟨r,fun n hn P u hu a s δ hδ => ?_⟩
+  refine ⟨r,he,fun n hn P u hu a s δ hδ => ?_⟩
   have hn' : (0:ℝ) < n := Nat.cast_pos.mpr hn
   have hw := welfare_nonneg hu
   let p : Fin n × Ξ → ℝ := fun e => (1:ℝ)/n * μ e.2

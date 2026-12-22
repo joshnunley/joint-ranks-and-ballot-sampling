@@ -185,7 +185,7 @@ theorem root_scale {m c w w' : ℝ} (hm : 0 ≤ m) (hc : 1 ≤ c) (hw : 0 ≤ w)
 /-- Theorem 5, first upper bound, when d ≤ log m. -/
 theorem short_core {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ A₀ : ℝ, ∀ᶠ m : ℕ in atTop,
     ∀ T d : ℕ, 0 < d → (d:ℝ) ≤ log m → 0 < T → A₀ ≤ excess m T d →
-      drawCost m T d ≤ (1+7*ε)*leading m d (excess m T d) := by
+      earlyDraw m T d ≤ (1+7*ε)*leading m d (excess m T d) := by
   obtain ⟨ξ,hξdef⟩ : ∃ ξ, ξ = ε/23 := ⟨_,rfl⟩
   have hξ : 0 < ξ := by rw [hξdef]; positivity
   have hξ1 : ξ ≤ 1/8 := by rw [hξdef]; linarith
@@ -253,7 +253,7 @@ theorem short_core {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ A₀ : ℝ,
     simp only [ranksIn,mem_union,mem_filter,mem_univ,true_and]
     have := r.isLt
     omega
-  refine (csInf_le (factors_below T m _) (hall.factor hm)).trans ?_
+  refine (csInf_le (early_below T m _) (hall.factor hm)).trans ?_
   unfold leading
   have hl0 := sqrt_nonneg ((m:ℝ)*V (log m/(8*(reach d A)^2)))
   generalize √((m:ℝ)*V (log m/(8*(reach d A)^2))) = l₁ at *

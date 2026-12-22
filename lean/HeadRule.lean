@@ -191,14 +191,14 @@ theorem online_head (hm : 0 < m) {S J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η 
       exact (sq_sqrt (mul_pos hm' hv).le).symm
     rw [headPrice,headPadding,mul_add,hv']
     ring
-  obtain ⟨t,hleg,hrun⟩ := fixed_tree (T:=T) (m:=m) (limit:=limit) _ hl
+  obtain ⟨t,hleg,hfix,hrun⟩ := fixed_tree (T:=T) (m:=m) (limit:=limit) _ hl
     (fun x => headLottery J S η w (stream x)) (fun x => headLottery_normalized hw hS hb _)
     (fun x y h => headLottery_reads _ _ _ _ fun k hk i hi => by
       have hkT : k < T := hk.trans_le hST
       simp only [stream,hkT,dif_pos]
       exact h ⟨k,hkT⟩ i (by simp [hk,hi]))
   refine ⟨Unit,inferInstance,fun _ => headPrice m J S η w,fun _ => ⟨Unit,inferInstance,fun _ => 1,
-    fun _ => zero_le_one,by simp,fun _ => t,fun _ => hleg⟩,fun _ => ?_,?_,fun n hn P u hu a => ?_⟩
+    fun _ => zero_le_one,by simp,fun _ => t,fun _ => hleg⟩,fun _ _ => hfix,fun _ => ?_,?_,fun n hn P u hu a => ?_⟩
   · rw [hP]; positivity
   · have hv : w ≤ √((m:ℝ)*(V 0 + η)) :=
       sqrt_le_sqrt (mul_le_mul_of_nonneg_left (sampling_limit_bound hη.le hj) hm'.le)

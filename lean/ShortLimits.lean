@@ -115,9 +115,11 @@ theorem excess_range {m T d : ℕ} (hm : 0 < m) (hd : 0 < d) (hT : 0 < T) (hl : 
 variable {ι : Type} {l : Filter ι} {m T d : ι → ℕ}
 
 /-- Theorem 5, the equivalent when log(T/√m) is much larger than log log m. -/
-theorem many_draws (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : ∀ᶠ i in l, 0 < T i)
-    (ha : Tendsto (fun i => log (T i/√(m i:ℝ))/log (log (m i))) l atTop) :
-    Tendsto (fun i => drawCost (m i) (T i) (d i)/leading (m i) (d i) (log (T i/√(m i:ℝ)))) l (𝓝 1) := by
+theorem many_draws_any (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : ∀ᶠ i in l, 0 < T i)
+    (ha : Tendsto (fun i => log (T i/√(m i:ℝ))/log (log (m i))) l atTop)
+    {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, drawCost (m i) (T i) (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (d i)) :
+    Tendsto (fun i => S i/leading (m i) (d i) (log (T i/√(m i:ℝ)))) l (𝓝 1) := by
   have hL : Tendsto (fun i => log (m i:ℝ)) l atTop := tendsto_log_atTop.comp (real_top hm)
   have hLL : Tendsto (fun i => log (log (m i:ℝ))) l atTop := tendsto_log_atTop.comp hL
   have hm0 := hm.eventually_gt_atTop 0
@@ -147,7 +149,7 @@ theorem many_draws (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : 
       exact (min_le_left _ _).trans_lt (by linarith)
     obtain ⟨A₀,hA⟩ := sharp_lower hε hε1
     filter_upwards [hm.eventually hA,hd,hT,hm0,hE (max 1 A₀) (η:=min ε (1/2)) (by positivity)
-      (min_le_right _ _),hLL.eventually_ge_atTop 0] with i a1 a2 a3 a4 ⟨b1,b2,b3,b4,b5⟩ a6
+      (min_le_right _ _),hLL.eventually_ge_atTop 0,hS] with i a1 a2 a3 a4 ⟨b1,b2,b3,b4,b5⟩ a6 a7
     set a := log (T i/√(m i:ℝ)) with had
     set A := excess (m i) (T i) (d i) with hAd
     have hA1 : 1 ≤ A := (le_max_left _ _).trans b2
@@ -164,7 +166,7 @@ theorem many_draws (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : 
     calc c*leading (m i) (d i) a ≤ (1-ε)*√(1/(1+ε))*leading (m i) (d i) a := by gcongr
       _ = (1-ε)*(√(1/(1+ε))*leading (m i) (d i) a) := by ring
       _ ≤ (1-ε)*leading (m i) (d i) ((1+ε)*a) := mul_le_mul_of_nonneg_left h4 (by linarith)
-      _ ≤ _ := (mul_le_mul_of_nonneg_left h3 (by linarith)).trans h1
+      _ ≤ _ := ((mul_le_mul_of_nonneg_left h3 (by linarith)).trans h1).trans a7.1
   · obtain ⟨ε,hε,hε1,hεc⟩ : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1/2 ∧ (1+ε)*(√(1-ε))⁻¹ ≤ c := by
       have h1 : ContinuousAt (fun ε : ℝ => (1+ε)*(√(1-ε))⁻¹) 0 := by
         refine (continuousAt_const.add continuousAt_id).mul (ContinuousAt.inv₀ ?_ (by norm_num))
@@ -175,10 +177,10 @@ theorem many_draws (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : 
       rw [Real.dist_eq,sub_zero,abs_of_pos (by positivity)]
       exact (min_le_left _ _).trans_lt (by linarith)
     obtain ⟨A₀,hA⟩ := short_upper hε (by linarith)
-    filter_upwards [hm.eventually hA,hd,hT,hm0,hE A₀ hε hε1] with i a1 a2 a3 a4 ⟨b1,b2,b3,b4,b5⟩
+    filter_upwards [hm.eventually hA,hd,hT,hm0,hE A₀ hε hε1,hS] with i a1 a2 a3 a4 ⟨b1,b2,b3,b4,b5⟩ a7
     set a := log (T i/√(m i:ℝ)) with had
     have hs : 0 < √(1-ε) := sqrt_pos.mpr (by linarith)
-    have h1 := a1 (T i) (d i) a2 a3 b2
+    have h1 := a7.2.trans (a1 (T i) (d i) a2 a3 b2)
     have h2 := leading_antitone (m:=m i) a2 (mul_pos (by linarith) b1) b3
     have h3 := leading_scale (m:=m i) a2 b1 (c:=1-ε) (by linarith) (by linarith)
     rw [← le_inv_mul_iff₀ hs] at h3
@@ -187,6 +189,11 @@ theorem many_draws (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : 
       _ ≤ (1+ε)*((√(1-ε))⁻¹*leading (m i) (d i) a) := by gcongr; exact h2.trans h3
       _ = (1+ε)*(√(1-ε))⁻¹*leading (m i) (d i) a := by ring
       _ ≤ _ := by gcongr
+
+theorem many_draws (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : ∀ᶠ i in l, 0 < T i)
+    (ha : Tendsto (fun i => log (T i/√(m i:ℝ))/log (log (m i))) l atTop) :
+    Tendsto (fun i => drawCost (m i) (T i) (d i)/leading (m i) (d i) (log (T i/√(m i:ℝ)))) l (𝓝 1) :=
+  many_draws_any hm hd hT ha ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
 
 /-- The value of the tables of order d, in the form of Theorem 1. -/
 def tableLead (m d : ℕ) : ℝ := 2*√((m:ℝ)*V (log m/(8*(d:ℝ)^2)))
@@ -359,10 +366,11 @@ theorem threshold_gap {c c₁ c₂ : ℝ} (hc : c < log 4) (hc1 : 0 < c₁) (hc2
     _ ≤ _ := drawCost_antitone hm hTX
 
 /-- The threshold for matching the tables when d is of order √(log m). -/
-theorem threshold_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c₁ c₂ : ℝ} (hc1 : 0 < c₁)
+theorem threshold_iff_any (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c₁ c₂ : ℝ} (hc1 : 0 < c₁)
     (hc2 : 0 < c₂) (hd1 : ∀ᶠ i in l, c₁*√(log (m i:ℝ)) ≤ d i)
-    (hd2 : ∀ᶠ i in l, (d i:ℝ) ≤ c₂*√(log (m i:ℝ))) :
-    Tendsto (fun i => drawCost (m i) (T i) (d i)/tableLead (m i) (d i)) l (𝓝 1) ↔
+    (hd2 : ∀ᶠ i in l, (d i:ℝ) ≤ c₂*√(log (m i:ℝ))) {S : ι → ℝ}
+    (hS : ∀ᶠ i in l, drawCost (m i) (T i) (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (d i)) :
+    Tendsto (fun i => S i/tableLead (m i) (d i)) l (𝓝 1) ↔
       ∀ c < log 4, ∀ᶠ i in l, c ≤ log (T i/√(m i:ℝ))/d i := by
   have h41 : 1 < log 4 := by
     have h1 := log_lt_sub_one_of_pos (show (0:ℝ) < 1/2 by norm_num) (by norm_num)
@@ -379,18 +387,18 @@ theorem threshold_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c�
   · intro h c hc
     obtain ⟨ρ,hρ,hgap⟩ := threshold_gap hc hc1 hc2
     filter_upwards [hm.eventually hgap,hT,hd1,hd2,hdpos,hm0,h.eventually_lt_const
-      (show 1 < 1+ρ by linarith)] with i a1 a2 a3 a4 a5 a6 a7
+      (show 1 < 1+ρ by linarith),hS] with i a1 a2 a3 a4 a5 a6 a7 a8
     by_contra hn
     rw [not_le,div_lt_iff₀ (Nat.cast_pos.mpr a5)] at hn
-    have h1 := a1 (T i) (d i) a2 a3 a4 hn.le
+    have h1 := (a1 (T i) (d i) a2 a3 a4 hn.le).trans a8.1
     rw [div_lt_iff₀ (tableLead_pos a6)] at a7
     linarith
   · intro h
     refine ratio_one (hm0.mono fun i h => tableLead_pos h) (fun c hc => ?_) fun c hc => ?_
     · obtain ⟨ε,h1,h2⟩ := exists_between (show 0 < min (1-c) 1 from lt_min (by linarith) one_pos)
-      filter_upwards [hm.eventually (exact_lower h1 (h2.trans_le (min_le_right _ _))),hdpos,hm0]
-        with i a1 a2 a3
-      refine le_trans ?_ (a1 (T i) (d i) a2)
+      filter_upwards [hm.eventually (exact_lower h1 (h2.trans_le (min_le_right _ _))),hdpos,hm0,hS]
+        with i a1 a2 a3 a4
+      refine le_trans ?_ ((a1 (T i) (d i) a2).trans a4.1)
       exact mul_le_mul_of_nonneg_right (by linarith [min_le_left (1-c) 1]) (tableLead_pos a3).le
     · have ha : Tendsto (fun i => log (T i/√(m i:ℝ))/log (log (m i))) l atTop := by
         have hgap : Tendsto (fun i => √(log (m i:ℝ))/log (log (m i))) l atTop := by
@@ -402,7 +410,7 @@ theorem threshold_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c�
         rw [one_le_div (Nat.cast_pos.mpr a3)] at a1
         rw [← mul_div_assoc]
         exact div_le_div_of_nonneg_right (a2.trans a1) (le_of_lt a4)
-      have h1 := many_draws hm hdpos hT ha
+      have h1 := many_draws_any hm hdpos hT ha hS
       obtain ⟨t,ht0,ht1,htc⟩ : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ (1+(1-t))*(√t)⁻¹ ≤ c := by
         have h1 : ContinuousAt (fun t : ℝ => (1+(1-t))*(√t)⁻¹) 1 := by
           refine (continuousAt_const.add (continuousAt_const.sub continuousAt_id)).mul
@@ -430,6 +438,14 @@ theorem threshold_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c�
         _ ≤ (1+(1-t))*((√t)⁻¹*tableLead (m i) (d i)) := by gcongr; exact h3.trans h2
         _ = (1+(1-t))*(√t)⁻¹*tableLead (m i) (d i) := by ring
         _ ≤ _ := by gcongr
+
+theorem threshold_iff (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) {c₁ c₂ : ℝ} (hc1 : 0 < c₁)
+    (hc2 : 0 < c₂) (hd1 : ∀ᶠ i in l, c₁*√(log (m i:ℝ)) ≤ d i)
+    (hd2 : ∀ᶠ i in l, (d i:ℝ) ≤ c₂*√(log (m i:ℝ))) :
+    Tendsto (fun i => drawCost (m i) (T i) (d i)/tableLead (m i) (d i)) l (𝓝 1) ↔
+      ∀ c < log 4, ∀ᶠ i in l, c ≤ log (T i/√(m i:ℝ))/d i :=
+  threshold_iff_any hm hT hc1 hc2 hd1 hd2 ((hm.eventually_gt_atTop 0).mono fun _ h =>
+    ⟨le_rfl,draw_early h⟩)
 
 #print axioms leading_two
 #print axioms many_draws

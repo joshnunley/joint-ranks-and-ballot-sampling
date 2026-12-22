@@ -78,7 +78,7 @@ theorem large_block (hm0 : 0 < m) {D : ℝ} (hD : 0 < D) (hD1 : D ≤ 1) {k j : 
 theorem large_upper {D η : ℝ} (hD : 0 < D) (hD1 : D ≤ 1) (hη : 0 < η) (h1 : η ≤ 1)
     {h S : ℕ} (hh : 0 < h) (hS : 0 < S) (hhm : h ≤ m) (hSN : S*h ≤ N) (hDm : 2*(√(m:ℝ)/D) ≤ m)
     (hN : 2*(√(m:ℝ)+√m/D) ≤ N) :
-    readCost m N ≤ 2*√((m:ℝ)*(V 0+η)) + m/((S:ℝ)*η) +
+    earlyRead m N ≤ 2*√((m:ℝ)*(V 0+η)) + m/((S:ℝ)*η) +
       ((D+1/(D^4*h))*tailTotal + D)*√m := by
   classical
   have hm0 : 0 < m := hh.trans_le hhm
@@ -129,7 +129,7 @@ theorem large_upper {D η : ℝ} (hD : 0 < D) (hD1 : D ≤ 1) (hη : 0 < η) (h1
       simp only [ranksIn,mem_union,mem_filter,mem_univ,true_and]
       have := r.isLt
       omega
-  refine (csInf_le (factors_below N m _) (hall.factor hm0)).trans ?_
+  refine (csInf_le (early_below N m _) (hall.factor hm0)).trans ?_
   have c0 : 0 ≤ D+1/(D^4*h) := by positivity
   have c1 : ∑ j ∈ range q, (D+1/(D^4*h))*tailCost j*√(m:ℝ) ≤ (D+1/(D^4*h))*tailTotal*√m := by
     rw [← sum_mul,← mul_sum]

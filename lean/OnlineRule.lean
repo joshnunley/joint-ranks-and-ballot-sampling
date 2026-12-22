@@ -51,14 +51,14 @@ end stream
 
 theorem online_upper (hm : 0 < m) {J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η ≤ 1) (hj : 0 < J)
     (hJ : J ≤ m) (ht : 0 < T) (hl : limit fun _ => univ.filter fun r => r.val < J) :
-    distortion T m limit ≤ 2*√((m:ℝ)*(V 0 + η)) + m/((T:ℝ)*η) + m * missed m J := by
+    preset T m limit ≤ 2*√((m:ℝ)*(V 0 + η)) + m/((T:ℝ)*η) + m * missed m J := by
   have : NeZero m := ⟨hm.ne'⟩
   have hx : 0 ≤ missed m J := by unfold missed; split <;> positivity
-  refine distortion_le (by positivity) fun n hn => ?_
+  refine early_le (by positivity) fun n hn => ?_
   have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   have : Nonempty (Ballot m) := ⟨1⟩
   let l := sampleScale m J η
-  obtain ⟨t,hleg,hrun⟩ := fixed_tree (T:=T) (m:=m) (limit:=limit)
+  obtain ⟨t,hleg,hfix,hrun⟩ := fixed_tree (T:=T) (m:=m) (limit:=limit)
     (fun _ => univ.filter fun r => r.val < J) hl
     (fun x => sampleLottery J T η l (stream x))
     (fun x => (finite_sample (b:=fun _ : Unit => (1 : Ballot m)) (p:=fun _ => 1) hη h1 hj hJ ht
@@ -68,7 +68,7 @@ theorem online_upper (hm : 0 < m) {J : ℕ} {η : ℝ} (hη : 0 < η) (h1 : η �
         simp only [stream,hk,dif_pos]
         exact h ⟨k,hk⟩ i (by simpa using hi))
   refine ⟨⟨Unit,inferInstance,fun _ => 1,fun _ => zero_le_one,by simp,fun _ => t,
-    fun _ => hleg⟩,fun P u hu a => ?_⟩
+    fun _ => hleg⟩,fun _ => hfix,fun P u hu a => ?_⟩
   have h := (finite_sample (b:=P) (p:=fun _ : Fin n => (1:ℝ)/n) hη h1 hj hJ ht
     (fun _ => by positivity) (uniform_total hn)).2.2 u hu a
   rw [← welfare_eq,draws_sampled] at h
