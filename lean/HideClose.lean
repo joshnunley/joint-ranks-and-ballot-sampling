@@ -137,13 +137,55 @@ theorem mom_sum {κ : Type} [Fintype κ] (w : ι → ℝ) (w' : κ → ℝ) (x :
   rw [Fintype.sum_sum_type,add_div,sum_div,sum_div]
   congr 1 <;> exact sum_congr rfl fun i _ => by simp only [Sum.elim_inl,Sum.elim_inr]; ring
 
+theorem lift_total (hS : ∑ j : Fin (n+1), ((j.val:ℝ)+1)*(n.choose j*miss n x a c j) ≤ S) :
+    ∑ j, lift₁ n x a c j ≤ 8*S := by
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left hS (by norm_num))
+  rw [mul_sum]
+  refine sum_le_sum fun j _ => ?_
+  have hm : 0 ≤ miss n x a c j := abs_nonneg _
+  have h1 := mul_le_mul_of_nonneg_left (pat_mode n j) hm
+  unfold lift₁
+  calc _ = miss n x a c j*(1/pat n j (spotAt n j)) := by ring
+    _ ≤ _ := h1
+    _ ≤ miss n x a c j*(8*((j.val:ℝ)+1)*n.choose j) := by
+      have := (root_facts j.val).2.2.1
+      gcongr
+    _ = _ := by ring
+
+theorem mom_binomial (w x : ι → ℝ) (n p q : ℕ) :
+    ∑ j : Fin (n+1), (n.choose j:ℝ)*mom w x (j+p) (n-j+q) = mom w x p q := by
+  unfold mom
+  simp only [mul_sum]
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ => ?_
+  have h := chance_sum n (x i)
+  rw [Finset.sum_range] at h
+  calc _ = ∑ j : Fin (n+1), chance n (x i) j*(w i*(x i^p*(1-x i)^q)) := by
+        refine sum_congr rfl fun j _ => ?_
+        unfold chance
+        rw [pow_add,pow_add]; ring
+    _ = _ := by rw [← sum_mul,h,one_mul]
+
+/-- The two total masses differ by little. -/
+theorem miss_total (hS : ∑ j : Fin (n+1), ((j.val:ℝ)+1)*(n.choose j*miss n x a c j) ≤ S) :
+    mom a x 1 0-mom c x 0 0 ≤ S := by
+  rw [← mom_binomial a x n 1 0,← mom_binomial c x n 0 0,← sum_sub_distrib]
+  refine le_trans (sum_le_sum fun j _ => ?_) hS
+  have h1 : 0 ≤ (n.choose j:ℝ)*miss n x a c j := mul_nonneg (Nat.cast_nonneg _) (abs_nonneg _)
+  have h2 : mom a x (j+1) (n-j)-mom c x j (n-j) ≤ miss n x a c j := by
+    unfold miss; rw [abs_sub_comm]; exact le_abs_self _
+  calc _ = (n.choose j:ℝ)*(mom a x (j+1) (n-j)-mom c x j (n-j)) := by simp only [add_zero]; ring
+    _ ≤ (n.choose j:ℝ)*miss n x a c j := mul_le_mul_of_nonneg_left h2 (Nat.cast_nonneg _)
+    _ ≤ _ := le_mul_of_one_le_left h1 (by linarith [Nat.cast_nonneg (α:=ℝ) j.val])
+
 /-- The repaired measures. -/
 theorem repair (h : Pair x a c) (n : ℕ) (hε : 0 < ε) (hε1 : ε ≤ 1)
     (hS : ∑ j : Fin (n+1), ((j.val:ℝ)+1)*(n.choose j*miss n x a c j) ≤ S) :
     ∃ (a' c' : ι ⊕ Fin (n+1) → ℝ) (M : ℝ), 0 ≤ M ∧ M ≤ 144*((n:ℝ)+2)*S/ε ∧
       Pair (Sum.elim x (spotAt n)) a' c' ∧
       (∀ j k, j+k+1 = n+1 → Close ε (Sum.elim x (spotAt n)) a' c' j k) ∧
-      (∀ i, c' (.inl i) = c i/(1+M)) ∧ ∑ j, c' (.inr j) ≤ M := by
+      (∀ i, c' (.inl i) = c i/(1+M)) ∧ ∑ j, c' (.inr j) ≤ M ∧
+      mom a' (Sum.elim x (spotAt n)) 1 0-mom c' (Sum.elim x (spotAt n)) 0 0 ≤ 9*S := by
   set M := excessMass n ε x a c with hM
   have hM0 : 0 ≤ M := excessMass_nonneg hε
   have hZ : 0 < 1+M := by linarith
@@ -157,7 +199,7 @@ theorem repair (h : Pair x a c) (n : ℕ) (hε : 0 < ε) (hε1 : ε ≤ 1)
     have := mul_le_of_le_one_right (hr j) (hy j).2.le
     linarith [hu j]
   refine ⟨fun i => Sum.elim a (fun j => (r j+u j)/spotAt n j) i/(1+M),
-    fun i => Sum.elim c r i/(1+M),M,hM0,excessMass_le hε hε1 hS,⟨?_,?_,?_,?_,?_,?_,?_⟩,?_,?_,?_⟩
+    fun i => Sum.elim c r i/(1+M),M,hM0,excessMass_le hε hε1 hS,⟨?_,?_,?_,?_,?_,?_,?_⟩,?_,?_,?_,?_⟩
   · rintro (i | j); exacts [h.low i,(hy j).1.le]
   · rintro (i | j); exacts [h.high i,(hy j).2.le]
   · rintro (i | j)
@@ -223,6 +265,20 @@ theorem repair (h : Pair x a c) (n : ℕ) (hε : 0 < ε) (hε1 : ε ≤ 1)
   · intro i; rfl
   · change ∑ j, r j/(1+M) ≤ M
     rw [← sum_div,div_le_iff₀ hZ]
+    nlinarith
+  · have hS0 : 0 ≤ S := (sum_nonneg fun j _ => mul_nonneg (by positivity)
+      (mul_nonneg (Nat.cast_nonneg _) (abs_nonneg _))).trans hS
+    have e1 : mom (fun j => (r j+u j)/spotAt n j) (spotAt n) 1 0 =
+        mom r (spotAt n) 0 0+∑ j, u j := by
+      unfold mom
+      rw [← sum_add_distrib]
+      refine sum_congr rfl fun j _ => ?_
+      have := (hy j).1.ne'
+      simp only [pow_one,pow_zero,mul_one]
+      field_simp
+    have h1 := miss_total hS
+    have h2 : ∑ j, u j ≤ 8*S := lift_total hS
+    rw [mom_sum,mom_sum,e1,← sub_div,div_le_iff₀ hZ]
     nlinarith
 
 #print axioms repair

@@ -20,13 +20,14 @@ theorem repaired_pair {m b d s v g : ℕ} {δ ε : ℝ} (hδ : 0 < δ) (hδ1 : �
     (hd : d ≤ v*s) (hsl : (s:ℝ) ≤ log m) (hdl : (d:ℝ) ≤ log m) (hb0 : 0 < b)
     (hbu : (b:ℝ)*log m^2 ≤ √m) (hbl : (1-δ/4)*(log m/2) ≤ log b-r) (hb : 16/δ*log m^4+1 ≤ b)
     (herr : 1152*leak d s v g/ε ≤ δ/8) : ∃ z a w : Index s ⊕ Fin (d-1+1) → ℝ,
-      Fine m b d s r δ z a w ∧ ∀ j k, j+k+1 = d → Close ε z a w j k := by
+      Fine m b d s r δ z a w ∧ (∀ j k, j+k+1 = d → Close ε z a w j k) ∧
+      ((d:ℝ)+1)*(mom a z 1 0-mom w z 0 0) ≤ 72*leak d s v g := by
   have hs0 : 0 < s := by omega
   have hs' : (0:ℝ) < s := Nat.cast_pos.mpr hs0
   have hl0 : 0 < log (m:ℝ) := by linarith
   have hpair : Pair (at' s) (oddLaw s g) (evenLaw s g) := node_pair hs0 hg
   have hnear := node_near (n:=d-1) hg hs (by omega) (by omega)
-  obtain ⟨a',w',M,hM0,hM,hP,hC,hinl,hinr⟩ := repair hpair (d-1) hε hε1 hnear
+  obtain ⟨a',w',M,hM0,hM,hP,hC,hinl,hinr,hgap⟩ := repair hpair (d-1) hε hε1 hnear
   have hMδ : M ≤ δ/8 := by
     refine hM.trans (le_trans ?_ herr)
     refine div_le_div_of_nonneg_right ?_ hε.le
@@ -72,7 +73,13 @@ theorem repaired_pair {m b d s v g : ℕ} {δ ε : ℝ} (hδ : 0 < δ) (hδ1 : �
     reads := hdl
     alone := f1
     only := f2
-    mass := f3 },fun j k hj => hC j k (by omega)⟩
+    mass := f3 },fun j k hj => hC j k (by omega),by
+      refine (mul_le_mul_of_nonneg_left hgap (by positivity)).trans ?_
+      have e1 : ((d-1:ℕ):ℝ) ≤ d := Nat.cast_le.mpr (Nat.sub_le _ _)
+      unfold leak
+      calc _ ≤ ((d:ℝ)+1)*(9*(8*((g:ℝ)^2+2*d)/(s*(g:ℝ)^3)*exp (-Degree.cost ((d-1:ℕ):ℝ) v))) := by
+            gcongr
+        _ = _ := by ring⟩
 
 /-- Cost of T repeated comparisons. -/
 theorem repeat_cost {δ q : ℝ} {T : ℕ} (hδ : 0 < δ) (hδ1 : δ < 1) (hT : 0 < T) (hq : q ≤ 1/2)
@@ -278,7 +285,7 @@ theorem list_near (hx : ∀ i, 0 ≤ x i) (hy : 0 < y) (hs : ∑ i, x i+y ≤ 1)
     exact le_trans (le_of_eq (by ring)) (b3.trans h3)
   obtain ⟨ε,hε0,hε1,hε2,herr'⟩ := allowed_error hδ hc hT0 hM0 hs' hsl hd hK1 (Nat.cast_lt.mpr hK2)
     hlM (leak_nonneg d s v g) herr
-  obtain ⟨z,a,w,hF,hclose⟩ := repaired_pair (r:=r) hδ hδ1 hε0 hε1 (by linarith) hg hsv hv
+  obtain ⟨z,a,w,hF,hclose,_⟩ := repaired_pair (r:=r) hδ hδ1 hε0 hε1 (by linarith) hg hsv hv
     hdv hsl hd hb0 hb1 hb2 hb3 herr'
   obtain ⟨_,_,_,hK0,k,L,o,A,W,hL,hbL,hA,⟨e⟩,hR',hW,hcap,hfin⟩ := hC b d s _ z a w hh hF
   have hbd : d ≤ b := by
