@@ -220,7 +220,6 @@ theorem budget_medium (hR : Tendsto (fun i => √(m i:ℝ)/N i) l atTop)
   change _ ≤ c*S
   linarith
 
-/-- The total number of reads is a fixed power of the number of candidates. -/
 theorem scale_pos (hm : Tendsto m l atTop) : ∀ᶠ i in l, 0 < √((m i:ℝ)*log (m i)) := by
   filter_upwards [(real_top hm).eventually (eventually_gt_atTop 1)] with i h
   exact sqrt_pos.mpr (mul_pos (by linarith) (log_pos h))
