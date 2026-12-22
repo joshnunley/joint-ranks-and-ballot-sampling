@@ -1,7 +1,7 @@
 import LateOrder
 import StrictGap
 
-/-! Theorem 3, part (iii): when limited draws reach the constant of complete rankings. -/
+/-! Theorem 4, part (iii): when limited draws reach the constant of complete rankings. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Filter Topology Real JointRanks.Reading JointRanks.Rare JointRanks.Rankings JointRanks.Hide
@@ -251,7 +251,7 @@ theorem leave_range {D X : ι → ℝ} (hm : Tendsto m l atTop)
   have h6 := mul_le_mul_of_nonneg_right h5 (by positivity : 0 ≤ 2*√(V 0))
   linarith
 
-/-- Theorem 3, part (iii). -/
+/-- Theorem 4, part (iii). -/
 theorem draws_iff_any (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 0 < T i) (hd : ∀ᶠ i in l, 0 < d i)
     {S : ι → ℝ}
     (hS : ∀ᶠ i in l, drawCost (m i) (T i) (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (d i)) :

@@ -1,13 +1,13 @@
 import SampleLimits
 import ScarceLower
 
-/-! Theorem 3, part (i): few reads are no better than one ballot. -/
+/-! Theorem 4, part (i): few reads are no better than one ballot. -/
 noncomputable section
 namespace JointRanks.Reading
 open Finset Filter Topology Real JointRanks.Rare
 variable {ι : Type} {l : Filter ι} {m T d : ι → ℕ}
 
-/-- Theorem 3, part (i). -/
+/-- Theorem 4, part (i). -/
 theorem few_reads_any (hm : Tendsto m l atTop) (hT : ∀ᶠ i in l, 1 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤ d i)
     (hN : Tendsto (fun i => (T i:ℝ)*(d i:ℝ)^2/√((m i:ℝ)*log (m i))) l (𝓝 0)) {S : ι → ℝ}
     (hS : ∀ᶠ i in l, drawCost (m i) (T i) (d i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (d i)) :

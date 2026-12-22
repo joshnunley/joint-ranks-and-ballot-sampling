@@ -43,7 +43,7 @@ theorem full_ratio (hm : Tendsto m l atTop) {D : ι → ℝ}
     refine h.trans ((mul_le_mul_of_nonneg_right h3.le (sqrt_nonneg _)).trans_eq ?_)
     rw [sqrt_mul hv.le]; ring
 
-/-- Theorem 2, third line. -/
+/-- Theorem 3, third line. -/
 theorem sample_large_any (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop)
     {S : ι → ℝ} (hS : ∀ᶠ i in l, sampleCost (m i) (T i) ≤ S i ∧ S i ≤ earlyDraw (m i) (T i) (m i)) :
     Tendsto (fun i => S i/(2*√(V 0*m i))) l (𝓝 1) := by
@@ -78,7 +78,7 @@ theorem sample_large (hm : Tendsto m l atTop) (hT : Tendsto (fun i => (T i:ℝ)/
     Tendsto (fun i => sampleCost (m i) (T i)/(2*√(V 0*m i))) l (𝓝 1) :=
   sample_large_any hm hT ((hm.eventually_gt_atTop 0).mono fun _ h => ⟨le_rfl,draw_early h⟩)
 
-/-- Theorem 4, third line. -/
+/-- Theorem 5, third line. -/
 theorem budget_large_any (hm : Tendsto m l atTop) (hN : Tendsto (fun i => (N i:ℝ)/√(m i)) l atTop)
     {F : ι → ℝ} (hF : ∀ᶠ i in l, readCost (m i) (N i) ≤ F i ∧ F i ≤ earlyRead (m i) (N i)) :
     Tendsto (fun i => F i/(2*√(V 0*m i))) l (𝓝 1) := by

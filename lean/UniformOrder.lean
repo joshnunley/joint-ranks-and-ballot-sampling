@@ -117,7 +117,7 @@ theorem uniform_ratio {F G : ℕ → ℕ → ℝ} (hG : ∀ m T, 0 < m → 0 < T
   have h6 := lt_of_mul_lt_mul_right ((hF n).trans_le h4) (hG _ _ (hm n) (hT n)).le
   linarith
 
-/-- Theorem 2, uniform order. -/
+/-- Theorem 3, uniform order. -/
 theorem sample_order : ∃ c C : ℝ, 0 < c ∧ ∀ m T : ℕ, 0 < m → 0 < T →
     c*order m T ≤ sampleCost m T ∧ sampleCost m T ≤ C*order m T := by
   have hpos (m T : ℕ) (hm : 0 < m) (_ : 0 < T) : 0 < order m T :=
@@ -351,7 +351,7 @@ theorem read_order_upper : ∃ C : ℝ, 0 < C ∧ ∀ m N : ℕ, 0 < m → 0 < N
       have := tailTotal_nonneg
       positivity
 
-/-- Theorem 4, uniform order. The common order function is the one of complete draws. -/
+/-- Theorem 5, uniform order. The common order function is the one of complete draws. -/
 theorem read_order_all : ∃ c C : ℝ, 0 < c ∧ ∀ m N : ℕ, 0 < m → 0 < N →
     c*order m N ≤ readCost m N ∧ readCost m N ≤ C*order m N := by
   obtain ⟨c,_,hc,h⟩ := sample_order

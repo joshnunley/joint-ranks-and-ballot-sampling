@@ -1,6 +1,6 @@
 import DrawOrder
 
-/-! Theorem 3, uniform order, whenever T ≤ √(m log m / d) or d ≥ log m. -/
+/-! Theorem 4, uniform order, whenever T ≤ √(m log m / d) or d ≥ log m. -/
 noncomputable section
 namespace JointRanks.Reading
 open Finset Filter Topology Real JointRanks.Rare
@@ -135,7 +135,7 @@ theorem match_lower : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 0 < T �
     have h5 : (m:ℝ) ≤ m₀ := by exact_mod_cast h3.le
     nlinarith
 
-/-- Theorem 3, uniform order in the early range. The upper bound holds with all positions chosen
+/-- Theorem 4, uniform order in the early range. The upper bound holds with all positions chosen
 in advance. -/
 theorem early_order : ∃ c C : ℝ, 0 < c ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T → 0 < d → Early m T d →
     c*√((m:ℝ)*front m T d) ≤ drawCost m T d ∧ earlyDraw m T d ≤ C*√((m:ℝ)*front m T d) := by

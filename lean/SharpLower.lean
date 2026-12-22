@@ -1,7 +1,7 @@
 import ListRare
 import ShortLower
 
-/-! The lower bound of Theorem 5, for every d. -/
+/-! The lower bound of Theorem 6, for every d. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Filter Real JointRanks.Reading JointRanks.Hide
@@ -185,7 +185,7 @@ theorem far_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, �
       _ ≤ 8*l*((1+3*γ)*u)^2 := by gcongr
       _ = _ := by ring
 
-/-- Theorem 5, lower bound: S ≥ (1-ε) D(A+min(A,log log m)). -/
+/-- Theorem 6, lower bound: S ≥ (1-ε) D(A+min(A,log log m)). -/
 theorem sharp_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, ∀ᶠ m : ℕ in atTop,
     ∀ T d : ℕ, 0 < d → 0 < T → A₀ ≤ excess m T d →
       (1-ε)*leading m d (excess m T d+min (excess m T d) (log (log m))) ≤ drawCost m T d := by

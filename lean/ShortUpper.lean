@@ -2,7 +2,7 @@ import SizeChoice
 import MiddleCover
 import DrawOrder
 
-/-! The upper bound of Theorem 5 whose main term is 2√(m V(ℓ/(8u²))), where u is the
+/-! The upper bound of Theorem 6 whose main term is 2√(m V(ℓ/(8u²))), where u is the
 largest degree allowed by the logarithm of T / max(T₀, √m). -/
 noncomputable section
 namespace JointRanks.Degree
@@ -182,7 +182,7 @@ theorem root_scale {m c w w' : ℝ} (hm : 0 ≤ m) (hc : 1 ≤ c) (hw : 0 ≤ w)
     _ = c*(m*w) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
 
-/-- Theorem 5, first upper bound, when d ≤ log m. -/
+/-- Theorem 6, first upper bound, when d ≤ log m. -/
 theorem short_core {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ A₀ : ℝ, ∀ᶠ m : ℕ in atTop,
     ∀ T d : ℕ, 0 < d → (d:ℝ) ≤ log m → 0 < T → A₀ ≤ excess m T d →
       earlyDraw m T d ≤ (1+7*ε)*leading m d (excess m T d) := by

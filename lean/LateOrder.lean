@@ -1,7 +1,7 @@
 import ShortLower
 import MoreDraws
 
-/-! Theorem 3: the uniform order for all parameters. -/
+/-! Theorem 4: the uniform order for all parameters. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Filter Real JointRanks.Reading
@@ -187,7 +187,7 @@ theorem late_lower : ∃ c : ℝ, 0 < c ∧ ∀ m T d : ℕ, 0 < m → 0 < d →
     _ ≤ 32*K*drawCost m T d := by gcongr
     _ ≤ _ := by nlinarith
 
-/-- Theorem 3, uniform order for all parameters. The upper bound holds with all positions chosen
+/-- Theorem 4, uniform order for all parameters. The upper bound holds with all positions chosen
 in advance. -/
 theorem front_order : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T → 0 < d →
     c*√((m:ℝ)*front m T d) ≤ drawCost m T d ∧ earlyDraw m T d ≤ C*√((m:ℝ)*front m T d) := by

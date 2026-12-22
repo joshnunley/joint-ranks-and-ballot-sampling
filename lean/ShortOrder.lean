@@ -1,7 +1,7 @@
 import ShortUpper
 import FrontOrder
 
-/-! Theorem 5, first upper bound, for every d, and the upper order of Theorem 3. -/
+/-! Theorem 6, first upper bound, for every d, and the upper order of Theorem 4. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Real JointRanks.Reading JointRanks.Rare Filter
@@ -39,7 +39,7 @@ theorem base_floor {m d : ℕ} (hm : 0 < m) (hL : 2 ≤ log (m:ℝ)) :
     rw [div_le_iff₀ (by linarith)]; linarith
   · exact le_mul_of_one_le_left (sqrt_nonneg _) (one_le_sqrt.mpr (by norm_num))
 
-/-- Theorem 5, first upper bound: S ≤ (1+ε) D(A) once A and m are large. -/
+/-- Theorem 6, first upper bound: S ≤ (1+ε) D(A) once A and m are large. -/
 theorem short_upper {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ A₀ : ℝ, ∀ᶠ m : ℕ in atTop,
     ∀ T d : ℕ, 0 < d → 0 < T → A₀ ≤ excess m T d →
       earlyDraw m T d ≤ (1+ε)*leading m d (excess m T d) := by
@@ -146,7 +146,7 @@ theorem late_front {m T d : ℕ} (hm : 0 < m) (hd : 0 < d) (h : ¬Early m T d) :
     · rw [div_le_iff₀ (by linarith)] at f1
       linarith
 
-/-- Theorem 3, upper order for all parameters. -/
+/-- Theorem 4, upper order for all parameters. -/
 theorem front_upper : ∃ C : ℝ, 0 < C ∧ ∀ m T d : ℕ, 0 < m → 2 ≤ T → 0 < d →
     earlyDraw m T d ≤ C*√((m:ℝ)*front m T d) := by
   obtain ⟨_,C₁,_,hE⟩ := early_order

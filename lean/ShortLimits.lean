@@ -1,7 +1,7 @@
 import SharpLower
 import FullDraws
 
-/-! The limit statements of Theorem 5: the two expressions differ by a factor of at most √2,
+/-! The limit statements of Theorem 6: the two expressions differ by a factor of at most √2,
 the sharp equivalent for many draws, and the threshold for matching the tables. -/
 noncomputable section
 namespace JointRanks.Degree
@@ -77,7 +77,7 @@ theorem leading_scale {m d : ℕ} {x c : ℝ} (hd : 0 < d) (hx : 0 < x) (hc0 : 0
       calc c*(m*V (log m/(8*reach d (c*x)^2))) ≤ c*(m*(1/c*V (log m/(8*reach d x^2)))) := by gcongr
         _ = _ := by field_simp
 
-/-- The two expressions in Theorem 5 differ by a factor of at most √2. -/
+/-- The two expressions in Theorem 6 differ by a factor of at most √2. -/
 theorem leading_two {m d : ℕ} {A : ℝ} (hd : 0 < d) (hA : 0 < A) (hl : 0 ≤ log (log (m:ℝ))) :
     leading m d A ≤ √2*leading m d (A+min A (log (log m))) := by
   have h1 : leading m d (2*A) ≤ leading m d (A+min A (log (log m))) :=
@@ -114,7 +114,7 @@ theorem excess_range {m T d : ℕ} (hm : 0 < m) (hd : 0 < d) (hT : 0 < T) (hl : 
 
 variable {ι : Type} {l : Filter ι} {m T d : ι → ℕ}
 
-/-- Theorem 5, the equivalent when log(T/√m) is much larger than log log m. -/
+/-- Theorem 6, the equivalent when log(T/√m) is much larger than log log m. -/
 theorem many_draws_any (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : ∀ᶠ i in l, 0 < T i)
     (ha : Tendsto (fun i => log (T i/√(m i:ℝ))/log (log (m i))) l atTop)
     {S : ι → ℝ}

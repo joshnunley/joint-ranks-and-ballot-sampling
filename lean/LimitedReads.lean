@@ -1,6 +1,6 @@
 import TableLimit
 
-/-! Theorem 6. A number of draws m^(1/2+o(1)), with at most d positions on each and all positions
+/-! Theorem 7. A number of draws m^(1/2+o(1)), with at most d positions on each and all positions
 chosen in advance, attains the value of the complete tables of order d. -/
 noncomputable section
 namespace JointRanks.Degree
@@ -135,7 +135,7 @@ theorem limited_upper {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∀ᶠ m : �
 
 variable {ι : Type} {l : Filter ι} {m d : ι → ℕ}
 
-/-- Theorem 6: limited reads, chosen in advance, attain the equivalent in Theorem 1. -/
+/-- Theorem 7: limited reads, chosen in advance, attain the equivalent in Theorem 1. -/
 theorem limited_reads (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i)
     (hdm : ∀ᶠ i in l, d i ≤ m i) :
     Tendsto (fun i => earlyDraw (m i) (enough (m i)) (d i)/tableLead (m i) (d i)) l (𝓝 1) := by

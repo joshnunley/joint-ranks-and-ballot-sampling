@@ -1,12 +1,12 @@
 import SharpPlan
 
-/-! Theorem 5, second upper bound: S ≤ (1+ε) 2√(2 m V(ℓ/(16u²))) for u = u_{B'}, and the
+/-! Theorem 6, second upper bound: S ≤ (1+ε) 2√(2 m V(ℓ/(16u²))) for u = u_{B'}, and the
 equivalent of the lower expression when u/√ℓ stays below 1/√8 in the limit. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Real JointRanks.Reading JointRanks.Rare JointRanks.Rankings JointRanks.Hide Filter Topology
 
-/-- The second upper expression of Theorem 5. -/
+/-- The second upper expression of Theorem 6. -/
 def reserved (m d : ℕ) (x : ℝ) : ℝ := 2*√((m:ℝ)*(2*V (log m/(16*(reach d x)^2))))
 
 /-- The two arguments of V. -/
@@ -117,7 +117,7 @@ theorem sharp_deep {ξ κ K : ℝ} (hξ : 0 < ξ) (hξ1 : ξ ≤ 1/16) (hκ : 0 
   · simp only [ranksIn,mem_filter,mem_univ,true_and] at hr ⊢
     exact ⟨hr.1,hr.2.trans_le hbJ⟩
 
-/-- Theorem 5, second upper bound, for d at least a constant. -/
+/-- Theorem 6, second upper bound, for d at least a constant. -/
 theorem sharp_long {ε K : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hK : 0 ≤ K) : ∃ (D₀ : ℕ) (A₀ : ℝ),
     ∀ᶠ m : ℕ in atTop, ∀ T d : ℕ, D₀ ≤ d → (d:ℝ) ≤ log m → 0 < T → A₀ ≤ excess m T d →
       excess m T d ≤ K*log (log m) → earlyDraw m T d ≤
@@ -213,7 +213,7 @@ theorem sharp_long {ε K : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hK : 0 ≤ K) 
     _ ≤ (2+7*ε+ε)*l₁ := mul_le_mul_of_nonneg_right (by linarith) hl0
     _ = (1+4*ε)*(2*l₁) := by ring
 
-/-- Theorem 5, second upper bound: S ≤ (1+ε) 2√(2 m V(ℓ/(16u²))) with u = u_{B'}, for
+/-- Theorem 6, second upper bound: S ≤ (1+ε) 2√(2 m V(ℓ/(16u²))) with u = u_{B'}, for
 A at most a multiple of log log m. -/
 theorem sharp_upper {ε K : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hK : 0 ≤ K) : ∃ A₀ : ℝ,
     ∀ᶠ m : ℕ in atTop, ∀ T d : ℕ, 0 < d → (d:ℝ) ≤ log m → 0 < T → A₀ ≤ excess m T d →
@@ -267,7 +267,7 @@ theorem reserved_close {m d : ℕ} {x ε : ℝ} (hε : 0 ≤ ε) (hr : 0 < reach
 
 variable {ι : Type} {l : Filter ι} {m T d : ι → ℕ}
 
-/-- Theorem 5: the lower expression D(B') is the sharp equivalent when the upper limit of
+/-- Theorem 6: the lower expression D(B') is the sharp equivalent when the upper limit of
 u_{B'}/√ℓ is at most 1/√8. -/
 theorem sharp_limit (hm : Tendsto m l atTop) (hd : ∀ᶠ i in l, 0 < d i) (hT : ∀ᶠ i in l, 0 < T i)
     (hA : Tendsto (fun i => excess (m i) (T i) (d i)) l atTop)

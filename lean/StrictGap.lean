@@ -41,19 +41,19 @@ theorem budget_strict (hm : Tendsto m l atTop) {τ : ℝ} (hτ : 0 < τ) : ∃ B
   obtain ⟨B,h1,h2⟩ := strict_gap hτ
   exact ⟨B,h1,(hm.eventually h2).mono fun i h => h (N i) _ (by simp [altogether])⟩
 
-/-- Theorem 2, last equivalent. -/
+/-- Theorem 3, last equivalent. -/
 theorem sample_iff (hm : Tendsto m l atTop) :
     Tendsto (fun i => sampleCost (m i) (T i)/(2*√(V 0*m i))) l (𝓝 1) ↔
       Tendsto (fun i => (T i:ℝ)/√(m i)) l atTop :=
   ⟨forced_large hm fun _ h => sample_strict hm h,sample_large hm⟩
 
-/-- Theorem 4, last equivalent. -/
+/-- Theorem 5, last equivalent. -/
 theorem budget_iff (hm : Tendsto m l atTop) :
     Tendsto (fun i => readCost (m i) (N i)/(2*√(V 0*m i))) l (𝓝 1) ↔
       Tendsto (fun i => (N i:ℝ)/√(m i)) l atTop :=
   ⟨forced_large hm fun _ h => budget_strict hm h,budget_large hm⟩
 
-/-- Theorem 2, the strict gap at a fixed multiple of √m. -/
+/-- Theorem 3, the strict gap at a fixed multiple of √m. -/
 theorem sample_liminf {τ : ℝ} (hτ : 0 < τ) :
     1 < liminf (fun m : ℕ => sampleCost m ⌈τ*√m⌉₊/(2*√(V 0*m))) atTop := by
   have hM := tendsto_natCast_atTop_atTop (R:=ℝ)

@@ -111,7 +111,7 @@ theorem deep_count {T : ℕ} (hT : 2 ≤ T) {x : ℝ} (hx : 1 ≤ x) :
     have : 0 ≤ 2/(T:ℝ) := by positivity
     linarith
 
-/-- The hypothesis of Theorem 3(ii) in product form. -/
+/-- The hypothesis of Theorem 4(ii) in product form. -/
 theorem match_small (hT : ∀ᶠ i in l, 1 ≤ T i) (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop)
     (hB : Tendsto (fun i => min (log (m i)) ((√(m i:ℝ)/T i*(log (m i)/d i)^2)^((2:ℝ)/3)) /
       log (√(m i:ℝ)/T i)) l (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
@@ -300,7 +300,7 @@ theorem match_finite {m T d u : ℕ} {δ ε : ℝ} (hT : 2 ≤ T) (hδ0 : 0 < δ
   obtain ⟨f1,f2,f3,f4⟩ := match_facts hR hG hGL hR0 hε hε1 key
   exact match_core hT hδ0 hδ1 hεδ hs4 hR le_rfl hG hGL hLδ hs9 hu0 hud hu1 key f1 f2 f3 f4
 
-/-- Theorem 3(ii). -/
+/-- Theorem 4(ii). -/
 theorem limited_draws_any (hT : ∀ᶠ i in l, 2 ≤ T i) (hd : ∀ᶠ i in l, 1 ≤ d i)
     (hR : Tendsto (fun i => √(m i:ℝ)/T i) l atTop)
     (hB : Tendsto (fun i => min (log (m i)) ((√(m i:ℝ)/T i*(log (m i)/d i)^2)^((2:ℝ)/3)) /

@@ -12,7 +12,7 @@ open Finset Filter Topology Real JointRanks.Rare
 def matchCost (m T d : ℕ) : ℝ := min (log m) ((√(m:ℝ)/T*(log m/d)^2)^((2:ℝ)/3))
 /-- Number of draws after which more draws help only logarithmically. -/
 def turning (m d : ℕ) : ℝ := √((m:ℝ)*(log m/d))
-/-- The function in Theorem 3. -/
+/-- The function in Theorem 4. -/
 def front (m T d : ℕ) : ℝ :=
   max 1 (max (log⁺ (√(m:ℝ)/T)) (max (matchCost m T d)
     (max (log m/d/d) (log m/d/(1+log⁺ (T/turning m d))))))

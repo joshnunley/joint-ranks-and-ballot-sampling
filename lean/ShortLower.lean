@@ -1,7 +1,7 @@
 import HideLists
 import ShortOrder
 
-/-! The lower bound D(2A) of Theorem 5. It holds for every d. -/
+/-! The lower bound D(2A) of Theorem 6. It holds for every d. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Filter Real JointRanks.Reading JointRanks.Hide
@@ -228,7 +228,7 @@ theorem reach_pos {d x : ℝ} (hd : 0 < d) (hx : 0 < x) : 0 < reach d x := by
   norm_num at h1
   rcases h1 with h2 | h2 <;> nlinarith
 
-/-- Theorem 5, lower bound with twice the excess: S ≥ (1-ε) D(2A). -/
+/-- Theorem 6, lower bound with twice the excess: S ≥ (1-ε) D(2A). -/
 theorem short_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) : ∃ A₀ : ℝ, ∀ᶠ m : ℕ in atTop,
     ∀ T d : ℕ, 0 < d → 0 < T → A₀ ≤ excess m T d →
       (1-ε)*leading m d (2*excess m T d) ≤ drawCost m T d := by

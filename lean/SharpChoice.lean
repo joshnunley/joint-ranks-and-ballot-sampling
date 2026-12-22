@@ -1,7 +1,7 @@
 import SharpDeep
 import TableLimit
 
-/-! Degrees and constants for the sharp case of Theorem 5. -/
+/-! Degrees and constants for the sharp case of Theorem 6. -/
 noncomputable section
 namespace JointRanks.Degree
 open Finset Real JointRanks.Reading JointRanks.Rare Filter
