@@ -54,7 +54,7 @@ theorem size_facts {d r a b w n₀ v : ℝ} (ha : 2 ≤ a) (hb : 1 ≤ b)
 theorem degree_choice {ξ A : ℝ} {d : ℕ} (hξ : 0 < ξ) (hξ1 : ξ ≤ 1/8) (hA : 0 ≤ A)
     (hd : 2 ≤ ξ*d) (hr : 1 ≤ ξ*reach d A) : ∃ w n n₀ v : ℕ, 2*w+n = d ∧ ξ*d/2 ≤ w ∧ 0 < v ∧
       (1-5*ξ)*reach d A ≤ v ∧ v ≤ n₀ ∧ n₀ ≤ n ∧ 2*cost n₀ v ≤ (1-ξ/2)*A ∧ (n:ℝ)+1 ≤ 2*d ∧
-      (v:ℝ) ≤ reach d A ∧ ((n:ℝ)+1)/((n:ℝ)+1-n₀) ≤ 2/ξ := by
+      (v:ℝ) ≤ reach d A ∧ ((n:ℝ)+1)/((n:ℝ)+1-n₀) ≤ 2/ξ ∧ (w:ℝ) ≤ ξ*d := by
   have hd0 : (0:ℝ) < d := by
     by_contra h
     have : ξ*d ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hξ.le (not_lt.mp h)
@@ -88,7 +88,7 @@ theorem degree_choice {ξ A : ℝ} {d : ℕ} (hξ : 0 < ξ) (hξ1 : ξ ≤ 1/8) 
   have hnn : n₀ ≤ d-2*w := by
     have h1 : (n₀:ℝ) ≤ ((d-2*w:ℕ):ℝ) := by rw [hn]; exact c4
     exact_mod_cast h1
-  refine ⟨w,d-2*w,n₀,v,by omega,hw2,Nat.cast_pos.mp c1,by linarith,hvn,hnn,?_,?_,c6,?_⟩
+  refine ⟨w,d-2*w,n₀,v,by omega,hw2,Nat.cast_pos.mp c1,by linarith,hvn,hnn,?_,?_,c6,?_,hw1⟩
   · have h1 : cost n₀ v ≤ (1-ξ/2)*cost d r := by
       refine cost_shrink hd0 r0 r1 c2 (by linarith) c1.le (by linarith) (by linarith) ?_
       have h2 : (d:ℝ)-4*(ξ*d) ≤ (1-ξ/2)*n₀ := by
@@ -215,7 +215,7 @@ theorem probe_choice {ξ : ℝ} (hξ : 0 < ξ) (hξ1 : ξ ≤ 1/8) (H₀ : ℕ) 
       by_contra h
       have h5 := pow_lt_one₀ (mul_nonneg hξ.le hr0) (not_le.mp h) two_ne_zero
       linarith
-    obtain ⟨w,n,n₀,v,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10⟩ := degree_choice hξ hξ1 hA0 (by linarith) hr
+    obtain ⟨w,n,n₀,v,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,_⟩ := degree_choice hξ hξ1 hA0 (by linarith) hr
     have hv' : (0:ℝ) < v := Nat.cast_pos.mpr c3
     have hw0 : (0:ℝ) < w := lt_of_lt_of_le (by positivity) c2
     have hn₀ : (0:ℝ) < n₀ := Nat.cast_pos.mpr (c3.trans_le c5)
