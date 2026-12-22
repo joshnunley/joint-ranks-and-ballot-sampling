@@ -198,30 +198,27 @@ theorem used_sum (r : ℕ) : V 0-gap r ≤ ∑ j ∈ range r, x (j+1)*(1-left (j
   linarith
 
 section
-variable {y s : ℕ → ℝ} {t η : ℝ} {r : ℕ}
+variable {y s : ℕ → ℝ} {η : ℝ} {r : ℕ}
 
-theorem tail_near (hη : 0 ≤ η) (h : ∀ j < r, |s j-x (j+1)/t| < η) {i : ℕ} (hi : i ≤ r) :
-    |∑ j ∈ Ico i r, s j/((j:ℝ)+1)-(gap i-gap r)/t| ≤ r*η := by
-  rw [← tail_gap hi,sum_div,← sum_sub_distrib]
+theorem tail_near (hη : 0 ≤ η) (h : ∀ j < r, |s j-x (j+1)| < η) {i : ℕ} (hi : i ≤ r) :
+    |∑ j ∈ Ico i r, s j/((j:ℝ)+1)-(gap i-gap r)| ≤ r*η := by
+  rw [← tail_gap hi,← sum_sub_distrib]
   refine (abs_sum_le_sum_abs _ _).trans ?_
   calc _ ≤ ∑ _j ∈ Ico i r, η := by
         refine sum_le_sum fun j hj => ?_
         have h1 := h j (mem_Ico.mp hj).2
-        have h2 : s j/((j:ℝ)+1)-x (j+1)/((j:ℝ)+1)/t = (s j-x (j+1)/t)/((j:ℝ)+1) := by ring
         have h3 : (0:ℝ) < (j:ℝ)+1 := by positivity
-        rw [h2,abs_div,abs_of_pos h3,div_le_iff₀ h3]
+        rw [← sub_div,abs_div,abs_of_pos h3,div_le_iff₀ h3]
         nlinarith [Nat.cast_nonneg (α:=ℝ) j]
     _ = ((r-i:ℕ):ℝ)*η := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.sub_le r i)) hη
 
-theorem sum_near (ht : 0 < t) (hη : 0 < η) (hη1 : η ≤ 1) (hs : ∀ j, 0 ≤ s j)
-    (h : ∀ j < r, |y j-x (j+1)| < η ∧ |s j-x (j+1)/t| < η) :
-    (V 0-gap r)/t-r*η*(2+1/t) ≤ ∑ j ∈ range r, s j*(1-rest y (j+1))/((j:ℝ)+1) := by
-  have h1 : (V 0-gap r)/t ≤ ∑ j ∈ range r, x (j+1)*(1-left (j+1))/((j:ℝ)+1)/t := by
-    rw [← sum_div]; exact div_le_div_of_nonneg_right (used_sum r) ht.le
-  have h2 : ∑ _j ∈ range r, η*(2+1/t) = r*η*(2+1/t) := by simp; ring
+theorem sum_near (hη : 0 < η) (hη1 : η ≤ 1) (hs : ∀ j, 0 ≤ s j)
+    (h : ∀ j < r, |y j-x (j+1)| < η ∧ |s j-x (j+1)| < η) :
+    V 0-gap r-r*η*3 ≤ ∑ j ∈ range r, s j*(1-rest y (j+1))/((j:ℝ)+1) := by
+  have h2 : ∑ _j ∈ range r, η*3 = r*η*3 := by simp; ring
   rw [← h2]
-  refine (sub_le_sub_right h1 _).trans ?_
+  refine (sub_le_sub_right (used_sum r) _).trans ?_
   rw [← sum_sub_distrib]
   refine sum_le_sum fun j hj => ?_
   have hj' := mem_range.mp hj
@@ -239,18 +236,14 @@ theorem sum_near (ht : 0 < t) (hη : 0 < η) (hη1 : η ≤ 1) (hs : ∀ j, 0 �
   have h5 := left_pos (j+1)
   have h6 := left_le_one (j+1)
   have h7 := x_le_one (j+1)
-  have h8 := x_pos (j+1)
-  have h9 : x (j+1)/t ≤ 1/t := div_le_div_of_nonneg_right h7 ht.le
-  rw [div_div,sub_le_iff_le_add,div_le_iff₀ (by positivity)]
-  have e1 : (s j*(1-rest y (j+1))/((j:ℝ)+1)+η*(2+1/t))*(((j:ℝ)+1)*t) =
-      t*(s j*(1-rest y (j+1))+((j:ℝ)+1)*η*(2+1/t)) := by field_simp
-  have e2 : x (j+1)*(1-left (j+1)) = t*(x (j+1)/t*(1-left (j+1))) := by field_simp
-  rw [e1,e2]
-  refine mul_le_mul_of_nonneg_left ?_ ht.le
+  rw [sub_le_iff_le_add,div_le_iff₀ hp]
+  have e1 : (s j*(1-rest y (j+1))/((j:ℝ)+1)+η*3)*((j:ℝ)+1) =
+      s j*(1-rest y (j+1))+((j:ℝ)+1)*η*3 := by field_simp
+  rw [e1]
   have e3 := mul_le_mul_of_nonneg_left h4 (hs j)
-  have e4 : 0 ≤ (s j-x (j+1)/t+η)*(1-left (j+1)) := mul_nonneg (by linarith) (by linarith)
+  have e4 : 0 ≤ (s j-x (j+1)+η)*(1-left (j+1)) := mul_nonneg (by linarith) (by linarith)
   have e5 : η*(1-left (j+1)) ≤ η := by nlinarith
-  have e6 : s j*(((j:ℝ)+1)*η) ≤ (1/t+1)*(((j:ℝ)+1)*η) :=
+  have e6 : s j*(((j:ℝ)+1)*η) ≤ 2*(((j:ℝ)+1)*η) :=
     mul_le_mul_of_nonneg_right (by linarith) (by positivity)
   have e7 : η ≤ ((j:ℝ)+1)*η := by nlinarith [Nat.cast_nonneg (α:=ℝ) j]
   nlinarith
@@ -284,10 +277,10 @@ variable {k N : ℕ} {μ t η : ℝ} {P : Fin N → Ballot k} {z : Fin k → ℝ
 def good (t η : ℝ) (r : ℕ) (P : Fin N → Ballot k) (z : Fin k → ℝ) (s : Fin N → Fin k → ℝ) :
     Finset (Fin N) := by
   classical
-  exact univ.filter fun v => ∀ j < r, |costs t P z v j-x (j+1)| < η ∧ |pad (s v) j-x (j+1)/t| < η
+  exact univ.filter fun v => ∀ j < r, |costs t P z v j-x (j+1)| < η ∧ |t*pad (s v) j-x (j+1)| < η
 
 theorem good_iff (v : Fin N) : v ∈ good t η r P z s ↔
-    ∀ j < r, |costs t P z v j-x (j+1)| < η ∧ |pad (s v) j-x (j+1)/t| < η := by
+    ∀ j < r, |costs t P z v j-x (j+1)| < η ∧ |t*pad (s v) j-x (j+1)| < η := by
   classical
   simp [good]
 
@@ -315,14 +308,14 @@ theorem Fits.cut_low (h : Fits μ P z s) (v : Fin N) (j : Fin k) : 0 ≤ cut t �
   · exact h.low v j
   · exact le_rfl
 
-theorem good_long (hη : ∀ j < r, η ≤ x (j+1)/t) {v : Fin N} (hv : v ∈ good t η r P z s) : r ≤ k := by
+theorem good_long (hη : ∀ j < r, η ≤ x (j+1)) {v : Fin N} (hv : v ∈ good t η r P z s) : r ≤ k := by
   by_contra hc
   push Not at hc
   have h1 := ((good_iff v).mp hv k hc).2
-  rw [pad_out _ le_rfl,zero_sub,abs_neg] at h1
+  rw [pad_out _ le_rfl,mul_zero,zero_sub,abs_neg] at h1
   exact absurd (h1.trans_le (hη k hc)) (not_lt.mpr (le_abs_self _))
 
-theorem cut_later (hη : ∀ j < r, η ≤ x (j+1)/t) {v : Fin N} (hv : v ∈ good t η r P z s)
+theorem cut_later (hη : ∀ j < r, η ≤ x (j+1)) {v : Fin N} (hv : v ∈ good t η r P z s)
     (i : Fin k) : later (cut t η r P z s v) i = ∑ j ∈ Ico i.val r, pad (s v) j/((j:ℝ)+1) := by
   have hr := good_long hη hv
   rw [later_pad,← sum_filter]
@@ -341,22 +334,30 @@ theorem Fits.cut_load (h : Fits μ P z s) (a : Fin k) :
 
 /-- Few lists are not good when the return is near the bound. -/
 theorem Fits.bad_few (h : Fits μ P z s) (ht : 0 < t) {κ : ℝ} (hκ : ∀ y s : ℕ → ℝ,
-    (∀ i, 0 ≤ s i) → (∀ i, t*s i ≤ y i) → (∀ j, loss t j (rest y j) (y j) (s j) < κ) →
-      ∀ i < r, |y i-x (i+1)| < η ∧ |s i-x (i+1)/t| < η) :
-    κ*(N-(good t η r P z s).card) ≤ N*(t*μ+V 0/t)-∑ v, Rankings.gain (s v) := by
+    (∀ i, 0 ≤ s i) → (∀ i, 1*s i ≤ y i) → (∀ j, loss 1 j (rest y j) (y j) (s j) < κ) →
+      ∀ i < r, |y i-x (i+1)| < η ∧ |s i-x (i+1)/1| < η) :
+    κ/t*(N-(good t η r P z s).card) ≤ N*(t*μ+V 0/t)-∑ v, Rankings.gain (s v) := by
   classical
   have h1 := h.defect ht
   have h2 : 0 ≤ ∑ a, t*z a*(1-∑ v, later (s v) ((P v).symm a)) :=
     sum_nonneg fun a _ => mul_nonneg (mul_nonneg ht.le (h.cost a)) (sub_nonneg.mpr (h.load a))
-  have h3 (v) (hv : v ∉ good t η r P z s) : κ ≤ short t P z s v := by
+  have h3 (v) (hv : v ∉ good t η r P z s) : κ/t ≤ short t P z s v := by
     by_contra hc
     push Not at hc
-    refine hv ((good_iff v).mpr (hκ _ _ (pad_nonneg (h.low v)) (h.pad_cost ht v) fun j => ?_))
-    exact (loss_le ht (pad_nonneg (h.low v)) (h.pad_cost ht v) (fun j => pad_out _) j).trans_lt hc
-  have h4 : κ*(N-(good t η r P z s).card) ≤ ∑ v, short t P z s v := by
+    refine hv ((good_iff v).mpr ?_)
+    have h6 := hκ (costs t P z v) (fun j => t*pad (s v) j)
+      (fun j => mul_nonneg ht.le (pad_nonneg (h.low v) j))
+      (fun j => by rw [one_mul]; exact h.pad_cost ht v j) fun j => ?_
+    · simpa only [div_one] using h6
+    · rw [loss_scale ht]
+      have h7 := (loss_le ht (pad_nonneg (h.low v)) (h.pad_cost ht v)
+        (fun j => pad_out _) j).trans_lt hc
+      rw [lt_div_iff₀ ht] at h7
+      linarith
+  have h4 : κ/t*(N-(good t η r P z s).card) ≤ ∑ v, short t P z s v := by
     have h5 : ((good t η r P z s)ᶜ.card:ℝ) = N-(good t η r P z s).card := by
       rw [card_compl,Fintype.card_fin,Nat.cast_sub (by simpa using card_le_univ (good t η r P z s))]
-    calc _ = ∑ _v ∈ (good t η r P z s)ᶜ, κ := by rw [sum_const,nsmul_eq_mul,h5]; ring
+    calc _ = ∑ _v ∈ (good t η r P z s)ᶜ, κ/t := by rw [sum_const,nsmul_eq_mul,h5]; ring
       _ ≤ ∑ v ∈ (good t η r P z s)ᶜ, short t P z s v :=
         sum_le_sum fun v hv => h3 v (mem_compl.mp hv)
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) fun v _ _ => h.short_nonneg ht v
@@ -364,18 +365,24 @@ theorem Fits.bad_few (h : Fits μ P z s) (ht : 0 < t) {κ : ℝ} (hκ : ∀ y s 
 
 /-- The capacity left unused by the good lists. -/
 theorem Fits.cut_defect (h : Fits μ P z s) (ht : 0 < t) (hη : 0 < η) (hη1 : η ≤ 1)
-    (hηx : ∀ j < r, η ≤ x (j+1)/t) :
+    (hηx : ∀ j < r, η ≤ x (j+1)) :
     ∑ a, t*z a*(1-∑ v, later (cut t η r P z s v) ((P v).symm a)) ≤
-      t*(μ*N)-(good t η r P z s).card*((V 0-gap r)/t-r*η*(2+1/t)) := by
+      t*(μ*N)-(good t η r P z s).card*((V 0-gap r-r*η*3)/t) := by
   classical
-  have h1 : ((good t η r P z s).card:ℝ)*((V 0-gap r)/t-r*η*(2+1/t)) ≤
+  have h1 : ((good t η r P z s).card:ℝ)*((V 0-gap r-r*η*3)/t) ≤
       ∑ a, t*z a*∑ v, later (cut t η r P z s v) ((P v).symm a) := by
     rw [load_sum]
     refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (subset_univ (good t η r P z s))
       fun v _ hv => ?_)
     · rw [← nsmul_eq_mul]
       refine card_nsmul_le_sum _ _ _ fun v hv => ?_
-      refine (sum_near ht hη hη1 (pad_nonneg (h.low v)) ((good_iff v).mp hv)).trans (le_of_eq ?_)
+      have h2 := sum_near hη hη1 (fun j => mul_nonneg ht.le (pad_nonneg (h.low v) j))
+        ((good_iff v).mp hv)
+      simp only [mul_assoc,mul_div_assoc] at h2
+      rw [← mul_sum,← div_le_iff₀' ht] at h2
+      simp only [mul_assoc]
+      refine h2.trans (le_of_eq ?_)
+      simp only [← mul_div_assoc]
       refine (sum_congr rfl fun j hj => ?_).trans
         (sum_subset (range_mono (good_long hηx hv)) fun j _ hj => ?_)
       · rw [cut_pad hv,if_pos (mem_range.mp hj)]
@@ -386,14 +393,13 @@ theorem Fits.cut_defect (h : Fits μ P z s) (ht : 0 < t) (hη : 0 < η) (hη1 : 
   simp only [mul_sub,mul_one,sum_sub_distrib]
   rw [← mul_sum]
   have := mul_le_mul_of_nonneg_left h.budget ht.le
-  simp only [mul_sub] at h1
   linarith
 
 /-- The name at a fixed position of a good list has a load near a multiple of D/t. -/
-theorem Fits.name_load (_h : Fits μ P z s) (hη : 0 < η) (hηx : ∀ j < r, η ≤ x (j+1)/t)
+theorem Fits.name_load (_h : Fits μ P z s) (hη : 0 < η) (hηx : ∀ j < r, η ≤ x (j+1))
     {i : Fin k} (hi : i.val < r) (hω1 : 2*η ≤ x i.val-x (i.val+1))
     (hω2 : 2*η ≤ x (i.val+1)-x (i.val+2)) {a : Fin k} {v₀ : Fin N}
-    (hv₀ : v₀ ∈ good t η r P z s) (ha : P v₀ i = a) {τ : ℝ} (hτ : gap r/t+r*η ≤ τ) (ht : 0 < t) :
+    (hv₀ : v₀ ∈ good t η r P z s) (ha : P v₀ i = a) {τ : ℝ} (hτ : (gap r+r*η)/t ≤ τ) (ht : 0 < t) :
     ∃ n : ℕ, n = ((good t η r P z s).filter fun v => P v i = a).card ∧
       |∑ v, later (cut t η r P z s v) ((P v).symm a)-n*(gap i.val/t)| ≤ n*τ := by
   classical
@@ -436,55 +442,49 @@ theorem Fits.name_load (_h : Fits μ P z s) (hη : 0 < η) (hηx : ∀ j < r, η
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun v hv => ?_)
   have h1 := tail_near hη.le (fun j hj => ((good_iff v).mp (mem_filter.mp hv).1 j hj).2) hi.le
   have h2 := abs_le.mp h1
-  have h3 : 0 < gap r/t := div_pos (gap_pos r) ht
-  rw [sub_div] at h2
-  rw [abs_le]
+  have h3 := gap_pos r
+  have h4 : ∑ j ∈ Ico i.val r, t*pad (s v) j/((j:ℝ)+1) =
+      t*∑ j ∈ Ico i.val r, pad (s v) j/((j:ℝ)+1) := by
+    rw [mul_sum]; exact sum_congr rfl fun j _ => mul_div_assoc _ _ _
+  rw [h4] at h2
+  refine le_trans ?_ hτ
+  generalize ∑ j ∈ Ico i.val r, pad (s v) j/((j:ℝ)+1) = E at h2 ⊢
+  have h5 : E-gap i.val/t = (t*E-gap i.val)/t := by field_simp
+  rw [h5,abs_div,abs_of_pos ht,div_le_div_iff_of_pos_right ht,abs_le]
   constructor <;> linarith
 
 end
 
 theorem tolerance {t τ : ℝ} (ht : 0 < t) (hτ : 0 < τ) (i r : ℕ) : ∃ η > 0, η ≤ 1 ∧ 2*η ≤ x (i+1) ∧ 2*η ≤ x i-x (i+1) ∧
-      2*η ≤ x (i+1)-x (i+2) ∧ (∀ j < r, η ≤ x (j+1)/t) ∧ r*η*(2+1/t) ≤ τ/2 := by
+      2*η ≤ x (i+1)-x (i+2) ∧ (∀ j < r, η ≤ x (j+1)) ∧ r*η*3/t ≤ τ/2 := by
   have hX := x_pos (i+1)
   have a1 := x_anti i
   have a2 := x_anti (i+1)
   have a3 := x_pos (r+1)
-  refine ⟨min (min (min 1 (x (i+1)/2)) (min ((x i-x (i+1))/2) ((x (i+1)-x (i+2))/2)))
-    (min (x (r+1)/t) (τ/(2*((r:ℝ)+1)*(2+1/t)))),?_,?_,?_,?_,?_,fun j hj => ?_,?_⟩
-  · refine lt_min (lt_min (lt_min one_pos (by positivity)) (lt_min (by linarith) (by linarith)))
-      (lt_min (by positivity) (by positivity))
-  · exact (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
-  · have := (min_le_left (min (min 1 (x (i+1)/2)) (min ((x i-x (i+1))/2) ((x (i+1)-x (i+2))/2)))
-      (min (x (r+1)/t) (τ/(2*((r:ℝ)+1)*(2+1/t))))).trans
-        ((min_le_left _ _).trans (min_le_right _ _))
-    linarith
-  · have := (min_le_left (min (min 1 (x (i+1)/2)) (min ((x i-x (i+1))/2) ((x (i+1)-x (i+2))/2)))
-      (min (x (r+1)/t) (τ/(2*((r:ℝ)+1)*(2+1/t))))).trans
-        ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
-  · have := (min_le_left (min (min 1 (x (i+1)/2)) (min ((x i-x (i+1))/2) ((x (i+1)-x (i+2))/2)))
-      (min (x (r+1)/t) (τ/(2*((r:ℝ)+1)*(2+1/t))))).trans
-        ((min_le_right _ _).trans (min_le_right _ _))
-    linarith
-  · refine ((min_le_right _ _).trans (min_le_left _ _)).trans ?_
-    exact div_le_div_of_nonneg_right (x_antitone.antitone (by omega)) ht.le
-  · refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-      ((min_le_right _ _).trans (min_le_right _ _)) (Nat.cast_nonneg r)) (by positivity)).trans ?_
-    have e : (r:ℝ)*(τ/(2*((r:ℝ)+1)*(2+1/t)))*(2+1/t) = (r:ℝ)/((r:ℝ)+1)*(τ/2) := by
-      field_simp
-    rw [e]
-    refine mul_le_of_le_one_left (by positivity) ?_
-    rw [div_le_one (by positivity)]
-    linarith
-
+  obtain ⟨η,hη,h1⟩ : ∃ η : ℝ, 0 < η ∧ ∀ b ∈ ({1,x (i+1)/2,(x i-x (i+1))/2,(x (i+1)-x (i+2))/2,x (r+1),
+      τ*t/(6*((r:ℝ)+1))} : Finset ℝ), η ≤ b := by
+    refine ⟨Finset.min' _ (Finset.insert_nonempty _ _),?_,fun b hb => Finset.min'_le _ b hb⟩
+    rw [Finset.lt_min'_iff]
+    intro b hb
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hb
+    have h2 : 0 < x i-x (i+1) := by linarith
+    have h3 : 0 < x (i+1)-x (i+2) := by linarith
+    rcases hb with rfl | rfl | rfl | rfl | rfl | rfl <;> positivity
+  simp only [Finset.mem_insert,Finset.mem_singleton,forall_eq_or_imp,forall_eq] at h1
+  obtain ⟨b1,b2,b3,b4,b5,b6⟩ := h1
+  refine ⟨η,hη,b1,by linarith,by linarith,by linarith,fun j hj =>
+    b5.trans (x_antitone.antitone (by omega)),?_⟩
+  rw [le_div_iff₀ (by positivity)] at b6
+  rw [div_le_iff₀ ht]
+  nlinarith
 
 /-- Such a name leaves part of its capacity unused, and it occurs a bounded number of times. -/
 theorem Fits.name_cost {k N : ℕ} {μ t η : ℝ} {P : Fin N → Ballot k} {z : Fin k → ℝ}
     {s : Fin N → Fin k → ℝ} {r : ℕ} (h : Fits μ P z s) (ht : 0 < t) (hη : 0 < η) {i : Fin k}
-    (hη2 : 2*η ≤ x (i.val+1)) (hηx : ∀ j < r, η ≤ x (j+1)/t) (hi : i.val < r)
+    (hη2 : 2*η ≤ x (i.val+1)) (hηx : ∀ j < r, η ≤ x (j+1)) (hi : i.val < r)
     (hω1 : 2*η ≤ x i.val-x (i.val+1)) (hω2 : 2*η ≤ x (i.val+1)-x (i.val+2)) {a : Fin k}
     {v₀ : Fin N} (hv₀ : v₀ ∈ good t η r P z s) (ha : P v₀ i = a) {τ ρ M : ℝ}
-    (hτ : gap r/t+r*η ≤ τ) (hτ0 : 0 < τ) (hτ1 : τ ≤ gap i.val/(2*t)) (hτ2 : τ ≤ ρ/(2*M))
+    (hτ : (gap r+r*η)/t ≤ τ) (hτ0 : 0 < τ) (hτ1 : τ ≤ gap i.val/(2*t)) (hτ2 : τ ≤ ρ/(2*M))
     (hMd : M = 2*t/gap i.val) (hρ : 0 < ρ) (hρn : ∀ n : ℕ, ρ ≤ |1-n*(gap i.val/t)|) :
     (((good t η r P z s).filter fun v => P v i = a).card:ℝ) ≤ M ∧
       x (i.val+1)*ρ/4 ≤ t*z a*(1-∑ v, later (cut t η r P z s v) ((P v).symm a)) := by
@@ -565,7 +565,9 @@ theorem share_lt {μ : ℝ} (hμ : 0 < μ) : share μ < 2*√(V 0*μ) := by
     rw [div_lt_iff₀ ht]
     linarith
   obtain ⟨η,hη,hη1,hη2,hη3,hη4,hη5,hη6⟩ := tolerance ht hτ i r
-  obtain ⟨κ,hκ,hclose⟩ := close_lists ht r hη
+  obtain ⟨κ₀,hκ₀,hclose⟩ := close_lists one_pos r hη
+  obtain ⟨κ,hκd⟩ : ∃ κ, κ = κ₀/t := ⟨_,rfl⟩
+  have hκ : 0 < κ := by rw [hκd]; positivity
   obtain ⟨δ,hδ,hδ1,hδ2⟩ : ∃ δ > 0, δ ≤ κ/2 ∧ δ*(V 0/t) ≤ κ*(A/4) := by
     refine ⟨min (κ/2) (κ*(A/4)/(V 0/t)),lt_min (by positivity) (by positivity),min_le_left _ _,?_⟩
     rw [← le_div_iff₀ (by positivity)]
@@ -575,6 +577,7 @@ theorem share_lt {μ : ℝ} (hμ : 0 < μ) : share μ < 2*√(V 0*μ) := by
   have hN' : (0:ℝ) < N := Nat.cast_pos.mpr hN
   rw [lt_div_iff₀ hN',heq,← ht2] at hnear
   have hbad := h.bad_few (η:=η) ht hclose
+  rw [← hκd] at hbad
   set G := good t η r P z s with hG
   have hGN : (G.card:ℝ) ≤ N := by exact_mod_cast (card_le_univ G).trans (by simp)
   have hbad' : κ*(N-G.card) ≤ N*δ := by nlinarith
@@ -593,15 +596,16 @@ theorem share_lt {μ : ℝ} (hμ : 0 < μ) : share μ < 2*√(V 0*μ) := by
   rw [← hG] at hdef
   let U (a : Fin k) : ℝ := ∑ v, later (cut t η r P z s v) ((P v).symm a)
   have hU (a) : U a ≤ 1 := h.cut_load a
-  have hrη : (r:ℝ)*η ≤ τ/2 := by
-    refine le_trans ?_ hη6
-    have : 0 < 1/t := by positivity
-    nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) r) hη.le]
+  have hrη : (gap r+r*η)/t ≤ τ := by
+    have h1 : (r:ℝ)*η/t ≤ r*η*3/t := by
+      refine div_le_div_of_nonneg_right ?_ ht.le
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) r) hη.le]
+    rw [add_div]; linarith
   let I := G.image fun v => P v i'
   have hname (a) (ha : a ∈ I) : ((G.filter fun v => P v i' = a).card:ℝ) ≤ M ∧
       x (i+1)*ρ/4 ≤ t*z a*(1-U a) := by
     obtain ⟨v₀,hv₀,hva⟩ := mem_image.mp ha
-    exact h.name_cost ht hη hη2 hη5 hir hη3 hη4 hv₀ hva (by linarith) hτ hτ1 hτ2 hMd hρ hρn
+    exact h.name_cost ht hη hη2 hη5 hir hη3 hη4 hv₀ hva hrη hτ hτ1 hτ2 hMd hρ hρn
   have hcount : (G.card:ℝ) ≤ M*I.card := by
     rw [card_eq_sum_card_image (fun v => P v i') G]
     push_cast
@@ -618,12 +622,12 @@ theorem share_lt {μ : ℝ} (hμ : 0 < μ) : share μ < 2*√(V 0*μ) := by
     rw [d2]
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     rw [div_le_iff₀ hM]; linarith
-  have hB : (V 0-gap r)/t-r*η*(2+1/t) ≤ V 0/t := by
-    rw [sub_div]
+  have hBe : (V 0-gap r-r*η*3)/t = V 0/t-gap r/t-r*η*3/t := by rw [sub_div,sub_div]
+  have hB : (V 0-gap r-r*η*3)/t ≤ V 0/t := by
     have : 0 < gap r/t := div_pos (gap_pos r) ht
-    have : 0 ≤ (r:ℝ)*η*(2+1/t) := by positivity
+    have : 0 ≤ (r:ℝ)*η*3/t := by positivity
     linarith
-  have hgapB : V 0/t-((V 0-gap r)/t-r*η*(2+1/t)) ≤ A/2 := by rw [sub_div]; linarith
+  have hgapB : V 0/t-(V 0-gap r-r*η*3)/t ≤ A/2 := by linarith
   have hhigh := final_count hN' hκ hA (by positivity) hGN hbad' hδ2 hB hgapB
   rw [← ht1] at hhigh
   linarith [hlow2.trans (hlow.trans hdef)]

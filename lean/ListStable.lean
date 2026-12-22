@@ -53,6 +53,11 @@ theorem loss_split (ht : 0 < t) (n : ℕ) {z y : ℝ} (s : ℝ) (hy : 0 ≤ y) (
   field_simp
   ring
 
+/-- The loss at scale one. -/
+theorem loss_scale (ht : 0 < t) (n : ℕ) (z y s : ℝ) : loss 1 n z y (t*s) = t*loss t n z y s := by
+  unfold loss
+  field_simp
+
 theorem loss_low (n : ℕ) {z y s : ℝ} (hs : 0 ≤ s) (h : z ≤ y) :
     Stationary.rate n*(max z 0)^2/t ≤ loss t n z y s := by
   rw [loss,max_eq_right (a:=z-y) (by linarith)]
