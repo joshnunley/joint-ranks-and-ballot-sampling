@@ -14,10 +14,10 @@ abbrev Kind (r K : ℕ) := Fin r → Fin (r*K+1)
 /-- The number of occurrences of a name at each rank of each kind of list. -/
 abbrev Group (r K : ℕ) := Kind r K × Fin r → Fin (r*K+1)
 
-def amount (t : Kind r K) (i : Fin r) : ℝ := ((t i).val:ℝ)/K
+def spend (t : Kind r K) (i : Fin r) : ℝ := ((t i).val:ℝ)/K
 
 /-- The name has load at most one. -/
-def Valid (c : Group r K) : Prop := ∑ e, ((c e).val:ℝ)*later (amount e.1) e.2 ≤ 1
+def Valid (c : Group r K) : Prop := ∑ e, ((c e).val:ℝ)*later (spend e.1) e.2 ≤ 1
 
 /-- The largest amount at an occurrence, in units of 1/K. -/
 def price (c : Group r K) : ℕ := univ.sup fun e => if (c e).val = 0 then 0 else (e.1 e.2).val
@@ -28,14 +28,14 @@ structure Feasible (μ : ℝ) (p : Kind r K → ℝ) (x : Group r K → ℝ) : P
   names : ∀ c, 0 ≤ x c
   total : ∑ t, p t = 1
   valid : ∀ c, ¬ Valid c → x c = 0
-  supply : ∀ e : Kind r K × Fin r, 0 < later (amount e.1) e.2 → ∑ c, x c*((c e).val:ℝ) = p e.1
+  supply : ∀ e : Kind r K × Fin r, 0 < later (spend e.1) e.2 → ∑ c, x c*((c e).val:ℝ) = p e.1
   budget : ∑ c, x c*((price c:ℝ)/K) ≤ μ
 
 /-- The value of the finite linear program. -/
 def program (r K : ℕ) (μ : ℝ) : ℝ := sSup {h | ∃ (p : Kind r K → ℝ) (x : Group r K → ℝ),
-  Feasible μ p x ∧ h = ∑ t, p t*gain (amount t)}
+  Feasible μ p x ∧ h = ∑ t, p t*gain (spend t)}
 
-theorem amount_nonneg (t : Kind r K) (i : Fin r) : 0 ≤ amount t i := by unfold amount; positivity
+theorem spend_nonneg (t : Kind r K) (i : Fin r) : 0 ≤ spend t i := by unfold spend; positivity
 
 theorem price_ge (c : Group r K) (e : Kind r K × Fin r) (h : 0 < (c e).val) :
     (e.1 e.2).val ≤ price c := by
@@ -44,28 +44,28 @@ theorem price_ge (c : Group r K) (e : Kind r K × Fin r) (h : 0 < (c e).val) :
   simp [h.ne']
 
 /-- A positive load is at least 1/(rK). -/
-theorem later_least (hK : 0 < K) (t : Kind r K) (i : Fin r) (h : 0 < later (amount t) i) :
-    1 ≤ (r*K:ℕ)*later (amount t) i := by
+theorem later_least (hK : 0 < K) (t : Kind r K) (i : Fin r) (h : 0 < later (spend t) i) :
+    1 ≤ (r*K:ℕ)*later (spend t) i := by
   have hK' : (0:ℝ) < K := Nat.cast_pos.mpr hK
   obtain ⟨j,_,hj⟩ := exists_lt_of_sum_lt (s:=univ) (f:=fun _ : Fin r => (0:ℝ))
-    (g:=fun j => if i ≤ j then amount t j/((j.val:ℝ)+1) else 0) (by simpa [later] using h)
+    (g:=fun j => if i ≤ j then spend t j/((j.val:ℝ)+1) else 0) (by simpa [later] using h)
   have hij : i ≤ j := by by_contra hn; simp [hn] at hj
   rw [if_pos hij] at hj
   have h0 : (0:ℝ) < (j.val:ℝ)+1 := by positivity
   have h1 : 1 ≤ (t j).val := by
     by_contra hn
     have : (t j).val = 0 := by omega
-    simp [amount,this] at hj
-  have h2 : amount t j/((j.val:ℝ)+1) ≤ later (amount t) i := by
+    simp [spend,this] at hj
+  have h2 : spend t j/((j.val:ℝ)+1) ≤ later (spend t) i := by
     unfold later
     refine le_trans (by rw [if_pos hij]) (single_le_sum
-      (f:=fun j : Fin r => if i ≤ j then amount t j/((j.val:ℝ)+1) else 0)
-      (fun j _ => by split; exacts [div_nonneg (amount_nonneg t j) (by positivity),le_rfl])
+      (f:=fun j : Fin r => if i ≤ j then spend t j/((j.val:ℝ)+1) else 0)
+      (fun j _ => by split; exacts [div_nonneg (spend_nonneg t j) (by positivity),le_rfl])
       (mem_univ j))
   have h3 : (j.val:ℝ)+1 ≤ r := by exact_mod_cast j.2
   have h4 : (1:ℝ) ≤ (t j).val := by exact_mod_cast h1
-  have h5 : (1:ℝ)/(r*K) ≤ amount t j/((j.val:ℝ)+1) := by
-    unfold amount
+  have h5 : (1:ℝ)/(r*K) ≤ spend t j/((j.val:ℝ)+1) := by
+    unfold spend
     rw [div_div,div_le_div_iff₀ (mul_pos (h0.trans_le h3) hK') (by positivity)]
     calc 1*((K:ℝ)*((j.val:ℝ)+1)) ≤ (t j).val*(K*r) := by gcongr
       _ = _ := by ring
@@ -83,7 +83,7 @@ theorem sum_kinds {V T : Type} [Fintype V] [Fintype T] [DecidableEq T] (κ : V �
 
 /-- Every collection of short lists with coarse amounts gives a solution of the program. -/
 theorem coarse_feasible (hK : 0 < K) {h : ℝ} (hh : h ∈ coarse r K μ) :
-    ∃ (p : Kind r K → ℝ) (x : Group r K → ℝ), Feasible μ p x ∧ h = ∑ t, p t*gain (amount t) := by
+    ∃ (p : Kind r K → ℝ) (x : Group r K → ℝ), Feasible μ p x ∧ h = ∑ t, p t*gain (spend t) := by
   classical
   obtain ⟨k,N,P,z,s,hN,hfit,hr,hc,rfl⟩ := hh
   have hN' : (0:ℝ) < N := Nat.cast_pos.mpr hN
@@ -98,26 +98,26 @@ theorem coarse_feasible (hK : 0 < K) {h : ℝ} (hh : h ∈ coarse r K μ) :
     exact_mod_cast h3
   let kind (v : Fin N) : Kind r K := fun j =>
     if h : j.val < k then ⟨c v ⟨j,h⟩,Nat.lt_succ_of_le (hb v ⟨j,h⟩ j.2)⟩ else 0
-  have hkind (v) (j : ℕ) : pad (s v) j = pad (amount (kind v)) j := by
+  have hkind (v) (j : ℕ) : pad (s v) j = pad (spend (kind v)) j := by
     by_cases hj : j < r
     · unfold pad
       rw [dif_pos hj]
       by_cases hk : j < k
-      · rw [dif_pos hk,hc]; simp [amount,kind,hk]
-      · rw [dif_neg hk]; simp [amount,kind,hk]
-    · rw [pad_out (amount (kind v)) (not_lt.mp hj)]
+      · rw [dif_pos hk,hc]; simp [spend,kind,hk]
+      · rw [dif_neg hk]; simp [spend,kind,hk]
+    · rw [pad_out (spend (kind v)) (not_lt.mp hj)]
       unfold pad; split
       · exact hr v _ (not_lt.mp hj)
       · rfl
   let occ (v : Fin N) (j : Fin r) (a : Fin k) : Prop := ∃ h : j.val < k, P v ⟨j,h⟩ = a
-  let num (a : Fin k) (e : Kind r K × Fin r) : ℕ := if 0 < later (amount e.1) e.2 then
+  let num (a : Fin k) (e : Kind r K × Fin r) : ℕ := if 0 < later (spend e.1) e.2 then
     (univ.filter fun v => kind v = e.1 ∧ occ v e.2 a).card else 0
-  have hL (e : Kind r K × Fin r) : 0 ≤ later (amount e.1) e.2 := later_nonneg (amount_nonneg _) _
-  have hnum (a) : ∑ e, (num a e:ℝ)*later (amount e.1) e.2 ≤ 1 := by
+  have hL (e : Kind r K × Fin r) : 0 ≤ later (spend e.1) e.2 := later_nonneg (spend_nonneg _) _
+  have hnum (a) : ∑ e, (num a e:ℝ)*later (spend e.1) e.2 ≤ 1 := by
     refine le_trans ?_ (hfit.load a)
-    calc ∑ e, (num a e:ℝ)*later (amount e.1) e.2
+    calc ∑ e, (num a e:ℝ)*later (spend e.1) e.2
         ≤ ∑ e : Kind r K × Fin r, ∑ v, if kind v = e.1 ∧ occ v e.2 a then
-            later (amount e.1) e.2 else 0 := by
+            later (spend e.1) e.2 else 0 := by
           refine sum_le_sum fun e _ => ?_
           rw [← sum_filter,sum_const,nsmul_eq_mul]
           refine mul_le_mul_of_nonneg_right ?_ (hL e)
@@ -125,7 +125,7 @@ theorem coarse_feasible (hK : 0 < K) {h : ℝ} (hh : h ∈ coarse r K μ) :
           split
           · exact le_rfl
           · exact_mod_cast Nat.zero_le _
-      _ = ∑ v, ∑ j : Fin r, if occ v j a then later (amount (kind v)) j else 0 := by
+      _ = ∑ v, ∑ j : Fin r, if occ v j a then later (spend (kind v)) j else 0 := by
           rw [sum_comm]
           refine sum_congr rfl fun v _ => ?_
           rw [Fintype.sum_prod_type,sum_eq_single (kind v)]
@@ -150,12 +150,12 @@ theorem coarse_feasible (hK : 0 < K) {h : ℝ} (hh : h ∈ coarse r K μ) :
             rw [← h2,Equiv.symm_apply_apply]
             exact j.2
   have hle (a) (e) : num a e ≤ r*K := by
-    by_cases he : 0 < later (amount e.1) e.2
-    · have h1 : (num a e:ℝ)*later (amount e.1) e.2 ≤ 1 := (single_le_sum
-        (f:=fun e : Kind r K × Fin r => (num a e:ℝ)*later (amount e.1) e.2)
+    by_cases he : 0 < later (spend e.1) e.2
+    · have h1 : (num a e:ℝ)*later (spend e.1) e.2 ≤ 1 := (single_le_sum
+        (f:=fun e : Kind r K × Fin r => (num a e:ℝ)*later (spend e.1) e.2)
         (fun e _ => mul_nonneg (Nat.cast_nonneg _) (hL e)) (mem_univ e)).trans (hnum a)
       have h2 := later_least hK e.1 e.2 he
-      have h3 : (num a e:ℝ)*later (amount e.1) e.2 ≤ (r*K:ℕ)*later (amount e.1) e.2 := h1.trans h2
+      have h3 : (num a e:ℝ)*later (spend e.1) e.2 ≤ (r*K:ℕ)*later (spend e.1) e.2 := h1.trans h2
       exact_mod_cast le_of_mul_le_mul_right h3 he
     · simp [num,he]
   let grp (a : Fin k) : Group r K := fun e => ⟨num a e,Nat.lt_succ_of_le (hle a e)⟩
@@ -205,7 +205,7 @@ theorem coarse_feasible (hK : 0 < K) {h : ℝ} (hh : h ∈ coarse r K μ) :
           · exact Nat.zero_le _
           · rename_i hne
             have h3 : num a e ≠ 0 := hne
-            have h4 : 0 < later (amount e.1) e.2 := by
+            have h4 : 0 < later (spend e.1) e.2 := by
               by_contra hn; exact h3 (by simp [num,hn])
             simp only [num,if_pos h4] at h3
             obtain ⟨v,hv⟩ := card_ne_zero.mp h3
@@ -218,8 +218,8 @@ theorem coarse_feasible (hK : 0 < K) {h : ℝ} (hh : h ∈ coarse r K μ) :
         rw [div_le_iff₀ hK',mul_comm]
         exact (Nat.cast_le.mpr h2).trans (Nat.floor_le (mul_nonneg hK'.le (hfit.cost a)))
       _ ≤ _ := by rw [div_le_iff₀ hN']; exact hfit.budget
-  · have h1 := sum_kinds kind fun t => gain (amount t)
-    calc _ = (∑ v, gain (amount (kind v)))/N := by
+  · have h1 := sum_kinds kind fun t => gain (spend t)
+    calc _ = (∑ v, gain (spend (kind v)))/N := by
           congr 1; exact sum_congr rfl fun v _ => gain_same (hkind v)
       _ = _ := by
         rw [← h1,sum_div]; exact sum_congr rfl fun t _ => by ring

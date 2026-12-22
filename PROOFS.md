@@ -81,6 +81,9 @@ The second part of Theorem 29 is a lower bound for fixed or growing d at every e
 
 * The second part of Theorem 29, with Lemma 30.
 * Every statement on running time, storage or bit complexity: the polynomial-time clauses of Theorems 1 and 7, the explicit table expansion and the floating-point programs.
+* The remark in Section 10.4.4 that P can be computed from finite programs like those for 𝓗. The theorems do not use it.
+
+The numbered lemmas that are missing from the table above are steps of the written proofs. The Lean files prove what the theorems need, which is not always the lemma as stated in the paper.
 
 ## The variational problem in Section 2
 
