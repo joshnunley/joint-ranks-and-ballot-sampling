@@ -1,6 +1,6 @@
 # How much of a ballot must stay together?
 
-**Welfare guarantees from counts and sampled ballots** · Verification companion to Joshua Nunley's paper. OpenAI Codex developed the mathematics, the written proofs and the verification programs under the author's direction. The manuscript is distributed separately.
+**Welfare guarantees from counts and sampled ballots** · Verification companion to Joshua Nunley's paper. OpenAI Codex developed the mathematics, the written proofs and the verification programs under the author's direction. Claude (Anthropic) formalized the asymptotic theorems, the lower bounds and the results on electorate size and prediction in Lean (189 of 231 modules), working from the written proofs by Codex, which wrote the remaining modules. The manuscript is distributed separately.
 
 How much can a voting rule guarantee if it knows the joint distribution of the ranks of each set of $d$ candidates? And what if it has to draw voters and read the first $J$ positions instead? The experiment matters. An exact joint distribution of two ranks contains far more information than a head-to-head total.
 
